@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verdant — Your Living Botanical Conservatory, Powered by AI</title>
+  <meta name="description" content="Verdant is an offline-first Android house-plant identifier, AI health diagnostician, hardware Lux light meter, care journal, and social plant community crafted by Bhavishya." />
+  <meta name="keywords" content="Verdant, Android plant app, AI plant identifier, plant health diagnostics, offline plant care, light meter lux foot-candles, Material Design 3, Bhvsy, Bhavishya" />
+  <meta name="author" content="Bhavishya" />
+  <meta name="theme-color" content="#0A110D" />
+
+  <!-- Canonical & Open Graph -->
+  <link rel="canonical" href="https://bhvsy.github.io/Verdant" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bhvsy.github.io/Verdant" />
+  <meta property="og:title" content="Verdant — Living Botanical Care & AI Diagnostics" />
+  <meta property="og:description" content="Full-featured Android house-plant identifier, AI health diagnostician, hardware light meter, care journal, and social plant community. 100% offline-first with zero forced login." />
+  <meta property="og:site_name" content="Verdant by Bhavishya" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23121D17'/%3E%3Cpath d='M18 46C18 26 33 15 48 15C48 32 37 47 19 47' fill='none' stroke='%2376D7A4' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 47L37 28' stroke='%2376D7A4' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       VERDANT DESIGN TOKENS — MIDNIGHT CONSERVATORY (DARK) & PARCHMENT (LIGHT)
+       ========================================================================= */
+    :root,
+    html[data-theme="dark"] {
+      --bg-primary: #0A110D;
+      --bg-elevated: rgba(18, 29, 23, 0.78);
+      --bg-card: rgba(25, 39, 31, 0.74);
+      --bg-card-solid: #19271F;
+      --bg-soft: rgba(118, 215, 164, 0.08);
+      --border-subtle: rgba(118, 215, 164, 0.16);
+      --border-strong: rgba(118, 215, 164, 0.42);
+      --text-primary: #ECF3EE;
+      --text-secondary: #B5C6BC;
+      --text-muted: #84978C;
+      --accent-mint: #76D7A4;
+      --accent-mint-hover: #8CE5B6;
+      --accent-mint-text: #09130E;
+      --accent-terra: #7A3B26;
+      --accent-terra-hover: #91472E;
+      --accent-terra-text: #FAF1EC;
+      --nav-bg: rgba(10, 17, 13, 0.74);
+      --spotlight-color: rgba(118, 215, 164, 0.14);
+      --spotlight-border: rgba(118, 215, 164, 0.45);
+      --shadow-card: 0 24px 60px -20px rgba(0, 0, 0, 0.72);
+    }
+
+    html[data-theme="light"] {
+      --bg-primary: #F5F3EC;
+      --bg-elevated: rgba(255, 255, 255, 0.84);
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --bg-card-solid: #FFFFFF;
+      --bg-soft: rgba(26, 107, 69, 0.07);
+      --border-subtle: rgba(26, 107, 69, 0.15);
+      --border-strong: rgba(26, 107, 69, 0.38);
+      --text-primary: #111B15;
+      --text-secondary: #435449;
+      --text-muted: #6C7D72;
+      --accent-mint: #1A6B45;
+      --accent-mint-hover: #145637;
+      --accent-mint-text: #F5F3EC;
+      --accent-terra: #8F442C;
+      --accent-terra-hover: #783722;
+      --accent-terra-text: #FAF5F0;
+      --nav-bg: rgba(245, 243, 236, 0.78);
+      --spotlight-color: rgba(26, 107, 69, 0.09);
+      --spotlight-border: rgba(26, 107, 69, 0.35);
+      --shadow-card: 0 24px 55px -22px rgba(17, 27, 21, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    .text-primary-v { color: var(--text-primary); }
+    .text-secondary-v { color: var(--text-secondary); }
+    .text-muted-v { color: var(--text-muted); }
+    .text-mint-v { color: var(--accent-mint); }
+    .bg-soft-v { background-color: var(--bg-soft); }
+    .border-subtle-v { border-color: var(--border-subtle); }
+
+    /* =========================================================================
+       SCROLL PROGRESS LASER BAR & SPRING CURSOR AURA
+       ========================================================================= */
+    #scrollLaser {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      z-index: 100;
+      background: linear-gradient(90deg, #1A6B45, #76D7A4, #E3B574, #76D7A4);
+      box-shadow: 0 0 14px rgba(118, 215, 164, 0.85);
+      pointer-events: none;
+      transition: width 0.06s linear;
+    }
+
+    #cursorAura {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(circle, rgba(118, 215, 164, 0.11) 0%, rgba(122, 59, 38, 0.04) 42%, transparent 70%);
+      transform: translate3d(-50%, -50%, 0);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      will-change: transform;
+    }
+    html[data-theme="light"] #cursorAura {
+      background: radial-gradient(circle, rgba(26, 107, 69, 0.08) 0%, rgba(143, 68, 44, 0.04) 42%, transparent 70%);
+    }
+
+    /* =========================================================================
+       MAGNETIC BUTTONS & BUTTON STYLES
+       ========================================================================= */
+    .magnetic-wrap {
+      display: inline-block;
+      will-change: transform;
+    }
+
+    .btn-mint {
+      background-color: var(--accent-mint);
+      color: var(--accent-mint-text);
+      box-shadow: 0 10px 30px -8px rgba(118, 215, 164, 0.45);
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-mint:hover {
+      background-color: var(--accent-mint-hover);
+      box-shadow: 0 16px 38px -8px rgba(118, 215, 164, 0.65);
+    }
+
+    .btn-terra {
+      background-color: var(--accent-terra);
+      color: var(--accent-terra-text);
+      box-shadow: 0 10px 28px -8px rgba(122, 59, 38, 0.5);
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-terra:hover {
+      background-color: var(--accent-terra-hover);
+      box-shadow: 0 16px 36px -8px rgba(122, 59, 38, 0.7);
+    }
+
+    .btn-glass {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+    .btn-glass:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-soft);
+    }
+
+    /* =========================================================================
+       HERO KINETIC ENTRANCE & SHIMMER GRADIENT
+       ========================================================================= */
+    .hero-line-mask {
+      overflow: hidden;
+      display: block;
+      padding-bottom: 0.08em;
+    }
+    .hero-line-inner {
+      display: block;
+      transform: translateY(112%) rotate(1.5deg);
+      opacity: 0;
+      animation: kineticLineReveal 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      will-change: transform, opacity;
+    }
+    .hero-delay-1 { animation-delay: 0.08s; }
+    .hero-delay-2 { animation-delay: 0.20s; }
+    .hero-delay-3 { animation-delay: 0.32s; }
+
+    @keyframes kineticLineReveal {
+      0% {
+        transform: translateY(112%) rotate(1.5deg);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0%) rotate(0deg);
+        opacity: 1;
+      }
+    }
+
+    .hero-fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: heroFadeUp 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .hero-fade-1 { animation-delay: 0.02s; }
+    .hero-fade-2 { animation-delay: 0.44s; }
+    .hero-fade-3 { animation-delay: 0.56s; }
+    .hero-fade-4 { animation-delay: 0.68s; }
+
+    @keyframes heroFadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .shimmer-botanical {
+      background: linear-gradient(
+        110deg,
+        #76D7A4 0%,
+        #BCEFD4 28%,
+        #E7C286 50%,
+        #76D7A4 72%,
+        #BCEFD4 100%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: botanicalShimmer 5.5s linear infinite;
+    }
+    html[data-theme="light"] .shimmer-botanical {
+      background: linear-gradient(
+        110deg,
+        #1A6B45 0%,
+        #2B9E68 30%,
+        #8F442C 52%,
+        #1A6B45 75%,
+        #2B9E68 100%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    @keyframes botanicalShimmer {
+      to {
+        background-position: 220% center;
+      }
+    }
+
+    @keyframes emeraldPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(118, 215, 164, 0.75);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 0 7px rgba(118, 215, 164, 0);
+        transform: scale(1.12);
+      }
+    }
+    .emerald-pulse-dot {
+      animation: emeraldPulse 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    /* =========================================================================
+       MOUSE-TRACKING SPOTLIGHT BENTO CARDS & 3D SCROLL REVEAL
+       ========================================================================= */
+    .spotlight-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background-color 0.4s ease;
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(
+        420px circle at var(--mx, -400px) var(--my, -400px),
+        var(--spotlight-border),
+        transparent 60%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .spotlight-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        460px circle at var(--mx, -400px) var(--my, -400px),
+        var(--spotlight-color),
+        transparent 65%
+      );
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .spotlight-card:hover::before,
+    .spotlight-card:hover::after {
+      opacity: 1;
+    }
+    .spotlight-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .reveal-3d {
+      opacity: 0;
+      transform: perspective(1000px) translateY(34px) rotateX(6deg) scale(0.98);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+    }
+    .reveal-3d.visible {
+      opacity: 1;
+      transform: perspective(1000px) translateY(0) rotateX(0deg) scale(1);
+    }
+
+    /* =========================================================================
+       DUAL-ROW INFINITE KINETIC MARQUEE
+       ========================================================================= */
+    .marquee-mask {
+      mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    }
+    .marquee-track-left {
+      display: flex;
+      width: max-content;
+      animation: marqueeLeft 34s linear infinite;
+      will-change: transform;
+    }
+    .marquee-track-right {
+      display: flex;
+      width: max-content;
+      animation: marqueeRight 38s linear infinite;
+      will-change: transform;
+    }
+    .marquee-container:hover .marquee-track-left,
+    .marquee-container:hover .marquee-track-right {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeLeft {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    @keyframes marqueeRight {
+      0% { transform: translate3d(-50%, 0, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    /* =========================================================================
+       3D PERSPECTIVE ANDROID PHONE MOCKUP + ORBITING TELEMETRY BADGES
+       ========================================================================= */
+    .phone-stage {
+      perspective: 1400px;
+    }
+
+    .phone-3d-shell {
+      transform-style: preserve-3d;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .phone-chassis {
+      position: relative;
+      background: #080E0B;
+      border: 6px solid #1C2B22;
+      box-shadow:
+        0 40px 95px -18px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(118, 215, 164, 0.25),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    /* Dynamic Specular Glass Reflection Gliding Across Bezel */
+    .phone-specular-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 35;
+      background: radial-gradient(
+        340px circle at var(--sx, 50%) var(--sy, 25%),
+        rgba(255, 255, 255, 0.13),
+        rgba(118, 215, 164, 0.04) 40%,
+        transparent 72%
+      );
+      mix-blend-mode: screen;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Orbiting Glassmorphic Telemetry Badges */
+    @keyframes orbitFloatA {
+      0%, 100% { transform: translate3d(0, 0px, 42px) rotate(-1.5deg); }
+      50% { transform: translate3d(0, -11px, 42px) rotate(1deg); }
+    }
+    @keyframes orbitFloatB {
+      0%, 100% { transform: translate3d(0, 0px, 48px) rotate(1.5deg); }
+      50% { transform: translate3d(0, 12px, 48px) rotate(-1deg); }
+    }
+    @keyframes orbitFloatC {
+      0%, 100% { transform: translate3d(0, 0px, 38px) rotate(-1deg); }
+      50% { transform: translate3d(0, -9px, 38px) rotate(1.5deg); }
+    }
+
+    .telemetry-badge-1 { animation: orbitFloatA 5.8s ease-in-out infinite; }
+    .telemetry-badge-2 { animation: orbitFloatB 6.6s ease-in-out infinite; }
+    .telemetry-badge-3 { animation: orbitFloatC 7.2s ease-in-out infinite; }
+
+    .phone-screen-scroll {
+      scrollbar-width: none;
+    }
+    .phone-screen-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .phone-tab-btn.active .phone-tab-pill {
+      background-color: #7A3B26;
+      color: #FAF1EC;
+      transform: scale(1.06);
+    }
+    .phone-tab-btn.active .phone-tab-label {
+      color: #ECF3EE;
+      font-weight: 600;
+    }
+
+    /* AI Laser Scan Sweep Animation inside Diagnose Tab */
+    @keyframes laserSweep {
+      0% { top: 6%; opacity: 0.2; }
+      15% { opacity: 1; }
+      50% { top: 88%; opacity: 1; }
+      85% { opacity: 1; }
+      100% { top: 6%; opacity: 0.2; }
+    }
+    .scanner-laser-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #76D7A4, #ECF3EE, #76D7A4, transparent);
+      box-shadow: 0 0 14px 2px rgba(118, 215, 164, 0.85);
+      animation: laserSweep 2.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+
+    .symptom-chip.active {
+      background-color: rgba(118, 215, 164, 0.2);
+      border-color: #76D7A4;
+      color: #76D7A4;
+    }
+
+    /* Heart burst animation */
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.45); }
+      100% { transform: scale(1); }
+    }
+    .heart-burst {
+      animation: heartPop 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Custom Range Slider for Light Meter */
+    input[type="range"].lux-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2D3D34 0%, #76D7A4 45%, #E7C286 78%, #E07A5F 100%);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].lux-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ECF3EE;
+      border: 3px solid #76D7A4;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].lux-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.16);
+    }
+    input[type="range"].lux-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ECF3EE;
+      border: 3px solid #76D7A4;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    /* FAQ Accordion */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+      opacity: 0;
+    }
+    .faq-item.open .faq-content {
+      max-height: 260px;
+      opacity: 1;
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#76D7A4]/30 selection:text-white">
+
+  <!-- Top Viewport Scroll-Progress Laser Bar -->
+  <div id="scrollLaser" aria-hidden="true"></div>
+
+  <!-- Smooth Spring Desktop Cursor Aura -->
+  <div id="cursorAura" aria-hidden="true"></div>
+
+  <!-- Full-Viewport Interactive Living Conservatory Particle & Sunbeam Canvas -->
+  <canvas id="conservatoryCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+  <!-- Direct APK Download Toast Notification -->
+  <div id="downloadToast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 right-6 z-50 max-w-sm opacity-0 translate-y-4 transition-all duration-300">
+    <div class="rounded-2xl bg-[#121D17]/95 backdrop-blur-xl border border-[#76D7A4]/45 px-4 py-3.5 shadow-2xl flex items-center gap-3 text-[#ECF3EE]">
+      <div class="w-9 h-9 rounded-xl bg-[#76D7A4]/20 text-[#76D7A4] flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+      </div>
+      <div>
+        <div class="text-xs font-semibold text-[#76D7A4]">Downloading Verdant.apk (v1.0.0 • 31 MB)</div>
+        <div class="text-[11px] text-[#84978C] mt-0.5">Tap the APK in your Android notification shade to install.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       1. GLASSMORPHIC STICKY NAVBAR (CLEAN — NO "OFFLINE READY" BADGE)
+       ======================================================================= -->
+  <header id="navbar" class="sticky top-0 z-50 border-b border-subtle-v transition-colors duration-300" style="background: var(--nav-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Custom SVG Botanical Emblem + Verdant Wordmark -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-10 h-10 rounded-2xl flex items-center justify-center bg-[#121D17] border border-[#76D7A4]/35 shadow-md group-hover:scale-105 group-hover:border-[#76D7A4] transition-all duration-300">
+          <svg class="w-5 h-5 text-[#76D7A4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </div>
+        <span class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-primary-v">Verdant</span>
+      </a>
+
+      <!-- Smooth-Scroll Section Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-secondary-v" aria-label="Main Navigation">
+        <a href="#features" class="hover:text-mint-v transition-colors">Features</a>
+        <a href="#light-meter" class="hover:text-mint-v transition-colors">Light Meter</a>
+        <a href="#architecture" class="hover:text-mint-v transition-colors">Architecture</a>
+        <a href="#release" class="hover:text-mint-v transition-colors">Release</a>
+      </nav>
+
+      <!-- Right Controls: Bhvsy Link, Theme Toggle, Magnetic Download CTA -->
+      <div class="flex items-center gap-2.5 sm:gap-3.5">
+        <a href="https://bhvsy.github.io/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-secondary-v hover:text-mint-v transition-colors px-2.5 py-1.5 rounded-xl">
+          <span>Bhvsy</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <!-- Light / Dark Theme Toggle -->
+        <button id="themeToggleBtn" type="button" aria-label="Toggle Light and Dark Theme" class="w-10 h-10 rounded-xl border border-subtle-v bg-soft-v flex items-center justify-center text-secondary-v hover:text-primary-v hover:border-[#76D7A4]/50 transition-all">
+          <svg id="sunIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <!-- Magnetic Primary Download APK CTA -->
+        <div class="magnetic-wrap">
+          <a href="https://github.com/Bhvsy/Verdant/releases/download/v1.0.0/Verdant.apk" download="Verdant.apk" onclick="triggerDirectDownloadToast()" class="btn-mint inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Download APK</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" type="button" aria-label="Open Navigation Menu" class="md:hidden w-10 h-10 rounded-xl border border-subtle-v bg-soft-v flex items-center justify-center text-primary-v">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-subtle-v px-4 py-4 space-y-1.5" style="background: var(--bg-card-solid);">
+      <a href="#features" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-secondary-v hover:bg-soft-v hover:text-primary-v">Features</a>
+      <a href="#light-meter" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-secondary-v hover:bg-soft-v hover:text-primary-v">Light Meter</a>
+      <a href="#architecture" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-secondary-v hover:bg-soft-v hover:text-primary-v">Architecture</a>
+      <a href="#release" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-secondary-v hover:bg-soft-v hover:text-primary-v">Release</a>
+      <div class="pt-2.5 mt-2 border-t border-subtle-v flex items-center justify-between px-3.5">
+        <a href="https://bhvsy.github.io/" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-mint-v">Crafted by Bhavishya ↗</a>
+        <span class="text-xs text-muted-v">Android • Material 3</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+    <!-- =====================================================================
+         2. HERO SECTION WITH KINETIC TYPOGRAPHY & 3D INTERACTIVE PHONE
+         ===================================================================== -->
+    <section class="relative pt-12 pb-24 sm:pt-20 sm:pb-32 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-10 items-center">
+
+          <!-- Left Column: Hero Eyebrow + Kinetic Masked Headline + CTAs -->
+          <div class="lg:col-span-6 space-y-7">
+            <!-- Sleek Glassmorphic Pill Badge in Clean Geometric Sans-Serif ('Plus Jakarta Sans') -->
+            <div class="hero-fade-up hero-fade-1">
+              <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-subtle-v shadow-lg" style="background: var(--bg-card); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; letter-spacing: normal;">
+                <span class="w-2 h-2 rounded-full bg-[#76D7A4] emerald-pulse-dot shrink-0"></span>
+                <span class="text-xs sm:text-[13px] text-primary-v">
+                  Android <span class="mx-1.5 text-muted-v">•</span> Offline-First <span class="mx-1.5 text-muted-v">•</span> Release v1.0 <span class="mx-1.5 text-muted-v">•</span> by
+                  <a href="https://bhvsy.github.io/" target="_blank" rel="noopener noreferrer" class="text-mint-v hover:underline underline-offset-4 transition-colors">Bhavishya</a>
+                </span>
+              </div>
+            </div>
+
+            <!-- Kinetic Masked Line-by-Line Headline -->
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.06] font-semibold tracking-tight text-primary-v">
+              <span class="hero-line-mask">
+                <span class="hero-line-inner hero-delay-1">Your Living</span>
+              </span>
+              <span class="hero-line-mask">
+                <span class="hero-line-inner hero-delay-2"><span class="italic font-medium shimmer-botanical">Botanical</span> Conservatory,</span>
+              </span>
+              <span class="hero-line-mask">
+                <span class="hero-line-inner hero-delay-3">Powered by AI.</span>
+              </span>
+            </h1>
+
+            <!-- Editorial Subtitle -->
+            <p class="hero-fade-up hero-fade-2 text-base sm:text-lg leading-relaxed text-secondary-v max-w-xl">
+              Instant AI leaf &amp; pot pathology diagnostics, a multi-turn Dr. Verdant horticulturist, real hardware Lux light metering, and a 100% offline Room SQLite journal—launching straight into your plant collection with <strong class="text-primary-v font-semibold">zero forced login</strong>.
+            </p>
+
+            <!-- Magnetic Primary CTA Row -->
+            <div class="hero-fade-up hero-fade-3 flex flex-wrap items-center gap-4 pt-1">
+              <div class="magnetic-wrap">
+                <a href="https://github.com/Bhvsy/Verdant/releases/download/v1.0.0/Verdant.apk" download="Verdant.apk" onclick="triggerDirectDownloadToast()" class="btn-mint inline-flex items-center gap-3.5 px-6 py-3.5 rounded-2xl text-left">
+                  <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                  <span>
+                    <span class="block text-sm sm:text-base font-bold leading-tight">Download Verdant.apk</span>
+                    <span class="block text-[11px] font-mono opacity-85 mt-0.5">v1.0.0 • 31 MB • Direct Release</span>
+                  </span>
+                </a>
+              </div>
+
+              <div class="magnetic-wrap">
+                <a href="#light-meter" class="btn-terra inline-flex items-center gap-2.5 px-5 py-4 rounded-2xl text-sm font-semibold">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/>
+                  </svg>
+                  <span>Test Light Sensor</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Spec Highlights Strip -->
+            <div class="hero-fade-up hero-fade-4 grid grid-cols-3 gap-3 pt-3 max-w-lg">
+              <div class="rounded-2xl border border-subtle-v bg-soft-v px-3.5 py-3">
+                <div class="font-mono text-sm sm:text-base font-semibold text-mint-v">100%</div>
+                <div class="text-xs text-secondary-v mt-0.5">Offline SQLite</div>
+              </div>
+              <div class="rounded-2xl border border-subtle-v bg-soft-v px-3.5 py-3">
+                <div class="font-mono text-sm sm:text-base font-semibold text-mint-v">0 Perms</div>
+                <div class="text-xs text-secondary-v mt-0.5">Photo Picker</div>
+              </div>
+              <div class="rounded-2xl border border-subtle-v bg-soft-v px-3.5 py-3">
+                <div class="font-mono text-sm sm:text-base font-semibold text-mint-v">3 Modes</div>
+                <div class="text-xs text-secondary-v mt-0.5">Dr. Verdant AI</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: 3D PERSPECTIVE ANDROID PHONE MOCKUP (ZERO INSTRUCTION TEXT) -->
+          <div class="lg:col-span-6 flex justify-center">
+            <div id="phoneStage" class="phone-stage relative w-full max-w-[380px] flex items-center justify-center py-4">
+
+              <!-- Orbiting Glassmorphic Telemetry Badge 1 (Top Left) -->
+              <div class="telemetry-badge-1 hidden sm:flex items-center gap-2.5 absolute -left-14 top-14 z-30 px-3.5 py-2.5 rounded-2xl border border-[#76D7A4]/35 shadow-2xl pointer-events-none" style="background: rgba(18, 29, 23, 0.88); backdrop-filter: blur(16px);">
+                <div class="w-8 h-8 rounded-xl bg-[#76D7A4]/20 text-[#76D7A4] flex items-center justify-center font-mono text-xs font-bold">96</div>
+                <div>
+                  <div class="text-[11px] font-semibold text-[#ECF3EE]">Health Score 96/100</div>
+                  <div class="text-[10px] font-mono text-[#76D7A4]">Thriving • Monstera</div>
+                </div>
+              </div>
+
+              <!-- Orbiting Glassmorphic Telemetry Badge 2 (Middle Right) -->
+              <div class="telemetry-badge-2 hidden sm:flex items-center gap-2.5 absolute -right-14 top-1/2 -translate-y-1/2 z-30 px-3.5 py-2.5 rounded-2xl border border-[#76D7A4]/35 shadow-2xl pointer-events-none" style="background: rgba(18, 29, 23, 0.88); backdrop-filter: blur(16px);">
+                <div class="w-8 h-8 rounded-xl bg-[#7A3B26]/60 text-[#FAF1EC] flex items-center justify-center">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+                </div>
+                <div>
+                  <div class="text-[11px] font-mono font-semibold text-[#ECF3EE]">485 fc • Bright Indirect</div>
+                  <div class="text-[10px] text-[#B5C6BC]">Hardware Lux Sensor</div>
+                </div>
+              </div>
+
+              <!-- Orbiting Glassmorphic Telemetry Badge 3 (Bottom Left) -->
+              <div class="telemetry-badge-3 hidden sm:flex items-center gap-2.5 absolute -left-12 bottom-20 z-30 px-3.5 py-2.5 rounded-2xl border border-[#76D7A4]/35 shadow-2xl pointer-events-none" style="background: rgba(18, 29, 23, 0.88); backdrop-filter: blur(16px);">
+                <span class="text-[#76D7A4] text-sm">✦</span>
+                <div>
+                  <div class="text-[11px] font-semibold text-[#ECF3EE]">Dr. Verdant</div>
+                  <div class="text-[10px] font-mono text-[#B5C6BC]">Deep Analysis Ready</div>
+                </div>
+              </div>
+
+              <!-- 3D Tilting Android Device Frame -->
+              <div id="phone3dShell" class="phone-3d-shell w-full max-w-[366px]">
+                <div class="phone-chassis w-full h-[732px] rounded-[44px] flex flex-col text-[#ECF3EE] select-none">
+                  <!-- Dynamic Specular Light Sheen -->
+                  <div id="phoneSheen" class="phone-specular-sheen"></div>
+
+                  <!-- Android Heads-Up Push Notification Banner (Triggered from Settings Tab) -->
+                  <div id="phoneToast" class="pointer-events-none absolute top-11 left-3 right-3 z-40 opacity-0 -translate-y-5 transition-all duration-300">
+                    <div class="rounded-2xl bg-[#18271E] border border-[#76D7A4]/45 p-3 shadow-2xl flex items-start gap-2.5">
+                      <div class="w-8 h-8 rounded-full bg-[#76D7A4]/20 flex items-center justify-center shrink-0 text-[#76D7A4]">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                      </div>
+                      <div class="min-w-0 flex-1">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="text-[11px] font-semibold text-[#76D7A4]">Verdant • Status Update</span>
+                          <span class="text-[10px] font-mono text-[#84978C]">now</span>
+                        </div>
+                        <p id="phoneToastMsg" class="text-[11px] text-[#ECF3EE] leading-snug mt-0.5">Maya shared a "New Leaf" update on Monstera Thai Constellation!</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Android Status Bar -->
+                  <div class="px-6 pt-3 pb-2 flex items-center justify-between text-[11px] font-mono text-[#ECF3EE] bg-[#0A110D] shrink-0">
+                    <span>3:07</span>
+                    <div class="w-16 h-4 rounded-full bg-[#131E18] border border-white/5"></div>
+                    <div class="flex items-center gap-1.5">
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-6-4.5c3.3-3.3 8.7-3.3 12 0l1.4-1.4c-4.1-4.1-10.7-4.1-14.8 0l1.4 1.4zm-3.5-3.5c5.2-5.2 13.8-5.2 19 0l1.4-1.4c-6-6-15.8-6-21.8 0l1.4 1.4z"/></svg>
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+                    </div>
+                  </div>
+
+                  <!-- Dynamic Phone Screen Container -->
+                  <div class="flex-1 overflow-y-auto phone-screen-scroll bg-[#0A110D] px-4 pb-4">
+
+                    <!-- ==================== TAB 1: JUNGLE ==================== -->
+                    <div id="screen-jungle" class="phone-screen space-y-3.5 pt-1">
+                      <!-- Header -->
+                      <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                          <div class="w-9 h-9 rounded-full bg-[#1B3E2A] border border-[#76D7A4]/30 flex items-center justify-center font-serif text-base text-[#76D7A4]">P</div>
+                          <div>
+                            <div class="font-serif text-lg leading-tight text-[#ECF3EE]">Verdant</div>
+                            <div class="text-[11px] text-[#84978C]">Plant Keeper • Grower</div>
+                          </div>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#142119] border border-[#76D7A4]/20 text-[10px] font-mono text-[#9CB0A4]">
+                          <span class="w-1.5 h-1.5 rounded-full bg-[#76D7A4]"></span>
+                          Offline Ready
+                        </span>
+                      </div>
+
+                      <!-- Hero Conservatory Banner -->
+                      <div class="relative rounded-2xl overflow-hidden p-4 border border-[#76D7A4]/25" style="background: linear-gradient(145deg, #172B1F 0%, #0E1912 60%, #241813 100%);">
+                        <svg class="absolute right-0 top-0 h-full w-32 opacity-15 text-[#76D7A4]" viewBox="0 0 120 140" fill="none" stroke="currentColor" stroke-width="1.2">
+                          <path d="M20 0v140M60 0v140M100 0v140M0 40h120M0 90h120"/>
+                          <path d="M70 110c0-30 20-50 45-55-5 25-20 45-45 55z" fill="currentColor" opacity="0.35"/>
+                        </svg>
+                        <div class="relative z-10">
+                          <h3 class="font-serif text-[17px] leading-snug text-[#ECF3EE]">Living Botanical Care &amp; Diagnostics</h3>
+                          <p class="text-[11px] text-[#B5C6BC] mt-1 leading-relaxed">Upload a leaf or pot photo for instant AI diagnostics, watering plans, and care tracking.</p>
+                          <div class="grid grid-cols-2 gap-2 mt-3.5">
+                            <button type="button" onclick="switchPhoneTab('diagnose')" class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#76D7A4] text-[#09130E] text-xs font-semibold hover:bg-[#8CE5B6] transition-colors">
+                              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>
+                              Scan Leaf
+                            </button>
+                            <button type="button" onclick="scrollToLightMeter()" class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#7A3B26] text-[#FAF1EC] text-xs font-semibold hover:bg-[#91472E] transition-colors">
+                              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+                              Light Meter
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Dr. Verdant Daily Care Tip -->
+                      <div class="rounded-2xl bg-[#131F18] border border-[#76D7A4]/15 p-3.5">
+                        <div class="flex items-center justify-between mb-1.5">
+                          <div class="flex items-center gap-1.5 text-xs font-medium text-[#ECF3EE]">
+                            <span id="tipSparkle" class="text-[#76D7A4] inline-block transition-transform duration-500">✦</span> Dr. Verdant • Daily Care Tip
+                          </div>
+                          <button type="button" onclick="cycleDailyTip()" class="text-[11px] font-semibold text-[#76D7A4] hover:underline">Get Tip</button>
+                        </div>
+                        <p id="dailyTipText" class="text-[11px] leading-relaxed text-[#9CB0A4]">
+                          Tap 'Get Tip' for a tailored low-latency care tip based on the plants in your jungle.
+                        </p>
+                      </div>
+
+                      <!-- My Jungle Header -->
+                      <div class="flex items-center justify-between pt-0.5">
+                        <div class="font-serif text-base text-[#ECF3EE]">My Jungle (2)</div>
+                        <button type="button" onclick="showPhoneToast('Install Verdant APK to add unlimited plants offline!')" class="px-3 py-1.5 rounded-xl bg-[#7A3B26] text-[#FAF1EC] text-[11px] font-medium hover:bg-[#91472E] transition-colors">
+                          + Add Plant
+                        </button>
+                      </div>
+
+                      <!-- Plant Card 1: Monstera with Animated SVG Health Ring -->
+                      <div class="rounded-2xl bg-[#131F18] border border-[#76D7A4]/15 p-3 flex items-center gap-3">
+                        <div class="relative w-12 h-12 rounded-xl bg-[#1B3023] border border-[#76D7A4]/20 flex items-center justify-center shrink-0">
+                          <svg class="w-7 h-7 text-[#76D7A4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22V12"/><path d="M12 12C7 12 4 8 4 4c4 0 8 2 8 8Z"/><path d="M12 12c5 0 8-4 8-8-4 0-8 2-8 8Z"/></svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                          <div class="flex items-center justify-between gap-1">
+                            <div class="text-xs font-semibold text-[#ECF3EE] truncate">Momo</div>
+                            <div class="flex items-center gap-1.5">
+                              <svg class="w-4 h-4 -rotate-90" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="9" fill="none" stroke="rgba(118,215,164,0.2)" stroke-width="2.5"/>
+                                <circle cx="12" cy="12" r="9" fill="none" stroke="#76D7A4" stroke-width="2.5" stroke-dasharray="56.5" stroke-dashoffset="3.4" stroke-linecap="round"/>
+                              </svg>
+                              <span class="text-[10px] font-mono font-semibold text-[#76D7A4]">96</span>
+                            </div>
+                          </div>
+                          <div class="text-[10px] italic text-[#84978C] truncate">Monstera deliciosa • South Sheer</div>
+                          <div class="flex items-center justify-between mt-2">
+                            <span id="momo-status" class="text-[10px] font-mono text-[#E7C286]">Due today</span>
+                            <button id="momo-water-btn" type="button" onclick="waterPlant('momo')" class="px-2.5 py-1 rounded-lg bg-[#76D7A4]/20 text-[#76D7A4] text-[10px] font-semibold hover:bg-[#76D7A4] hover:text-[#09130E] transition-all">
+                              💧 Water
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Plant Card 2: Calathea with Animated SVG Health Ring -->
+                      <div class="rounded-2xl bg-[#131F18] border border-[#76D7A4]/15 p-3 flex items-center gap-3">
+                        <div class="relative w-12 h-12 rounded-xl bg-[#222B1D] border border-[#76D7A4]/20 flex items-center justify-center shrink-0">
+                          <svg class="w-7 h-7 text-[#9DE4BF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22v-9"/><path d="M12 13c-4 0-7-3-7-8 4 0 7 3 7 8Z"/><path d="M12 13c4 0 7-3 7-8-4 0-7 3-7 8Z"/><path d="M12 13V4"/></svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                          <div class="flex items-center justify-between gap-1">
+                            <div class="text-xs font-semibold text-[#ECF3EE] truncate">Cali</div>
+                            <div class="flex items-center gap-1.5">
+                              <svg class="w-4 h-4 -rotate-90" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="9" fill="none" stroke="rgba(118,215,164,0.2)" stroke-width="2.5"/>
+                                <circle cx="12" cy="12" r="9" fill="none" stroke="#9DE4BF" stroke-width="2.5" stroke-dasharray="56.5" stroke-dashoffset="9.6" stroke-linecap="round"/>
+                              </svg>
+                              <span class="text-[10px] font-mono font-semibold text-[#9DE4BF]">84</span>
+                            </div>
+                          </div>
+                          <div class="text-[10px] italic text-[#84978C] truncate">Calathea orbifolia • East Window</div>
+                          <div class="flex items-center justify-between mt-2">
+                            <span id="cali-status" class="text-[10px] font-mono text-[#9CB0A4]">In 2 days</span>
+                            <button id="cali-water-btn" type="button" onclick="waterPlant('cali')" class="px-2.5 py-1 rounded-lg bg-[#76D7A4]/20 text-[#76D7A4] text-[10px] font-semibold hover:bg-[#76D7A4] hover:text-[#09130E] transition-all">
+                              💧 Water
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- ==================== TAB 2: DIAGNOSE ==================== -->
+                    <div id="screen-diagnose" class="phone-screen hidden space-y-3 pt-1">
+                      <div>
+                        <h3 class="font-serif text-lg text-[#ECF3EE]">AI Leaf &amp; Pot Scanner</h3>
+                        <p class="text-[11px] text-[#84978C] mt-0.5">Real-time species ID, pest &amp; root pathology diagnosis, and tailored recovery plans.</p>
+                      </div>
+
+                      <!-- Scanner Form View with Sweeping Emerald Laser -->
+                      <div id="diagnose-form" class="rounded-2xl bg-[#131F18] border border-[#76D7A4]/15 p-3.5 space-y-3">
+                        <div class="relative h-28 rounded-xl overflow-hidden flex items-center justify-center border border-[#76D7A4]/25" style="background: radial-gradient(circle at 30% 30%, #244931, #0E1B13);">
+                          <!-- Sweeping Emerald Laser Line -->
+                          <div class="scanner-laser-line"></div>
+                          <svg class="w-24 h-24 text-[#76D7A4]/85" viewBox="0 0 100 100" fill="none">
+                            <path d="M20 82C25 45 50 18 85 15C82 52 58 78 20 82Z" fill="#276348" stroke="#76D7A4" stroke-width="2"/>
+                            <path d="M20 82L78 22" stroke="#9DE4BF" stroke-width="1.8" stroke-linecap="round"/>
+                            <path d="M40 62L36 42M54 47L48 30M65 36L60 22M46 56L64 58M58 43L73 44" stroke="#9DE4BF" stroke-width="1.2" opacity="0.75"/>
+                          </svg>
+                          <span class="absolute bottom-2 right-2 text-[9px] font-mono px-2 py-0.5 rounded-full bg-black/55 text-[#76D7A4] border border-[#76D7A4]/30">AI Vision Active</span>
+                        </div>
+
+                        <div>
+                          <div class="text-[11px] font-medium text-[#ECF3EE] mb-2">Observed Symptoms (Optional)</div>
+                          <div class="flex flex-wrap gap-1.5" id="symptomChips">
+                            <button type="button" onclick="toggleSymptom(this)" class="symptom-chip px-2.5 py-1 rounded-full text-[10px] border border-[#76D7A4]/25 text-[#B5C6BC] transition-colors">Yellowing leaves</button>
+                            <button type="button" onclick="toggleSymptom(this)" class="symptom-chip px-2.5 py-1 rounded-full text-[10px] border border-[#76D7A4]/25 text-[#B5C6BC] transition-colors">Brown crispy tips</button>
+                            <button type="button" onclick="toggleSymptom(this)" class="symptom-chip px-2.5 py-1 rounded-full text-[10px] border border-[#76D7A4]/25 text-[#B5C6BC] transition-colors">Drooping stems</button>
+                            <button type="button" onclick="toggleSymptom(this)" class="symptom-chip px-2.5 py-1 rounded-full text-[10px] border border-[#76D7A4]/25 text-[#B5C6BC] transition-colors">Webbing or pests</button>
+                            <button type="button" onclick="toggleSymptom(this)" class="symptom-chip px-2.5 py-1 rounded-full text-[10px] border border-[#76D7A4]/25 text-[#B5C6BC] transition-colors">Leaf spots</button>
+                            <button type="button" onclick="toggleSymptom(this)" class="symptom-chip px-2.5 py-1 rounded-full text-[10px] border border-[#76D7A4]/25 text-[#B5C6BC] transition-colors">Soggy soil</button>
+                          </div>
+                        </div>
+
+                        <button type="button" onclick="runSimulatedDiagnosis()" class="w-full py-2.5 px-3 rounded-xl bg-[#76D7A4] text-[#09130E] text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-[#8CE5B6] transition-colors shadow-md">
+                          <span>✦ Analyze Leaf</span>
+                        </button>
+                      </div>
+
+                      <!-- Simulated Diagnosis Result View -->
+                      <div id="diagnose-result" class="hidden rounded-2xl bg-[#131F18] border border-[#76D7A4]/35 p-3.5 space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                          <div>
+                            <span class="text-[10px] font-mono text-[#76D7A4]">98% ID CONFIDENCE</span>
+                            <h4 class="font-serif text-base text-[#ECF3EE] leading-tight">Monstera deliciosa</h4>
+                            <div class="text-[10px] italic text-[#84978C]">Swiss Cheese Plant</div>
+                          </div>
+                          <div class="text-right">
+                            <div class="text-base font-mono font-bold text-[#76D7A4]">88/100</div>
+                            <div class="text-[9px] font-mono text-[#9DE4BF]">THRIVING</div>
+                          </div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-[#0C1510] border border-[#76D7A4]/15 text-[11px] space-y-1">
+                          <div class="font-semibold text-[#ECF3EE]">Pathology Summary:</div>
+                          <p id="diag-issues-text" class="text-[#9CB0A4] leading-snug">Mild ambient humidity dip detected on leaf margins. No root rot or spider mite webbing observed.</p>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-[#0C1510] border border-[#76D7A4]/15 text-[11px] space-y-1">
+                          <div class="font-semibold text-[#76D7A4]">Recovery &amp; Care Plan:</div>
+                          <p class="text-[#9CB0A4] leading-snug">Water every 7–9 days when top 2 inches feel dry. Place in Bright Indirect light (500–900 fc). Humidity 55–70%.</p>
+                        </div>
+                        <button type="button" onclick="resetDiagnosis()" class="w-full py-2 rounded-xl border border-[#76D7A4]/35 text-[11px] font-semibold text-[#76D7A4] hover:bg-[#76D7A4]/10 transition-colors">
+                          Scan Another Leaf
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- ==================== TAB 3: COMMUNITY ==================== -->
+                    <div id="screen-community" class="phone-screen hidden space-y-3 pt-1">
+                      <div class="flex items-center justify-between">
+                        <h3 class="font-serif text-lg text-[#ECF3EE]">Plant Community</h3>
+                        <span class="text-[10px] font-mono text-[#76D7A4]">Offline + Sync</span>
+                      </div>
+
+                      <!-- Tag Filter Pills -->
+                      <div id="communityTagFilters" class="flex gap-1.5 overflow-x-auto phone-screen-scroll pb-0.5">
+                        <button type="button" onclick="filterCommunityPosts('all', this)" class="comm-filter-btn shrink-0 px-2.5 py-1 rounded-full bg-[#7A3B26] text-[#FAF1EC] text-[10px] font-medium transition-colors">All</button>
+                        <button type="button" onclick="filterCommunityPosts('New Leaf', this)" class="comm-filter-btn shrink-0 px-2.5 py-1 rounded-full bg-[#131F18] border border-[#76D7A4]/20 text-[#9CB0A4] text-[10px] transition-colors">New Leaf</button>
+                        <button type="button" onclick="filterCommunityPosts('Recovery', this)" class="comm-filter-btn shrink-0 px-2.5 py-1 rounded-full bg-[#131F18] border border-[#76D7A4]/20 text-[#9CB0A4] text-[10px] transition-colors">Recovery</button>
+                        <button type="button" onclick="filterCommunityPosts('Propagation', this)" class="comm-filter-btn shrink-0 px-2.5 py-1 rounded-full bg-[#131F18] border border-[#76D7A4]/20 text-[#9CB0A4] text-[10px] transition-colors">Propagation</button>
+                      </div>
+
+                      <!-- Community Post 1 -->
+                      <div data-tag="New Leaf" class="comm-post rounded-2xl bg-[#131F18] border border-[#76D7A4]/15 p-3 space-y-2">
+                        <div class="flex items-center justify-between">
+                          <div class="flex items-center gap-2">
+                            <div class="w-7 h-7 rounded-full bg-[#214530] flex items-center justify-center text-[11px] font-serif text-[#76D7A4]">M</div>
+                            <div>
+                              <div class="text-[11px] font-semibold text-[#ECF3EE]">Maya Lin <span class="font-normal text-[#84978C]">@mayagrows</span></div>
+                              <div class="text-[9px] text-[#84978C]">Monstera Thai Constellation • 2h ago</div>
+                            </div>
+                          </div>
+                          <span class="px-2 py-0.5 rounded-full bg-[#76D7A4]/15 text-[#76D7A4] text-[9px] font-mono">New Leaf</span>
+                        </div>
+                        <p class="text-[11px] text-[#C5D4CB] leading-relaxed">Finally unfurled a fenestrated beauty after moving her to 680 fc bright indirect light! ✨</p>
+                        <div class="flex items-center justify-between pt-1 border-t border-white/5">
+                          <span class="text-[9px] font-mono text-[#76D7A4]/85">✦ AI Caption</span>
+                          <div class="flex items-center gap-3">
+                            <button type="button" onclick="toggleLike(this, 'like1')" class="flex items-center gap-1 text-[11px] text-[#9CB0A4] hover:text-[#76D7A4] transition-colors">
+                              <span class="heart-icon inline-block">♡</span> <span id="like1">24</span>
+                            </button>
+                            <span class="text-[11px] text-[#84978C]">💬 5</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Community Post 2 -->
+                      <div data-tag="Recovery" class="comm-post rounded-2xl bg-[#131F18] border border-[#76D7A4]/15 p-3 space-y-2">
+                        <div class="flex items-center justify-between">
+                          <div class="flex items-center gap-2">
+                            <div class="w-7 h-7 rounded-full bg-[#3D251C] flex items-center justify-center text-[11px] font-serif text-[#E7C286]">A</div>
+                            <div>
+                              <div class="text-[11px] font-semibold text-[#ECF3EE]">Arjun K. <span class="font-normal text-[#84978C]">@arjunbotanica</span></div>
+                              <div class="text-[9px] text-[#84978C]">Calathea Makoyana • 5h ago</div>
+                            </div>
+                          </div>
+                          <span class="px-2 py-0.5 rounded-full bg-[#7A3B26]/65 text-[#FAF1EC] text-[9px] font-mono">Recovery</span>
+                        </div>
+                        <p class="text-[11px] text-[#C5D4CB] leading-relaxed">Switched to distilled water per Dr. Verdant's Deep Analysis—health score jumped from 64 to 88 in three weeks.</p>
+                        <div class="flex items-center justify-between pt-1 border-t border-white/5">
+                          <span class="text-[9px] font-mono text-[#84978C]">Health Score: 88</span>
+                          <div class="flex items-center gap-3">
+                            <button type="button" onclick="toggleLike(this, 'like2')" class="flex items-center gap-1 text-[11px] text-[#9CB0A4] hover:text-[#76D7A4] transition-colors">
+                              <span class="heart-icon inline-block">♡</span> <span id="like2">19</span>
+                            </button>
+                            <span class="text-[11px] text-[#84978C]">💬 3</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Community Post 3 -->
+                      <div data-tag="Propagation" class="comm-post rounded-2xl bg-[#131F18] border border-[#76D7A4]/15 p-3 space-y-2">
+                        <div class="flex items-center justify-between">
+                          <div class="flex items-center gap-2">
+                            <div class="w-7 h-7 rounded-full bg-[#1C382A] flex items-center justify-center text-[11px] font-serif text-[#76D7A4]">S</div>
+                            <div>
+                              <div class="text-[11px] font-semibold text-[#ECF3EE]">Sana R. <span class="font-normal text-[#84978C]">@sanaroots</span></div>
+                              <div class="text-[9px] text-[#84978C]">Philodendron Micans • 1d ago</div>
+                            </div>
+                          </div>
+                          <span class="px-2 py-0.5 rounded-full bg-[#76D7A4]/15 text-[#76D7A4] text-[9px] font-mono">Propagation</span>
+                        </div>
+                        <p class="text-[11px] text-[#C5D4CB] leading-relaxed">Sphagnum moss prop box hit 100% node rooting in 14 days! Ready for chunky aroid soil.</p>
+                        <div class="flex items-center justify-between pt-1 border-t border-white/5">
+                          <span class="text-[9px] font-mono text-[#76D7A4]/85">✦ AI Caption</span>
+                          <div class="flex items-center gap-3">
+                            <button type="button" onclick="toggleLike(this, 'like3')" class="flex items-center gap-1 text-[11px] text-[#9CB0A4] hover:text-[#76D7A4] transition-colors">
+                              <span class="heart-icon inline-block">♡</span> <span id="like3">31</span>
+                            </button>
+                            <span class="text-[11px] text-[#84978C]">💬 8</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- ==================== TAB 4: BOTANIST ==================== -->
+                    <div id="screen-botanist" class="phone-screen hidden flex flex-col h-full pt-1 space-y-2.5">
+                      <div>
+                        <h3 class="font-serif text-lg text-[#ECF3EE]">Dr. Verdant • AI Botanist</h3>
+                        <div id="botanistSubtitle" class="text-[11px] text-[#84978C]">Ultra-fast care tips</div>
+                      </div>
+
+                      <!-- 3-Segment Mode Switcher -->
+                      <div class="grid grid-cols-3 rounded-full bg-[#131F18] border border-[#76D7A4]/20 p-0.5 text-[10px] font-medium">
+                        <button type="button" onclick="setBotanistMode('quick', this)" class="bot-mode-btn py-1.5 rounded-full bg-[#7A3B26] text-[#FAF1EC] transition-colors">⚡ Quick</button>
+                        <button type="button" onclick="setBotanistMode('web', this)" class="bot-mode-btn py-1.5 rounded-full text-[#9CB0A4] transition-colors">🌐 Web Search</button>
+                        <button type="button" onclick="setBotanistMode('deep', this)" class="bot-mode-btn py-1.5 rounded-full text-[#9CB0A4] transition-colors">🧠 Deep Analysis</button>
+                      </div>
+
+                      <!-- Chat / Starter Prompts Card -->
+                      <div class="rounded-2xl bg-[#131F18] border border-[#76D7A4]/15 p-3 space-y-2 flex-1">
+                        <div class="text-xs font-semibold text-[#ECF3EE]">Ask Your Master Horticulturist</div>
+                        <p class="text-[10px] text-[#84978C] leading-relaxed">Switch between Quick answers, live Google Search grounded horticulture, or Deep Analysis pathology.</p>
+
+                        <div id="botanistPrompts" class="space-y-1.5 pt-1">
+                          <button type="button" onclick="askDrVerdant('Why are my Monstera\'s lower leaves yellowing?')" class="w-full text-left px-3 py-2 rounded-full border border-[#76D7A4]/25 text-[10px] text-[#DCE8E0] hover:border-[#76D7A4] hover:bg-[#76D7A4]/10 transition-colors">
+                            Why are my Monstera's lower leaves yellowing?
+                          </button>
+                          <button type="button" onclick="askDrVerdant('Best organic treatment for spider mites indoors?')" class="w-full text-left px-3 py-2 rounded-full border border-[#76D7A4]/25 text-[10px] text-[#DCE8E0] hover:border-[#76D7A4] hover:bg-[#76D7A4]/10 transition-colors">
+                            Best organic treatment for spider mites indoors?
+                          </button>
+                          <button type="button" onclick="askDrVerdant('Design a propagation plan for a leggy Pothos')" class="w-full text-left px-3 py-2 rounded-full border border-[#76D7A4]/25 text-[10px] text-[#DCE8E0] hover:border-[#76D7A4] hover:bg-[#76D7A4]/10 transition-colors">
+                            Design a propagation plan for a leggy Pothos
+                          </button>
+                        </div>
+
+                        <!-- Dynamic Streaming Response Area -->
+                        <div id="botanistResponse" class="hidden space-y-2 pt-1">
+                          <div id="botanistUserQ" class="ml-auto max-w-[88%] rounded-xl bg-[#7A3B26]/70 px-2.5 py-1.5 text-[10px] text-[#FAF1EC]"></div>
+                          <div class="rounded-xl bg-[#0C1510] border border-[#76D7A4]/25 p-2.5 text-[10px] text-[#DCE8E0] leading-relaxed space-y-1.5">
+                            <div class="flex items-center justify-between">
+                              <span class="font-semibold text-[#76D7A4]">✦ Dr. Verdant</span>
+                              <span id="botanistModeTag" class="font-mono text-[9px] text-[#84978C]">Quick Mode</span>
+                            </div>
+                            <p id="botanistAnswerText"></p>
+                            <div id="botanistSources" class="hidden flex flex-wrap gap-1 pt-1">
+                              <span class="px-2 py-0.5 rounded-full bg-[#76D7A4]/15 text-[#76D7A4] text-[9px] font-mono">🌐 RHS Horticulture</span>
+                              <span class="px-2 py-0.5 rounded-full bg-[#76D7A4]/15 text-[#76D7A4] text-[9px] font-mono">🌐 Univ. Extension</span>
+                            </div>
+                          </div>
+                          <button type="button" onclick="resetBotanist()" class="text-[10px] text-[#76D7A4] hover:underline">← Back to starter prompts</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- ==================== TAB 5: SETTINGS ==================== -->
+                    <div id="screen-settings" class="phone-screen hidden space-y-3 pt-1">
+                      <h3 class="font-serif text-lg text-[#ECF3EE]">Profile &amp; Settings</h3>
+
+                      <!-- Profile Card -->
+                      <div class="rounded-2xl bg-[#131F18] border border-[#76D7A4]/15 p-3 space-y-2">
+                        <div class="flex items-center gap-2.5">
+                          <div class="w-10 h-10 rounded-full bg-[#1B3E2A] flex items-center justify-center font-serif text-base text-[#76D7A4]">P</div>
+                          <div>
+                            <div class="text-xs font-semibold text-[#ECF3EE]">Plant Keeper</div>
+                            <div class="text-[10px] text-[#84978C]">@plantkeeper • Grower</div>
+                          </div>
+                        </div>
+                        <p class="text-[10px] text-[#B5C6BC]">Building a thriving indoor conservatory, one leaf at a time.</p>
+                      </div>
+
+                      <!-- Account & Cloud Sync -->
+                      <div class="rounded-2xl bg-[#131F18] border border-[#76D7A4]/15 p-3 space-y-2">
+                        <div class="text-xs font-semibold text-[#ECF3EE] flex items-center gap-1.5">
+                          <span class="text-[#76D7A4]">☁</span> Account &amp; Cloud Sync
+                        </div>
+                        <p class="text-[10px] text-[#84978C] leading-snug">Sign in is completely optional. Connect Google anytime to sync across devices.</p>
+                        <button type="button" onclick="showPhoneToast('Optional Google Sign-In powered by Jetpack Credential Manager.')" class="w-full py-2 rounded-xl bg-[#76D7A4] text-[#09130E] text-[11px] font-semibold">
+                          Sign in with Google
+                        </button>
+                      </div>
+
+                      <!-- Theme Selector (Synced with Whole Website) -->
+                      <div class="rounded-2xl bg-[#131F18] border border-[#76D7A4]/15 p-3 space-y-2">
+                        <div class="text-xs font-semibold text-[#ECF3EE]">🌙 Theme &amp; Dark Mode</div>
+                        <div class="grid grid-cols-3 rounded-xl bg-[#0C1510] border border-[#76D7A4]/20 p-0.5 text-[10px]">
+                          <button type="button" onclick="setSiteTheme('dark')" id="phoneThemeSystem" class="py-1.5 rounded-lg text-[#9CB0A4]">System</button>
+                          <button type="button" onclick="setSiteTheme('light')" id="phoneThemeLight" class="py-1.5 rounded-lg text-[#9CB0A4]">Light</button>
+                          <button type="button" onclick="setSiteTheme('dark')" id="phoneThemeDark" class="py-1.5 rounded-lg bg-[#7A3B26] text-[#FAF1EC] font-medium">Dark</button>
+                        </div>
+                      </div>
+
+                      <!-- Push Notifications -->
+                      <div class="rounded-2xl bg-[#131F18] border border-[#76D7A4]/15 p-3 space-y-2">
+                        <div class="text-xs font-semibold text-[#ECF3EE]">🔔 Push Notifications</div>
+                        <button type="button" onclick="showPhoneToast('Maya shared a New Leaf update on Monstera Thai Constellation!')" class="w-full py-2 rounded-xl border border-[#76D7A4]/35 text-[10px] font-semibold text-[#76D7A4] hover:bg-[#76D7A4]/10 transition-colors">
+                          Send Test Status Notification
+                        </button>
+                      </div>
+                    </div>
+
+                  </div>
+
+                  <!-- Bottom 5-Tab Material 3 Navigation Bar -->
+                  <div class="bg-[#111B15] border-t border-white/5 px-2 pt-2 pb-3 grid grid-cols-5 gap-1 shrink-0">
+                    <button type="button" onclick="switchPhoneTab('jungle')" data-tab="jungle" class="phone-tab-btn active flex flex-col items-center gap-1">
+                      <span class="phone-tab-pill w-12 h-7 rounded-full flex items-center justify-center text-[#9CB0A4] transition-all">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>
+                      </span>
+                      <span class="phone-tab-label text-[10px] text-[#84978C]">Jungle</span>
+                    </button>
+                    <button type="button" onclick="switchPhoneTab('diagnose')" data-tab="diagnose" class="phone-tab-btn flex flex-col items-center gap-1">
+                      <span class="phone-tab-pill w-12 h-7 rounded-full flex items-center justify-center text-[#9CB0A4] transition-all">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>
+                      </span>
+                      <span class="phone-tab-label text-[10px] text-[#84978C]">Diagnose</span>
+                    </button>
+                    <button type="button" onclick="switchPhoneTab('community')" data-tab="community" class="phone-tab-btn flex flex-col items-center gap-1">
+                      <span class="phone-tab-pill w-12 h-7 rounded-full flex items-center justify-center text-[#9CB0A4] transition-all">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                      </span>
+                      <span class="phone-tab-label text-[10px] text-[#84978C]">Community</span>
+                    </button>
+                    <button type="button" onclick="switchPhoneTab('botanist')" data-tab="botanist" class="phone-tab-btn flex flex-col items-center gap-1">
+                      <span class="phone-tab-pill w-12 h-7 rounded-full flex items-center justify-center text-[#9CB0A4] transition-all">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+                      </span>
+                      <span class="phone-tab-label text-[10px] text-[#84978C]">Botanist</span>
+                    </button>
+                    <button type="button" onclick="switchPhoneTab('settings')" data-tab="settings" class="phone-tab-btn flex flex-col items-center gap-1">
+                      <span class="phone-tab-pill w-12 h-7 rounded-full flex items-center justify-center text-[#9CB0A4] transition-all">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                      </span>
+                      <span class="phone-tab-label text-[10px] text-[#84978C]">Settings</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. DUAL-ROW INFINITE KINETIC MARQUEE TICKER STRIP
+         ===================================================================== -->
+    <section aria-label="Core Capabilities Ticker" class="marquee-container py-7 border-y border-subtle-v marquee-mask overflow-hidden select-none" style="background: var(--bg-elevated);">
+      <div class="space-y-3">
+        <!-- Row 1 (Scrolls Left) -->
+        <div class="marquee-track-left flex items-center gap-4">
+          <div class="flex items-center gap-4 shrink-0">
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-semibold text-primary-v"><span class="text-mint-v">✦</span> AI Leaf Pathology</span>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-semibold text-primary-v"><span class="text-mint-v">☀</span> Hardware Lux Sensor</span>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-semibold text-primary-v"><span class="text-mint-v">⚡</span> Room SQLite Offline-First</span>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-semibold text-primary-v"><span class="text-mint-v">🧠</span> Dr. Verdant Deep Thinking</span>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-semibold text-primary-v"><span class="text-mint-v">🔓</span> Zero Forced Login</span>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-semibold text-primary-v"><span class="text-mint-v">🎨</span> Material You Dynamic Color</span>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-semibold text-primary-v"><span class="text-mint-v">☁</span> Bidirectional Cloud Sync</span>
+          </div>
+          <!-- Seamless Duplicate -->
+          <div class="flex items-center gap-4 shrink-0" aria-hidden="true">
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-semibold text-primary-v"><span class="text-mint-v">✦</span> AI Leaf Pathology</span>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-semibold text-primary-v"><span class="text-mint-v">☀</span> Hardware Lux Sensor</span>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-semibold text-primary-v"><span class="text-mint-v">⚡</span> Room SQLite Offline-First</span>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-semibold text-primary-v"><span class="text-mint-v">🧠</span> Dr. Verdant Deep Thinking</span>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-semibold text-primary-v"><span class="text-mint-v">🔓</span> Zero Forced Login</span>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-semibold text-primary-v"><span class="text-mint-v">🎨</span> Material You Dynamic Color</span>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-semibold text-primary-v"><span class="text-mint-v">☁</span> Bidirectional Cloud Sync</span>
+          </div>
+        </div>
+
+        <!-- Row 2 (Scrolls Right) -->
+        <div class="marquee-track-right flex items-center gap-4">
+          <div class="flex items-center gap-4 shrink-0">
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-medium text-secondary-v">Zero Storage Permissions</span>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-medium text-secondary-v">Cat &amp; Dog Pet Toxicity Checks</span>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-medium text-secondary-v">Google Search Grounded Horticulture</span>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-medium text-secondary-v">Adaptive Tablet Navigation Rail</span>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-medium text-secondary-v">Firebase App Check Protected</span>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-medium text-secondary-v">Auto-Recalculated Care Schedules</span>
+          </div>
+          <!-- Seamless Duplicate -->
+          <div class="flex items-center gap-4 shrink-0" aria-hidden="true">
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-medium text-secondary-v">Zero Storage Permissions</span>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-medium text-secondary-v">Cat &amp; Dog Pet Toxicity Checks</span>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-medium text-secondary-v">Google Search Grounded Horticulture</span>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-medium text-secondary-v">Adaptive Tablet Navigation Rail</span>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-medium text-secondary-v">Firebase App Check Protected</span>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-medium text-secondary-v">Auto-Recalculated Care Schedules</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. MOUSE-TRACKING SPOTLIGHT BENTO GRID (COMPLETE ECOSYSTEM)
+         ===================================================================== -->
+    <section id="features" class="py-20 sm:py-28 scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-14 reveal-3d">
+          <span class="text-xs font-semibold uppercase tracking-widest text-mint-v">Botanical Intelligence Suite</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-primary-v mt-3 leading-tight">
+            Engineered for thriving indoor conservatories.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-6 gap-6">
+          <!-- Card 1: My Jungle & Care Journal (Span 4) -->
+          <div class="md:col-span-4 spotlight-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between reveal-3d">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-[#76D7A4]/15 text-mint-v flex items-center justify-center mb-6">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-primary-v">My Jungle &amp; Precision Care Journal</h3>
+              <p class="text-sm sm:text-base text-secondary-v mt-3 leading-relaxed">
+                Land directly inside your working herbarium with zero forced accounts. Track every plant with color-coded <strong class="text-primary-v">0–100 Health Score Rings</strong>, Grower Experience Tiers, and one-tap timestamped logging for Water, Mist, Feed, Rotated, Pruned, and Repotted events.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-6 pt-5 border-t border-subtle-v text-xs font-mono text-secondary-v">
+              <span class="px-3 py-1 rounded-xl bg-soft-v">Watering: 1–45d</span>
+              <span class="px-3 py-1 rounded-xl bg-soft-v">Fertilizing: 7–120d</span>
+              <span class="px-3 py-1 rounded-xl bg-soft-v">Misting: 0–21d</span>
+              <span class="px-3 py-1 rounded-xl bg-soft-v">Auto-Recalculated Due Dates</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Adaptive Tablet & Foldable UI (Span 2) -->
+          <div class="md:col-span-2 spotlight-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between reveal-3d">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-[#7A3B26]/25 text-[#E8A58E] flex items-center justify-center mb-6">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="14" x="3" y="5" rx="2"/><path d="M8 5v14"/></svg>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-primary-v">Adaptive Tablet &amp; Foldable Rail</h3>
+              <p class="text-sm text-secondary-v mt-3 leading-relaxed">
+                The 5-tab bar automatically transforms into a side Navigation Rail on tablets and foldables, complete with edge-to-edge safe-area insets and 48dp touch targets.
+              </p>
+            </div>
+            <div class="mt-6 text-xs font-semibold text-mint-v">Material Design 3 • Responsive</div>
+          </div>
+
+          <!-- Card 3: AI Leaf & Pot Diagnostics (Span 3) -->
+          <div class="md:col-span-3 spotlight-card rounded-3xl p-7 sm:p-9 reveal-3d">
+            <div class="w-12 h-12 rounded-2xl bg-[#76D7A4]/15 text-mint-v flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-primary-v">AI Leaf &amp; Pot Diagnostics</h3>
+            <p class="text-sm sm:text-base text-secondary-v mt-3 leading-relaxed">
+              Powered by <strong class="text-primary-v">Firebase AI Logic</strong> with automatic model failover and structured JSON output. Delivers species ID, confidence %, health score, leaf/stem/pot/soil pathology, recovery plans, humidity &amp; temperature ranges, and cat/dog pet safety alerts.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-3 text-xs font-medium text-muted-v">
+              <span>• Photo Picker &amp; Camera</span>
+              <span>• Symptom Context Chips</span>
+              <span>• Re-Diagnose Timeline</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Dr. Verdant & Social Community (Span 3) -->
+          <div class="md:col-span-3 spotlight-card rounded-3xl p-7 sm:p-9 reveal-3d">
+            <div class="w-12 h-12 rounded-2xl bg-[#7A3B26]/25 text-[#E8A58E] flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-primary-v">Dr. Verdant &amp; Social Community</h3>
+            <p class="text-sm sm:text-base text-secondary-v mt-3 leading-relaxed">
+              Multi-turn AI horticulturist with <strong class="text-primary-v">Quick</strong>, <strong class="text-primary-v">Web Search</strong>, and <strong class="text-primary-v">Deep Analysis</strong> reasoning modes plus live Plant Context Chips. Share updates with AI-generated captions, full-text offline/online search, real-time comments, and Android 13+ push alerts.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-3 text-xs font-medium text-muted-v">
+              <span>• 14-Turn Memory</span>
+              <span>• Grounded Web Sources</span>
+              <span>• Public / Private Toggle</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. INTERACTIVE HARDWARE BOTANICAL LIGHT METER STUDIO
+         ===================================================================== -->
+    <section id="light-meter" class="relative py-20 sm:py-28 border-t border-subtle-v scroll-mt-16 overflow-hidden">
+      <!-- Dynamic Ambient Section Glow reacting to Lux Zone -->
+      <div id="lightMeterAmbient" class="pointer-events-none absolute inset-0 transition-all duration-500" style="background: radial-gradient(circle at 70% 50%, rgba(118, 215, 164, 0.14), transparent 62%);"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Left Explanation & Environment Presets -->
+          <div class="lg:col-span-5 space-y-5 reveal-3d">
+            <span class="text-xs font-semibold uppercase tracking-widest text-mint-v">Physical Sensor Studio</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-primary-v leading-tight">
+              Hardware Botanical Light Meter
+            </h2>
+            <p class="text-base text-secondary-v leading-relaxed">
+              Verdant reads directly from Android's ambient light sensor (<code class="font-mono text-xs px-1.5 py-0.5 rounded bg-soft-v text-mint-v">Sensor.TYPE_LIGHT</code>) and converts raw Lux into horticultural Foot-Candles via <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-soft-v text-primary-v">fc = lux × 0.092903</code>.
+            </p>
+
+            <!-- 4 Environment Preset Buttons -->
+            <div class="grid grid-cols-2 gap-3 pt-2">
+              <button type="button" onclick="setLuxPreset(950)" class="btn-glass px-4 py-3 rounded-2xl text-left hover:scale-[1.02] transition-transform">
+                <div class="text-xs font-bold text-primary-v">North Window</div>
+                <div class="text-[11px] font-mono text-muted-v mt-0.5">950 Lux • Low Light</div>
+              </button>
+              <button type="button" onclick="setLuxPreset(3600)" class="btn-glass px-4 py-3 rounded-2xl text-left hover:scale-[1.02] transition-transform">
+                <div class="text-xs font-bold text-primary-v">East Filtered</div>
+                <div class="text-[11px] font-mono text-muted-v mt-0.5">3,600 Lux • Medium</div>
+              </button>
+              <button type="button" onclick="setLuxPreset(7800)" class="btn-glass px-4 py-3 rounded-2xl text-left hover:scale-[1.02] transition-transform">
+                <div class="text-xs font-bold text-primary-v">South Sheer</div>
+                <div class="text-[11px] font-mono text-muted-v mt-0.5">7,800 Lux • Bright</div>
+              </button>
+              <button type="button" onclick="setLuxPreset(13200)" class="btn-glass px-4 py-3 rounded-2xl text-left hover:scale-[1.02] transition-transform">
+                <div class="text-xs font-bold text-primary-v">Direct Sun</div>
+                <div class="text-[11px] font-mono text-muted-v mt-0.5">13,200 Lux • Direct</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Interactive Radial SVG Gauge Card -->
+          <div class="lg:col-span-7 spotlight-card rounded-3xl p-6 sm:p-10 reveal-3d">
+            <div class="flex flex-col items-center">
+              <div class="relative w-full max-w-[350px]">
+                <svg viewBox="0 0 240 135" class="w-full h-auto overflow-visible">
+                  <path d="M 20 120 A 100 100 0 0 1 220 120" fill="none" stroke="rgba(118,215,164,0.16)" stroke-width="14" stroke-linecap="round" />
+                  <path id="gaugeArc" d="M 20 120 A 100 100 0 0 1 220 120" fill="none" stroke="#76D7A4" stroke-width="14" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="150" style="transition: stroke-dashoffset 0.25s ease, stroke 0.25s ease;" />
+                </svg>
+                <div class="absolute inset-x-0 bottom-1 text-center">
+                  <div id="fcReadout" class="font-mono text-4xl sm:text-5xl font-semibold text-primary-v tracking-tight">725 <span class="text-lg text-muted-v">fc</span></div>
+                  <div id="luxReadout" class="font-mono text-xs text-muted-v mt-1">7,800 Lux</div>
+                </div>
+              </div>
+
+              <div class="mt-5 text-center space-y-2">
+                <span id="zoneBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-[#76D7A4]/15 text-mint-v border border-[#76D7A4]/30">
+                  Bright Indirect (500 – 999 fc)
+                </span>
+                <p id="zoneDesc" class="text-sm text-secondary-v max-w-md mx-auto">Near South/West sheer window — Ideal for Monstera, Fiddle Leaf Fig, Philodendron, and Hoya.</p>
+              </div>
+
+              <!-- Dynamic Lux Slider (0 to 15,000 Lux) -->
+              <div class="w-full mt-7 space-y-2">
+                <div class="flex justify-between text-[11px] font-mono text-muted-v">
+                  <span>0 Lux</span>
+                  <span>7,500 Lux</span>
+                  <span>15,000 Lux</span>
+                </div>
+                <input id="luxSlider" type="range" min="0" max="15000" step="50" value="7800" class="lux-slider" aria-label="Simulate Ambient Light in Lux" />
+              </div>
+
+              <!-- 4 Botanical Light Zones -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 w-full mt-6 pt-5 border-t border-subtle-v text-[11px]">
+                <div class="p-2.5 rounded-xl bg-soft-v">
+                  <div class="font-semibold text-primary-v">Low Light</div>
+                  <div class="font-mono text-muted-v">&lt; 200 fc</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-soft-v">
+                  <div class="font-semibold text-primary-v">Medium Indirect</div>
+                  <div class="font-mono text-muted-v">200–499 fc</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-soft-v">
+                  <div class="font-semibold text-primary-v">Bright Indirect</div>
+                  <div class="font-mono text-muted-v">500–999 fc</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-soft-v">
+                  <div class="font-semibold text-primary-v">Direct Sun</div>
+                  <div class="font-mono text-muted-v">1,000+ fc</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. ARCHITECTURE & ENGINEERING DEEP-DIVE
+         ===================================================================== -->
+    <section id="architecture" class="py-20 sm:py-28 border-t border-subtle-v scroll-mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-14 reveal-3d">
+          <span class="text-xs font-semibold uppercase tracking-widest text-mint-v">Architecture &amp; Zero-Trust Security</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-primary-v mt-3">
+            Built offline-first with zero storage permissions.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal-3d">
+          <div class="spotlight-card rounded-3xl p-7 space-y-3">
+            <div class="text-xs font-mono font-semibold text-mint-v">01 / LOCAL-FIRST</div>
+            <h3 class="font-serif text-xl font-semibold text-primary-v">100% Offline Room SQLite</h3>
+            <p class="text-sm text-secondary-v leading-relaxed">
+              Every plant, care log, status post, photo, preference, and grower profile is written locally first using <strong class="text-primary-v">Room (SQLite)</strong> and <strong class="text-primary-v">Jetpack DataStore</strong>. Works seamlessly in basements, greenhouses, and flights.
+            </p>
+          </div>
+
+          <div class="spotlight-card rounded-3xl p-7 space-y-3">
+            <div class="text-xs font-mono font-semibold text-mint-v">02 / OPTIONAL SYNC</div>
+            <h3 class="font-serif text-xl font-semibold text-primary-v">Bidirectional Cloud Sync</h3>
+            <p class="text-sm text-secondary-v leading-relaxed">
+              Sign in optionally via <strong class="text-primary-v">Jetpack Credential Manager</strong> &amp; Firebase Auth. Real-time Cloud Firestore snapshot listeners merge remote updates while preserving newer local unsynced edits. Signing out keeps all local data intact.
+            </p>
+          </div>
+
+          <div class="spotlight-card rounded-3xl p-7 space-y-3">
+            <div class="text-xs font-mono font-semibold text-mint-v">03 / PRIVACY HARDENED</div>
+            <h3 class="font-serif text-xl font-semibold text-primary-v">Zero-Permission Photo Picker</h3>
+            <p class="text-sm text-secondary-v leading-relaxed">
+              Requests zero broad storage permissions—using Android's system Photo Picker &amp; secure FileProvider Camera only, paired with owner-only Firestore rules and <strong class="text-primary-v">Firebase App Check</strong> endpoint protection.
+            </p>
+          </div>
+        </div>
+
+        <!-- Stack Telemetry Strip -->
+        <div class="mt-8 spotlight-card rounded-3xl p-6 sm:p-7 reveal-3d">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-muted-v">Native Android Stack</span>
+            <span class="text-xs font-mono text-mint-v">com.aistudio.verdant.qkmxrv</span>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-medium text-secondary-v">
+            <span class="px-3.5 py-1.5 rounded-xl bg-soft-v border border-subtle-v">Kotlin</span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-soft-v border border-subtle-v">Jetpack Compose</span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-soft-v border border-subtle-v">Material Design 3</span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-soft-v border border-subtle-v">Room SQLite</span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-soft-v border border-subtle-v">Jetpack DataStore</span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-soft-v border border-subtle-v">Firebase AI Logic</span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-soft-v border border-subtle-v">Cloud Firestore</span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-soft-v border border-subtle-v">Credential Manager</span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-soft-v border border-subtle-v">Firebase App Check</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. DIRECT RELEASE DOWNLOAD SECTION & FAQ
+         ===================================================================== -->
+    <section id="release" class="py-20 sm:py-28 border-t border-subtle-v scroll-mt-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+
+        <!-- Direct Release Card -->
+        <div class="relative rounded-[32px] overflow-hidden border border-[#76D7A4]/35 p-8 sm:p-12 text-center reveal-3d" style="background: radial-gradient(circle at 50% 0%, rgba(118, 215, 164, 0.22), #101A14 68%); color: #ECF3EE;">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#76D7A4]/15 text-[#76D7A4] border border-[#76D7A4]/30 mb-5">
+            Direct GitHub Release • v1.0.0 • Android 8.0+
+          </span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold leading-tight">
+            Start Your Living Herbarium Today.
+          </h2>
+          <p class="text-sm sm:text-base text-[#B5C6BC] max-w-xl mx-auto mt-4 leading-relaxed">
+            Download the official Verdant Android APK directly with zero browser warnings or forced sign-ups. Open straight into your offline conservatory from the first tap.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div class="magnetic-wrap">
+              <a href="https://github.com/Bhvsy/Verdant/releases/download/v1.0.0/Verdant.apk" download="Verdant.apk" onclick="triggerDirectDownloadToast()" class="inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-[#76D7A4] hover:bg-[#8CE5B6] text-[#09130E] font-bold text-base shadow-xl transition-colors">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span>Download Verdant.apk (v1.0.0 • 31 MB)</span>
+              </a>
+            </div>
+            <a href="https://github.com/Bhvsy/Verdant/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-4 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/10 text-sm font-semibold text-[#ECF3EE] transition-colors">
+              <span>Release Notes</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <!-- Release Telemetry Metadata -->
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-[11px] font-mono text-[#9CB0A4]">
+            <span class="px-3 py-1 rounded-xl bg-black/35 border border-white/10">Package: com.aistudio.verdant.qkmxrv</span>
+            <span class="px-3 py-1 rounded-xl bg-black/35 border border-white/10">Min SDK: Android 8.0 (API 26+)</span>
+            <span class="px-3 py-1 rounded-xl bg-black/35 border border-white/10">Size: 31.0 MB</span>
+          </div>
+
+          <!-- 3-Step Installation Strip -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10 pt-8 border-t border-white/10 text-left">
+            <div class="p-4 rounded-2xl bg-black/30 border border-white/5">
+              <div class="font-mono text-xs text-[#76D7A4] mb-1">01. DOWNLOAD</div>
+              <div class="font-semibold text-sm text-[#ECF3EE]">Save Verdant.apk</div>
+              <p class="text-xs text-[#9CB0A4] mt-1 leading-relaxed">Download <code class="text-[#76D7A4]">Verdant.apk</code> directly from GitHub Releases in one click.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-black/30 border border-white/5">
+              <div class="font-mono text-xs text-[#76D7A4] mb-1">02. INSTALL</div>
+              <div class="font-semibold text-sm text-[#ECF3EE]">Allow &amp; Confirm</div>
+              <p class="text-xs text-[#9CB0A4] mt-1 leading-relaxed">Tap the APK file and enable "Install unknown apps" for your browser if prompted.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-black/30 border border-white/5">
+              <div class="font-mono text-xs text-[#76D7A4] mb-1">03. CULTIVATE</div>
+              <div class="font-semibold text-sm text-[#ECF3EE]">Open Your Jungle</div>
+              <p class="text-xs text-[#9CB0A4] mt-1 leading-relaxed">Scan leaves, measure window light, and track care offline with zero login.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="space-y-3 reveal-3d">
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-primary-v mb-6 text-center">Frequently Asked Questions</h3>
+
+          <div class="faq-item spotlight-card rounded-2xl overflow-hidden">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4">
+              <span class="font-semibold text-sm sm:text-base text-primary-v">Does Verdant require an account or internet connection?</span>
+              <svg class="faq-chevron w-4 h-4 text-mint-v shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-content px-6">
+              <p class="pb-5 text-sm text-secondary-v leading-relaxed">No. Verdant is 100% offline-first. Your plants, care logs, schedules, hardware light meter, and local status journal work immediately without signing in. Internet is only required for AI leaf scanning, Dr. Verdant chat, and optional Google Cloud Sync.</p>
+            </div>
+          </div>
+
+          <div class="faq-item spotlight-card rounded-2xl overflow-hidden">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4">
+              <span class="font-semibold text-sm sm:text-base text-primary-v">What permissions does Verdant request?</span>
+              <svg class="faq-chevron w-4 h-4 text-mint-v shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-content px-6">
+              <p class="pb-5 text-sm text-secondary-v leading-relaxed">Verdant requests zero broad storage permissions—it uses Android's zero-permission Photo Picker for gallery images. Camera permission is only requested if you choose to capture a live photo, and notification permission is requested gracefully on Android 13+ only when alerts are enabled.</p>
+            </div>
+          </div>
+
+          <div class="faq-item spotlight-card rounded-2xl overflow-hidden">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4">
+              <span class="font-semibold text-sm sm:text-base text-primary-v">What happens to my plants if I sign out of Google Cloud Sync?</span>
+              <svg class="faq-chevron w-4 h-4 text-mint-v shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-content px-6">
+              <p class="pb-5 text-sm text-secondary-v leading-relaxed">Signing out immediately stops all cloud listeners while keeping every single plant, photo, and care log safely intact in your local offline Room SQLite database.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtle Creator Signature Card -->
+        <div class="spotlight-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 reveal-3d">
+          <div class="space-y-1">
+            <span class="text-xs font-semibold uppercase tracking-widest text-mint-v">Creator Studio</span>
+            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-primary-v">Designed &amp; Engineered by Bhavishya</h3>
+            <p class="text-sm text-secondary-v">Explore more Android applications, interactive web systems, and digital craft on the official portfolio.</p>
+          </div>
+          <div class="magnetic-wrap shrink-0">
+            <a href="https://bhvsy.github.io/" target="_blank" rel="noopener noreferrer" class="btn-glass inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold">
+              <span>bhvsy.github.io</span>
+              <span class="text-mint-v" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       FOOTER
+       ======================================================================= -->
+  <footer class="relative z-10 border-t border-subtle-v py-12 mt-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2.5">
+            <span class="font-serif text-2xl font-semibold text-primary-v">Verdant</span>
+            <span class="text-xs text-muted-v">• Living Botanical Care</span>
+          </div>
+          <p class="text-xs text-muted-v">
+            Hosted at <a href="https://bhvsy.github.io/Verdant" class="text-mint-v hover:underline">bhvsy.github.io/Verdant</a>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 text-sm text-secondary-v">
+          <a href="#features" class="hover:text-primary-v transition-colors">Features</a>
+          <a href="#light-meter" class="hover:text-primary-v transition-colors">Light Meter</a>
+          <a href="#architecture" class="hover:text-primary-v transition-colors">Architecture</a>
+          <a href="https://github.com/Bhvsy/Verdant/releases/download/v1.0.0/Verdant.apk" download="Verdant.apk" onclick="triggerDirectDownloadToast()" class="text-mint-v font-semibold hover:underline">Download APK ↓</a>
+          <a href="https://bhvsy.github.io/" target="_blank" rel="noopener noreferrer" class="hover:text-primary-v transition-colors">Bhvsy ↗</a>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-subtle-v flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-v">
+        <span>© <span id="year"></span> Verdant — Crafted by <a href="https://bhvsy.github.io/" target="_blank" rel="noopener noreferrer" class="text-primary-v hover:text-mint-v transition-colors font-medium">Bhavishya</a>.</span>
+        <span>Android • Material Design 3</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       HIGH-INTENSITY 60FPS ANIMATION & INTERACTIVE ENGINE
+       ======================================================================= -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // -------------------------------------------------------------------------
+    // 1. LIVING CONSERVATORY VOLUMETRIC SUNBEAMS & BOTANICAL SPORE CANVAS (60FPS)
+    // -------------------------------------------------------------------------
+    (function initConservatoryCanvas() {
+      const canvas = document.getElementById('conservatoryCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      const mouse = { x: -9999, y: -9999, active: false };
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        mouse.active = true;
+      }, { passive: true });
+      window.addEventListener('mouseleave', () => {
+        mouse.active = false;
+      });
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }, { passive: true });
+
+      const sporeCount = Math.min(72, Math.max(36, Math.floor((width * height) / 24000)));
+      const spores = Array.from({ length: sporeCount }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        z: 0.35 + Math.random() * 0.9, // depth parallax factor
+        radius: 1.1 + Math.random() * 2.4,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: -0.15 - Math.random() * 0.35,
+        phase: Math.random() * Math.PI * 2,
+        isGold: Math.random() > 0.68
+      }));
+
+      let time = 0;
+      function render() {
+        time += 0.008;
+        ctx.clearRect(0, 0, width, height);
+
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+
+        // Sweeping Volumetric Conservatory Sunbeams
+        ctx.save();
+        for (let i = 0; i < 3; i++) {
+          const beamX = width * (0.22 + i * 0.3) + Math.sin(time * 0.6 + i * 1.9) * 90;
+          const beamWidth = 220 + i * 70;
+          const grad = ctx.createLinearGradient(beamX, 0, beamX + 180, height * 0.85);
+          if (isLight) {
+            grad.addColorStop(0, 'rgba(26, 107, 69, 0.045)');
+            grad.addColorStop(0.5, 'rgba(231, 194, 134, 0.035)');
+            grad.addColorStop(1, 'rgba(26, 107, 69, 0)');
+          } else {
+            grad.addColorStop(0, 'rgba(118, 215, 164, 0.055)');
+            grad.addColorStop(0.5, 'rgba(231, 194, 134, 0.025)');
+            grad.addColorStop(1, 'rgba(118, 215, 164, 0)');
+          }
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(beamX - beamWidth * 0.4, 0);
+          ctx.lineTo(beamX + beamWidth * 0.4, 0);
+          ctx.lineTo(beamX + beamWidth * 1.15, height);
+          ctx.lineTo(beamX - beamWidth * 0.15, height);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Floating Botanical Spores with Depth Parallax & Gentle Mouse Repulsion
+        for (let i = 0; i < spores.length; i++) {
+          const s = spores[i];
+          s.phase += 0.018 * s.z;
+          s.x += s.vx * s.z + Math.sin(s.phase) * 0.22;
+          s.y += s.vy * s.z;
+
+          // Mouse repulsion physics
+          if (mouse.active) {
+            const dx = s.x - mouse.x;
+            const dy = s.y - mouse.y;
+            const distSq = dx * dx + dy * dy;
+            const minDist = 140;
+            if (distSq < minDist * minDist && distSq > 1) {
+              const dist = Math.sqrt(distSq);
+              const force = ((minDist - dist) / minDist) * 1.6 * s.z;
+              s.x += (dx / dist) * force;
+              s.y += (dy / dist) * force;
+            }
+          }
+
+          // Wrap edges smoothly
+          if (s.y < -15) { s.y = height + 15; s.x = Math.random() * width; }
+          if (s.x < -15) s.x = width + 15;
+          if (s.x > width + 15) s.x = -15;
+
+          const alpha = (0.28 + Math.sin(s.phase * 1.5) * 0.2) * s.z;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.radius * s.z, 0, Math.PI * 2);
+          if (s.isGold) {
+            ctx.fillStyle = isLight
+              ? `rgba(143, 68, 44, ${alpha})`
+              : `rgba(231, 194, 134, ${alpha})`;
+          } else {
+            ctx.fillStyle = isLight
+              ? `rgba(26, 107, 69, ${alpha})`
+              : `rgba(118, 215, 164, ${alpha})`;
+          }
+          ctx.fill();
+        }
+
+        requestAnimationFrame(render);
+      }
+      requestAnimationFrame(render);
+    })();
+
+    // -------------------------------------------------------------------------
+    // 2. SCROLL PROGRESS LASER BAR & SPRING DESKTOP CURSOR AURA
+    // -------------------------------------------------------------------------
+    const scrollLaser = document.getElementById('scrollLaser');
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      scrollLaser.style.width = pct.toFixed(2) + '%';
+    }, { passive: true });
+
+    const cursorAura = document.getElementById('cursorAura');
+    let auraX = -500, auraY = -500, targetAuraX = -500, targetAuraY = -500;
+    if (window.matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('mousemove', (e) => {
+        targetAuraX = e.clientX;
+        targetAuraY = e.clientY;
+        cursorAura.style.opacity = '1';
+      }, { passive: true });
+
+      function animateAura() {
+        auraX += (targetAuraX - auraX) * 0.14;
+        auraY += (targetAuraY - auraY) * 0.14;
+        cursorAura.style.transform = `translate3d(${auraX - 210}px, ${auraY - 210}px, 0)`;
+        requestAnimationFrame(animateAura);
+      }
+      requestAnimationFrame(animateAura);
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. MAGNETIC PHYSICS BUTTONS
+    // -------------------------------------------------------------------------
+    document.querySelectorAll('.magnetic-wrap').forEach((wrap) => {
+      wrap.addEventListener('mousemove', (e) => {
+        const rect = wrap.getBoundingClientRect();
+        const relX = e.clientX - (rect.left + rect.width / 2);
+        const relY = e.clientY - (rect.top + rect.height / 2);
+        wrap.style.transition = 'transform 0.12s cubic-bezier(0.22, 1, 0.36, 1)';
+        wrap.style.transform = `translate3d(${relX * 0.24}px, ${relY * 0.28}px, 0)`;
+      });
+      wrap.addEventListener('mouseleave', () => {
+        wrap.style.transition = 'transform 0.55s cubic-bezier(0.16, 1, 0.3, 1)';
+        wrap.style.transform = 'translate3d(0, 0, 0)';
+      });
+    });
+
+    // -------------------------------------------------------------------------
+    // 4. MOUSE-TRACKING SPOTLIGHT BENTO CARDS
+    // -------------------------------------------------------------------------
+    document.querySelectorAll('.spotlight-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+      }, { passive: true });
+    });
+
+    // -------------------------------------------------------------------------
+    // 5. 3D PERSPECTIVE TILT & SPECULAR SHEEN ON HERO ANDROID PHONE MOCKUP
+    // -------------------------------------------------------------------------
+    const phoneStage = document.getElementById('phoneStage');
+    const phone3dShell = document.getElementById('phone3dShell');
+    const phoneSheen = document.getElementById('phoneSheen');
+
+    if (phoneStage && phone3dShell && window.matchMedia('(pointer: fine)').matches) {
+      phoneStage.addEventListener('mousemove', (e) => {
+        const rect = phoneStage.getBoundingClientRect();
+        const xPct = (e.clientX - rect.left) / rect.width;   // 0..1
+        const yPct = (e.clientY - rect.top) / rect.height;   // 0..1
+        const rotateY = (xPct - 0.5) * 18; // -9deg to +9deg
+        const rotateX = (0.5 - yPct) * 16; // -8deg to +8deg
+        phone3dShell.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+        phoneSheen.style.setProperty('--sx', (xPct * 100).toFixed(1) + '%');
+        phoneSheen.style.setProperty('--sy', (yPct * 100).toFixed(1) + '%');
+      });
+
+      phoneStage.addEventListener('mouseleave', () => {
+        phone3dShell.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        phoneSheen.style.setProperty('--sx', '50%');
+        phoneSheen.style.setProperty('--sy', '25%');
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. DIRECT APK DOWNLOAD TOAST & THEME SWITCHER
+    // -------------------------------------------------------------------------
+    let downloadToastTimer = null;
+    function triggerDirectDownloadToast() {
+      const toast = document.getElementById('downloadToast');
+      if (!toast) return;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(downloadToastTimer);
+      downloadToastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 4200);
+    }
+
+    const htmlEl = document.documentElement;
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+
+    function setSiteTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      if (theme === 'light') {
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+      } else {
+        sunIcon.classList.remove('hidden');
+        moonIcon.classList.add('hidden');
+      }
+      const pDark = document.getElementById('phoneThemeDark');
+      const pLight = document.getElementById('phoneThemeLight');
+      if (pDark && pLight) {
+        if (theme === 'light') {
+          pLight.className = 'py-1.5 rounded-lg bg-[#7A3B26] text-[#FAF1EC] font-medium';
+          pDark.className = 'py-1.5 rounded-lg text-[#9CB0A4]';
+        } else {
+          pDark.className = 'py-1.5 rounded-lg bg-[#7A3B26] text-[#FAF1EC] font-medium';
+          pLight.className = 'py-1.5 rounded-lg text-[#9CB0A4]';
+        }
+      }
+    }
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      const current = htmlEl.getAttribute('data-theme') || 'dark';
+      setSiteTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // -------------------------------------------------------------------------
+    // 7. LIVE 5-TAB ANDROID APP INTERACTIONS
+    // -------------------------------------------------------------------------
+    function switchPhoneTab(tabName) {
+      document.querySelectorAll('.phone-screen').forEach((el) => el.classList.add('hidden'));
+      const target = document.getElementById('screen-' + tabName);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.phone-tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+      });
+    }
+
+    function scrollToLightMeter() {
+      document.getElementById('light-meter').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Tab 1: Daily Care Tip Streamer with Sparkle Pulse
+    const dailyTips = [
+      "Momo (Monstera) is due for watering today—check the top 2 inches of chunky bark mix first, then soak thoroughly.",
+      "Rotate Cali (Calathea) 90° this week so her patterned leaves grow evenly toward your East window.",
+      "Wipe broad tropical leaves with a damp microfiber cloth to boost indoor photosynthesis by up to 20%.",
+      "Cluster humidity-loving plants together on a pebble tray to raise their local microclimate naturally."
+    ];
+    let tipIndex = 0;
+    function cycleDailyTip() {
+      const sparkle = document.getElementById('tipSparkle');
+      if (sparkle) {
+        sparkle.style.transform = 'rotate(180deg) scale(1.4)';
+        setTimeout(() => { sparkle.style.transform = 'rotate(0deg) scale(1)'; }, 450);
+      }
+      document.getElementById('dailyTipText').textContent = dailyTips[tipIndex];
+      tipIndex = (tipIndex + 1) % dailyTips.length;
+    }
+
+    // Tab 1: One-Tap Water Plant with Emerald Ripple Feedback
+    function waterPlant(plantKey) {
+      const statusEl = document.getElementById(plantKey + '-status');
+      const btnEl = document.getElementById(plantKey + '-water-btn');
+      if (statusEl && btnEl) {
+        statusEl.textContent = plantKey === 'momo' ? 'Watered ✓ • Next in 7d' : 'Watered ✓ • Next in 5d';
+        statusEl.className = 'text-[10px] font-mono text-[#76D7A4]';
+        btnEl.textContent = 'Logged ✓';
+        btnEl.className = 'px-2.5 py-1 rounded-lg bg-[#76D7A4] text-[#09130E] text-[10px] font-bold shadow-md transition-all';
+      }
+    }
+
+    // Tab 2: Diagnose Tab
+    function toggleSymptom(btn) {
+      btn.classList.toggle('active');
+    }
+
+    function runSimulatedDiagnosis() {
+      const selected = Array.from(document.querySelectorAll('#symptomChips .symptom-chip.active')).map((b) => b.textContent);
+      const issueEl = document.getElementById('diag-issues-text');
+      if (selected.length > 0) {
+        issueEl.textContent = 'Evaluated reported symptoms (' + selected.join(', ') + '). Mild moisture/humidity imbalance detected—adjust watering cadence and inspect leaf undersides.';
+      } else {
+        issueEl.textContent = 'Healthy chlorophyll density across leaf veins. Slight ambient humidity dip on margins; no pests or root rot detected.';
+      }
+      document.getElementById('diagnose-form').classList.add('hidden');
+      document.getElementById('diagnose-result').classList.remove('hidden');
+    }
+
+    function resetDiagnosis() {
+      document.getElementById('diagnose-result').classList.add('hidden');
+      document.getElementById('diagnose-form').classList.remove('hidden');
+    }
+
+    // Tab 3: Community Tag Filter & Heart Likes
+    function filterCommunityPosts(tag, btn) {
+      document.querySelectorAll('.comm-filter-btn').forEach((b) => {
+        b.className = 'comm-filter-btn shrink-0 px-2.5 py-1 rounded-full bg-[#131F18] border border-[#76D7A4]/20 text-[#9CB0A4] text-[10px] transition-colors';
+      });
+      btn.className = 'comm-filter-btn shrink-0 px-2.5 py-1 rounded-full bg-[#7A3B26] text-[#FAF1EC] text-[10px] font-medium transition-colors';
+
+      document.querySelectorAll('.comm-post').forEach((post) => {
+        if (tag === 'all' || post.getAttribute('data-tag') === tag) {
+          post.classList.remove('hidden');
+        } else {
+          post.classList.add('hidden');
+        }
+      });
+    }
+
+    function toggleLike(btn, countId) {
+      const countEl = document.getElementById(countId);
+      const heart = btn.querySelector('.heart-icon');
+      const liked = btn.dataset.liked === 'true';
+      let count = parseInt(countEl.textContent, 10);
+      heart.classList.remove('heart-burst');
+      void heart.offsetWidth;
+      heart.classList.add('heart-burst');
+      if (liked) {
+        btn.dataset.liked = 'false';
+        heart.textContent = '♡';
+        btn.classList.remove('text-[#76D7A4]');
+        countEl.textContent = count - 1;
+      } else {
+        btn.dataset.liked = 'true';
+        heart.textContent = '♥';
+        btn.classList.add('text-[#76D7A4]');
+        countEl.textContent = count + 1;
+      }
+    }
+
+    // Tab 4: Botanist Modes & Streaming Response
+    let currentBotanistMode = 'quick';
+    function setBotanistMode(mode, btn) {
+      currentBotanistMode = mode;
+      document.querySelectorAll('.bot-mode-btn').forEach((b) => {
+        b.className = 'bot-mode-btn py-1.5 rounded-full text-[#9CB0A4] transition-colors';
+      });
+      btn.className = 'bot-mode-btn py-1.5 rounded-full bg-[#7A3B26] text-[#FAF1EC] transition-colors';
+      const subMap = {
+        quick: 'Ultra-fast care tips',
+        web: 'Grounded with live Google Search',
+        deep: 'High-thinking plant pathology'
+      };
+      document.getElementById('botanistSubtitle').textContent = subMap[mode];
+    }
+
+    function askDrVerdant(question) {
+      document.getElementById('botanistPrompts').classList.add('hidden');
+      document.getElementById('botanistResponse').classList.remove('hidden');
+      document.getElementById('botanistUserQ').textContent = question;
+
+      const modeLabels = { quick: '⚡ Quick Mode', web: '🌐 Web Search', deep: '🧠 Deep Analysis' };
+      document.getElementById('botanistModeTag').textContent = modeLabels[currentBotanistMode];
+
+      const answers = {
+        quick: "Check soil moisture 2 inches down first—lower leaf yellowing is most often overwatering or natural aging. Let the chunky mix dry slightly before your next soak.",
+        web: "Per horticultural extension guides, yellowing lower leaves typically signal root hypoxia or nitrogen mobility. Ensure fast-draining bark/perlite mix and 500+ fc indirect light.",
+        deep: "Pathology breakdown: 1) Inspect petioles for mushy base (early Pythium root rot). 2) Verify pot drainage & 60% aeration. 3) Flush mineral buildup and resume diluted balanced fertilizer."
+      };
+      document.getElementById('botanistAnswerText').textContent = answers[currentBotanistMode];
+
+      const sourcesEl = document.getElementById('botanistSources');
+      sourcesEl.classList.toggle('hidden', currentBotanistMode !== 'web');
+    }
+
+    function resetBotanist() {
+      document.getElementById('botanistResponse').classList.add('hidden');
+      document.getElementById('botanistPrompts').classList.remove('hidden');
+    }
+
+    // Tab 5: Android Heads-Up Notification Banner
+    let phoneToastTimer = null;
+    function showPhoneToast(message) {
+      const toast = document.getElementById('phoneToast');
+      document.getElementById('phoneToastMsg').textContent = message;
+      toast.classList.remove('opacity-0', '-translate-y-5');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(phoneToastTimer);
+      phoneToastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-5');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 3200);
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. HARDWARE BOTANICAL LIGHT METER SIMULATOR
+    // -------------------------------------------------------------------------
+    const luxSlider = document.getElementById('luxSlider');
+    const fcReadout = document.getElementById('fcReadout');
+    const luxReadout = document.getElementById('luxReadout');
+    const zoneBadge = document.getElementById('zoneBadge');
+    const zoneDesc = document.getElementById('zoneDesc');
+    const gaugeArc = document.getElementById('gaugeArc');
+    const lightMeterAmbient = document.getElementById('lightMeterAmbient');
+
+    function updateLightMeter(lux) {
+      const fc = Math.round(lux * 0.092903);
+      fcReadout.innerHTML = `${fc.toLocaleString()} <span class="text-lg text-muted-v">fc</span>`;
+      luxReadout.textContent = `${lux.toLocaleString()} Lux`;
+
+      const ratio = Math.min(lux / 15000, 1);
+      const offset = 314.16 * (1 - ratio);
+      gaugeArc.style.strokeDashoffset = offset.toFixed(1);
+
+      if (fc < 200) {
+        gaugeArc.style.stroke = '#84978C';
+        zoneBadge.textContent = 'Low Light (< 200 fc)';
+        zoneDesc.textContent = 'North window or interior — Ideal for Snake Plant, ZZ Plant, Cast Iron Plant, and Pothos.';
+        lightMeterAmbient.style.background = 'radial-gradient(circle at 70% 50%, rgba(132, 151, 140, 0.14), transparent 62%)';
+      } else if (fc < 500) {
+        gaugeArc.style.stroke = '#4CC38A';
+        zoneBadge.textContent = 'Medium Indirect (200 – 499 fc)';
+        zoneDesc.textContent = 'East window or filtered light — Ideal for Calathea, Peace Lily, Ferns, and Philodendron.';
+        lightMeterAmbient.style.background = 'radial-gradient(circle at 70% 50%, rgba(76, 195, 138, 0.15), transparent 62%)';
+      } else if (fc < 1000) {
+        gaugeArc.style.stroke = '#76D7A4';
+        zoneBadge.textContent = 'Bright Indirect (500 – 999 fc)';
+        zoneDesc.textContent = 'Near South/West sheer window — Ideal for Monstera, Fiddle Leaf Fig, Anthurium, and Hoya.';
+        lightMeterAmbient.style.background = 'radial-gradient(circle at 70% 50%, rgba(118, 215, 164, 0.18), transparent 62%)';
+      } else {
+        gaugeArc.style.stroke = '#E7C286';
+        zoneBadge.textContent = 'Direct Sun (1,000+ fc)';
+        zoneDesc.textContent = 'Direct sunny windowsill — Ideal for Succulents, Cacti, Citrus, Bird of Paradise, and Herbs.';
+        lightMeterAmbient.style.background = 'radial-gradient(circle at 70% 50%, rgba(231, 194, 134, 0.2), transparent 62%)';
+      }
+    }
+
+    luxSlider.addEventListener('input', (e) => updateLightMeter(parseInt(e.target.value, 10)));
+    function setLuxPreset(val) {
+      luxSlider.value = val;
+      updateLightMeter(val);
+    }
+    updateLightMeter(7800);
+
+    // -------------------------------------------------------------------------
+    // 9. FAQ ACCORDION & 3D SCROLL REVEAL OBSERVER
+    // -------------------------------------------------------------------------
+    function toggleFaq(btn) {
+      btn.closest('.faq-item').classList.toggle('open');
+    }
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal-3d').forEach((el) => revealObserver.observe(el));
+  </script>
+</body>
+</html>
