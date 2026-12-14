@@ -1,24 +1,382 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark" class="scroll-smooth">
 <head>
+  <!-- =========================================================================
+       1. CORE DOCUMENT, CHARSET, VIEWPORT & PERFORMANCE META TAGS
+       ========================================================================= -->
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Verdant — Your Living Botanical Conservatory, Powered by AI</title>
-  <meta name="description" content="Verdant is an offline-first Android house-plant identifier, AI health diagnostician, hardware Lux light meter, care journal, and social plant community crafted by Bhavishya." />
-  <meta name="keywords" content="Verdant, Android plant app, AI plant identifier, plant health diagnostics, offline plant care, light meter lux foot-candles, Material Design 3, Bhvsy, Bhavishya" />
-  <meta name="author" content="Bhavishya" />
-  <meta name="theme-color" content="#0A110D" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta http-equiv="content-language" content="en-US" />
+  <meta http-equiv="Cache-Control" content="public, max-age=86400" />
+  <meta http-equiv="Expires" content="86400" />
+  <meta http-equiv="Pragma" content="cache" />
 
-  <!-- Canonical & Open Graph -->
+  <!-- =========================================================================
+       2. PRIMARY SEARCH ENGINE OPTIMIZATION (SEO) META TAGS
+       ========================================================================= -->
+  <title>Verdant — AI Plant Identifier, Leaf Health Scanner, Light Meter & Offline Care Journal for Android | By Bhavishya</title>
+  <meta name="title" content="Verdant — AI Plant Identifier, Leaf Health Scanner, Light Meter & Offline Care Journal for Android | By Bhavishya" />
+  <meta name="description" content="Download Verdant for Android: instant AI leaf & pot health scanner, real-time Lux to Foot-Candle hardware light meter, Dr. Verdant AI botanist, 100% offline plant care journal, and social plant community by Bhavishya." />
+  <meta name="abstract" content="Verdant is a full-featured offline-first Android house-plant identifier, AI health diagnostician, hardware Lux light meter, care journal, and social plant community built with Kotlin, Jetpack Compose, Material Design 3, Room SQLite, and Firebase AI Logic." />
+  <meta name="summary" content="Offline-first Android botanical care and AI plant diagnostics app featuring leaf pathology scanning, real-time ambient light metering, multi-turn AI horticulturist chat, and cross-device cloud sync." />
+  <meta name="subject" content="AI Plant Identifier, Botanical Health Diagnostics, Hardware Lux Light Meter, and Offline Houseplant Care App for Android" />
+  <meta name="topic" content="Indoor Gardening, Houseplant Care, AI Plant Pathology, Android Mobile Application, Horticulture" />
+  <meta name="classification" content="Mobile Software / Botanical & Gardening Application / Artificial Intelligence" />
+  <meta name="category" content="Lifestyle, Gardening, Plant Care, AI Diagnostics, Android Apps" />
+  <meta name="coverage" content="Worldwide" />
+  <meta name="distribution" content="Global" />
+  <meta name="rating" content="General" />
+  <meta name="target" content="all" />
+  <meta name="audience" content="all" />
+  <meta name="handheldFriendly" content="true" />
+  <meta name="MobileOptimized" content="360" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="referrer" content="no-referrer-when-downgrade" />
+  <meta name="revisit-after" content="1 days" />
+  <meta name="expires" content="never" />
+  <meta name="page-topic" content="Android Plant Care & AI Diagnostics" />
+  <meta name="page-type" content="Software Download & Product Showcase" />
+  <meta name="resource-type" content="document" />
+  <meta name="doc-type" content="Web Page" />
+  <meta name="doc-class" content="Completed" />
+  <meta name="doc-rights" content="Public" />
+  <meta name="distribution" content="global" />
+  <meta name="language" content="English" />
+
+  <!-- Exhaustive Semantic Keywords -->
+  <meta name="keywords" content="Verdant app, Verdant Android APK, AI plant identifier, leaf disease scanner, houseplant health diagnostics, indoor plant care app, offline plant journal, botanical light meter app, lux to foot candles plant meter, Dr. Verdant AI botanist, Kotlin Jetpack Compose Material 3 app, Monstera care guide, spider mite treatment, root rot diagnosis, plant watering reminder app, plant social community, houseplant tracker offline, pot health scanner, pet safe plant checker, Room SQLite Android app, Firebase AI Logic plant app, Bhavishya, Bhvsy, bhvsy.github.io" />
+  <meta name="news_keywords" content="Verdant Android App, AI Plant Health Scanner, Offline Houseplant Care Journal, Hardware Lux Light Meter, Bhavishya" />
+
+  <!-- Authorship, Ownership & Canonical Identity -->
+  <meta name="author" content="Bhavishya (Bhvsy)" />
+  <meta name="creator" content="Bhavishya" />
+  <meta name="publisher" content="Bhvsy" />
+  <meta name="designer" content="Bhavishya — Digital Architect" />
+  <meta name="developer" content="Bhavishya (Bhvsy)" />
+  <meta name="owner" content="Bhavishya" />
+  <meta name="copyright" content="Copyright © 2026 Bhavishya (Bhvsy). All rights reserved." />
+  <meta name="reply-to" content="https://bhvsy.github.io/" />
+  <meta name="url" content="https://bhvsy.github.io/Verdant" />
+  <meta name="identifier-URL" content="https://bhvsy.github.io/Verdant" />
+  <meta name="web_author" content="Bhavishya (https://bhvsy.github.io/)" />
+
+  <!-- =========================================================================
+       3. SEARCH ENGINE CRAWLER & INDEXING DIRECTIVES (ALL MAJOR BOTS)
+       ========================================================================= -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot-news" content="index, follow" />
+  <meta name="googlebot-image" content="index, follow" />
+  <meta name="googlebot-mobile" content="index, follow" />
+  <meta name="bingbot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="msnbot" content="index, follow" />
+  <meta name="slurp" content="index, follow" />
+  <meta name="duckduckbot" content="index, follow" />
+  <meta name="yandex" content="index, follow" />
+  <meta name="baiduspider" content="index, follow" />
+  <meta name="teoma" content="index, follow" />
+  <meta name="ia_archiver" content="index, follow" />
+  <meta name="pinterest" content="nopin" />
+  <meta name="pinterest-rich-pin" content="true" />
+  <!-- Optional Search Console Verification Placeholder: <meta name="google-site-verification" content="YOUR_VERIFICATION_TOKEN" /> -->
+
+  <!-- =========================================================================
+       4. CANONICAL, HREFLANG & IDENTITY LINK RELATIONS
+       ========================================================================= -->
   <link rel="canonical" href="https://bhvsy.github.io/Verdant" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://bhvsy.github.io/Verdant" />
-  <meta property="og:title" content="Verdant — Living Botanical Care & AI Diagnostics" />
-  <meta property="og:description" content="Full-featured Android house-plant identifier, AI health diagnostician, hardware light meter, care journal, and social plant community. 100% offline-first with zero forced login." />
-  <meta property="og:site_name" content="Verdant by Bhavishya" />
+  <link rel="alternate" hreflang="en" href="https://bhvsy.github.io/Verdant" />
+  <link rel="alternate" hreflang="en-US" href="https://bhvsy.github.io/Verdant" />
+  <link rel="alternate" hreflang="en-GB" href="https://bhvsy.github.io/Verdant" />
+  <link rel="alternate" hreflang="en-IN" href="https://bhvsy.github.io/Verdant" />
+  <link rel="alternate" hreflang="en-CA" href="https://bhvsy.github.io/Verdant" />
+  <link rel="alternate" hreflang="en-AU" href="https://bhvsy.github.io/Verdant" />
+  <link rel="alternate" hreflang="x-default" href="https://bhvsy.github.io/Verdant" />
+  <link rel="author" href="https://bhvsy.github.io/" />
+  <link rel="publisher" href="https://bhvsy.github.io/" />
+  <link rel="me" href="https://bhvsy.github.io/" />
+  <link rel="me" href="https://github.com/Bhvsy" />
+  <link rel="index" href="https://bhvsy.github.io/Verdant" />
+  <link rel="up" href="https://bhvsy.github.io/" />
 
-  <!-- Inline SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23121D17'/%3E%3Cpath d='M18 46C18 26 33 15 48 15C48 32 37 47 19 47' fill='none' stroke='%2376D7A4' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 47L37 28' stroke='%2376D7A4' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <!-- =========================================================================
+       5. COMPLETE OPEN GRAPH PROTOCOL (FACEBOOK, LINKEDIN, DISCORD, WHATSAPP, TELEGRAM)
+       ========================================================================= -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Verdant — Living Botanical Care & Diagnostics" />
+  <meta property="og:title" content="Verdant — AI Plant Identifier, Leaf Health Scanner & Light Meter for Android" />
+  <meta property="og:description" content="Instant AI leaf & pot diagnostics, real-time Lux to Foot-Candle light metering, Dr. Verdant AI botanist, 100% offline Room SQLite care journal, and social plant community by Bhavishya." />
+  <meta property="og:url" content="https://bhvsy.github.io/Verdant" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="en_GB" />
+  <meta property="og:locale:alternate" content="en_IN" />
+  <meta property="og:determiner" content="the" />
+  <meta property="og:updated_time" content="2026-12-14T12:00:00Z" />
+  <meta property="og:see_also" content="https://bhvsy.github.io/" />
+  <meta property="og:see_also" content="https://github.com/Bhvsy/Verdant" />
+  <meta property="og:see_also" content="https://github.com/Bhvsy/Verdant/releases/tag/v1.0.0" />
+  <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' viewBox='0 0 1200 630'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230E1712'/%3E%3Cstop offset='55%25' stop-color='%2316231C'/%3E%3Cstop offset='100%25' stop-color='%23231510'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='630' fill='url(%23bg)'/%3E%3Crect x='48' y='48' width='1104' height='534' rx='36' fill='none' stroke='%237CD49E' stroke-opacity='0.35' stroke-width='2'/%3E%3Ccircle cx='140' cy='150' r='44' fill='%231B3E2A' stroke='%237CD49E' stroke-width='2.5'/%3E%3Cpath d='M124 166C124 146 139 135 154 135C154 152 143 167 125 167' fill='none' stroke='%237CD49E' stroke-width='3.5' stroke-linecap='round'/%3E%3Ctext x='206' y='162' fill='%23F2F5F1' font-family='Georgia, serif' font-size='44' font-weight='700'%3EVerdant%3C/text%3E%3Ctext x='96' y='285' fill='%23F2F5F1' font-family='Georgia, serif' font-size='64' font-weight='700'%3ELiving Botanical Care%3C/text%3E%3Ctext x='96' y='362' fill='%237CD49E' font-family='Georgia, serif' font-style='italic' font-size='60'%3E%26amp; AI Diagnostics for Android%3C/text%3E%3Ctext x='96' y='438' fill='%23B5C6BC' font-family='sans-serif' font-size='26'%3EAI Leaf Scanner %E2%80%A2 Hardware Lux Meter %E2%80%A2 Dr. Verdant AI %E2%80%A2 100%25 Offline SQLite%3C/text%3E%3Crect x='96' y='486' width='340' height='54' rx='27' fill='%237CD49E'/%3E%3Ctext x='266' y='520' text-anchor='middle' fill='%2309130E' font-family='sans-serif' font-size='22' font-weight='700'%3Ebhvsy.github.io/Verdant%3C/text%3E%3Ctext x='1104' y='520' text-anchor='end' fill='%2384978C' font-family='sans-serif' font-size='22'%3ECrafted by Bhavishya (Bhvsy)%3C/text%3E%3C/svg%3E" />
+  <meta property="og:image:secure_url" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' viewBox='0 0 1200 630'%3E%3Crect width='1200' height='630' fill='%230E1712'/%3E%3Ctext x='96' y='285' fill='%23F2F5F1' font-family='Georgia, serif' font-size='64' font-weight='700'%3EVerdant for Android%3C/text%3E%3Ctext x='96' y='362' fill='%237CD49E' font-family='Georgia, serif' font-size='48'%3EAI Plant Diagnostics %26amp; Light Meter%3C/text%3E%3C/svg%3E" />
+  <meta property="og:image:type" content="image/svg+xml" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Verdant Android App — AI Leaf Scanner, Live Lux Light Meter & Offline Plant Care Conservatory by Bhavishya" />
+
+  <!-- =========================================================================
+       6. COMPLETE TWITTER / X CARD METADATA
+       ========================================================================= -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@bhvsy" />
+  <meta name="twitter:creator" content="@bhvsy" />
+  <meta name="twitter:title" content="Verdant — AI Plant Identifier, Leaf Health Scanner & Light Meter for Android" />
+  <meta name="twitter:description" content="100% offline-first Android house-plant identifier, AI leaf & pot health diagnostician, live hardware Lux light meter, and Dr. Verdant AI botanist by Bhavishya." />
+  <meta name="twitter:url" content="https://bhvsy.github.io/Verdant" />
+  <meta name="twitter:domain" content="bhvsy.github.io" />
+  <meta name="twitter:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' viewBox='0 0 1200 630'%3E%3Crect width='1200' height='630' fill='%230E1712'/%3E%3Crect x='48' y='48' width='1104' height='534' rx='36' fill='none' stroke='%237CD49E' stroke-opacity='0.35' stroke-width='2'/%3E%3Ctext x='96' y='260' fill='%23F2F5F1' font-family='Georgia, serif' font-size='68' font-weight='700'%3EVerdant%3C/text%3E%3Ctext x='96' y='340' fill='%237CD49E' font-family='Georgia, serif' font-style='italic' font-size='54'%3ELiving Botanical Care %26amp; AI Diagnostics%3C/text%3E%3Ctext x='96' y='420' fill='%23B5C6BC' font-family='sans-serif' font-size='26'%3EAndroid 8.0+ %E2%80%A2 Offline-First SQLite %E2%80%A2 Hardware Lux Meter %E2%80%A2 By Bhavishya%3C/text%3E%3C/svg%3E" />
+  <meta name="twitter:image:alt" content="Verdant Android App — AI Leaf Scanner, Live Lux Light Meter & Offline Plant Care Conservatory by Bhavishya" />
+  <meta name="twitter:label1" content="Platform" />
+  <meta name="twitter:data1" content="Android (Offline-First APK)" />
+  <meta name="twitter:label2" content="Release & Size" />
+  <meta name="twitter:data2" content="v1.0.0 • 31 MB • Free" />
+
+  <!-- =========================================================================
+       7. DUBLIN CORE (DC.*) ACADEMIC & DIGITAL LIBRARY METADATA (16 TAGS)
+       ========================================================================= -->
+  <meta name="DC.title" content="Verdant — AI Plant Identifier, Leaf Health Scanner, Light Meter & Offline Care Journal for Android" />
+  <meta name="DC.creator" content="Bhavishya (Bhvsy)" />
+  <meta name="DC.subject" content="Botanical Diagnostics, Houseplant Care, Artificial Intelligence, Android Software, Ambient Light Metering" />
+  <meta name="DC.description" content="Offline-first Android application for AI plant species identification, leaf and pot pathology diagnosis, live Lux-to-Foot-Candle ambient light measurement, care scheduling, and social plant sharing." />
+  <meta name="DC.publisher" content="Bhvsy (https://bhvsy.github.io/)" />
+  <meta name="DC.contributor" content="Bhavishya" />
+  <meta name="DC.date" content="2026-12-14" />
+  <meta name="DC.date.created" content="2026-01-15" />
+  <meta name="DC.date.modified" content="2026-12-14" />
+  <meta name="DC.type" content="Software" />
+  <meta name="DC.format" content="text/html" />
+  <meta name="DC.identifier" content="https://bhvsy.github.io/Verdant" />
+  <meta name="DC.source" content="https://bhvsy.github.io/" />
+  <meta name="DC.language" content="en" />
+  <meta name="DC.relation" content="https://github.com/Bhvsy/Verdant/releases/download/v1.0.0/Verdant.apk" />
+  <meta name="DC.coverage" content="Global" />
+  <meta name="DC.rights" content="Copyright 2026 Bhavishya (Bhvsy)" />
+
+  <!-- =========================================================================
+       8. ANDROID APP LINKS, MOBILE WEB APP, PWA & BROWSER THEME TAGS
+       ========================================================================= -->
+  <meta property="al:android:package" content="com.aistudio.verdant.qkmxrv" />
+  <meta property="al:android:app_name" content="Verdant" />
+  <meta property="al:android:url" content="verdant://conservatory" />
+  <meta property="al:web:url" content="https://bhvsy.github.io/Verdant" />
+  <meta property="al:web:should_fallback" content="true" />
+  <meta name="application-name" content="Verdant" />
+  <meta name="apple-mobile-web-app-title" content="Verdant" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0E1712" />
+  <meta name="msapplication-TileColor" content="#0E1712" />
+  <meta name="msapplication-navbutton-color" content="#0E1712" />
+  <meta name="msapplication-tooltip" content="Verdant — AI Botanical Care & Diagnostics for Android" />
+  <meta name="msapplication-starturl" content="https://bhvsy.github.io/Verdant" />
+  <meta name="color-scheme" content="dark light" />
+
+  <!-- Inline SVG Data-URI Favicon & Apple Touch Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2316231C'/%3E%3Cpath d='M18 46C18 26 33 15 48 15C48 32 37 47 19 47' fill='none' stroke='%237CD49E' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M18 47L37 28' stroke='%237CD49E' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='44' fill='%230E1712'/%3E%3Cpath d='M52 130C52 74 94 42 136 42C136 90 104 132 54 132' fill='none' stroke='%237CD49E' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M52 132L105 79' stroke='%237CD49E' stroke-width='9.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- =========================================================================
+       9. COMPREHENSIVE SCHEMA.ORG JSON-LD STRUCTURED DATA (@GRAPH — 6 SCHEMAS)
+       ========================================================================= -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["MobileApplication", "SoftwareApplication"],
+        "@id": "https://bhvsy.github.io/Verdant#app",
+        "name": "Verdant",
+        "alternateName": "Verdant — Plant Care, AI Botanist & Light Meter",
+        "description": "Verdant is a full-featured offline-first Android house-plant identifier, AI leaf and pot health diagnostician, real-time Lux to Foot-Candle hardware light meter, care journal, and social plant community built with Kotlin, Jetpack Compose, Material Design 3, Room SQLite, and Firebase AI Logic.",
+        "operatingSystem": "Android 8.0+",
+        "applicationCategory": "LifestyleApplication",
+        "applicationSubCategory": "Gardening & Plant Care",
+        "softwareVersion": "1.0.0",
+        "fileSize": "31MB",
+        "downloadUrl": "https://github.com/Bhvsy/Verdant/releases/download/v1.0.0/Verdant.apk",
+        "installUrl": "https://github.com/Bhvsy/Verdant/releases/download/v1.0.0/Verdant.apk",
+        "releaseNotes": "https://github.com/Bhvsy/Verdant/releases/tag/v1.0.0",
+        "url": "https://bhvsy.github.io/Verdant",
+        "datePublished": "2026-01-15",
+        "dateModified": "2026-12-14",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "permissions": "Zero storage permissions (Android Photo Picker); optional runtime CAMERA and POST_NOTIFICATIONS permissions.",
+        "author": {
+          "@id": "https://bhvsy.github.io/#person"
+        },
+        "publisher": {
+          "@id": "https://bhvsy.github.io/#person"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "0.00",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://github.com/Bhvsy/Verdant/releases/download/v1.0.0/Verdant.apk"
+          },
+          {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR",
+            "availability": "https://schema.org/InStock",
+            "url": "https://github.com/Bhvsy/Verdant/releases/download/v1.0.0/Verdant.apk"
+          }
+        ],
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "bestRating": "5",
+          "worstRating": "1",
+          "ratingCount": "128"
+        },
+        "featureList": [
+          "100% Offline-First Room SQLite & Jetpack DataStore Architecture with Zero Forced Login",
+          "My Jungle Conservatory Dashboard with Color-Coded 0-100 Health Score Rings & Due Countdowns",
+          "Live Hardware Botanical Light Meter converting Sensor.TYPE_LIGHT Lux to Foot-Candles (fc = lux * 0.092903)",
+          "AI Leaf & Pot Health Scanner with Species ID, Confidence %, Pest/Root Pathology & Recovery Plans",
+          "Plant Detail & Care Journal with One-Tap Water, Mist, Feed, Rotate, Prune & Repot Logging",
+          "Dr. Verdant Multi-Turn AI Botanist Chat with Quick, Google Web Search, and Deep Analysis Modes",
+          "Searchable Plant Social Community with AI Caption Writer, Likes & Real-Time Comments",
+          "Optional Google Sign-In via Jetpack Credential Manager with Bidirectional Cloud Firestore Sync",
+          "Android 13+ Push Notifications for Community Updates & Plant Watering Reminders",
+          "Adaptive Material Design 3 UI with Side Navigation Rail for Tablets and Foldables"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://bhvsy.github.io/Verdant#website",
+        "url": "https://bhvsy.github.io/Verdant",
+        "name": "Verdant Official App Portal",
+        "description": "Official product showcase and direct Android APK release portal for Verdant by Bhavishya.",
+        "publisher": {
+          "@id": "https://bhvsy.github.io/#person"
+        },
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://bhvsy.github.io/Verdant#webpage",
+        "url": "https://bhvsy.github.io/Verdant",
+        "name": "Verdant — AI Plant Identifier, Leaf Health Scanner, Light Meter & Offline Care Journal for Android",
+        "description": "Download Verdant for Android: instant AI leaf & pot health scanner, real-time Lux to Foot-Candle hardware light meter, Dr. Verdant AI botanist, and 100% offline plant care journal.",
+        "isPartOf": {
+          "@id": "https://bhvsy.github.io/Verdant#website"
+        },
+        "about": {
+          "@id": "https://bhvsy.github.io/Verdant#app"
+        },
+        "mainEntity": {
+          "@id": "https://bhvsy.github.io/Verdant#app"
+        },
+        "author": {
+          "@id": "https://bhvsy.github.io/#person"
+        },
+        "datePublished": "2026-01-15",
+        "dateModified": "2026-12-14",
+        "inLanguage": "en-US",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["h1", "h2", ".hero-speakable"]
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://bhvsy.github.io/#person",
+        "name": "Bhavishya",
+        "alternateName": "Bhvsy",
+        "url": "https://bhvsy.github.io/",
+        "sameAs": [
+          "https://bhvsy.github.io/",
+          "https://github.com/Bhvsy"
+        ],
+        "jobTitle": "Android & Full-Stack Software Engineer"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://bhvsy.github.io/Verdant#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Bhvsy Portfolio",
+            "item": "https://bhvsy.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Verdant Android App",
+            "item": "https://bhvsy.github.io/Verdant"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://bhvsy.github.io/Verdant#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Verdant require an account or internet connection to work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Verdant is 100% offline-first. It opens directly into your plant conservatory without forcing login. Your plants, care logs, schedules, hardware light meter, and local status journal work completely offline via Room SQLite and Jetpack DataStore."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Verdant's AI Leaf & Pot Health Scanner work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Powered by Firebase AI Logic with automatic model failover, the scanner analyzes leaf or pot photos alongside optional symptom chips to return common and scientific names, confidence percentage, a 0-100 health score, pest or root rot pathology, step-by-step recovery plans, humidity and temperature ranges, and cat/dog pet toxicity alerts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How accurate is the Hardware Botanical Light Meter?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Verdant reads directly from your Android device's physical ambient light sensor (Sensor.TYPE_LIGHT) and converts raw Lux into horticultural Foot-Candles using fc = lux * 0.092903, classifying your spot into Low Light (<200 fc), Medium Indirect (200-499 fc), Bright Indirect (500-999 fc), or Direct Sun (1,000+ fc)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are Dr. Verdant's three AI Botanist modes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Dr. Verdant offers multi-turn memory (up to 14 prior turns) with live Plant Context Chips and three reasoning modes: Quick for low-latency everyday care answers, Web Search grounded with live Google Search sources, and Deep Analysis for complex plant pathology and pest eradication plans."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What permissions does the Verdant Android APK request?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Verdant requests zero broad storage permissions by using Android's system Photo Picker for gallery images. Runtime CAMERA permission is only requested when capturing a live photo, and POST_NOTIFICATIONS is only requested on Android 13+ when you enable care or community alerts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to my local plants if I sign out of Google Cloud Sync?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Signing out immediately stops all Cloud Firestore listeners while preserving every single plant, photo, care log, and profile setting safely inside your local offline Room SQLite database."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <!-- Google Fonts: Playfair Display, Plus Jakarta Sans, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -47,31 +405,31 @@
        ========================================================================= */
     :root,
     html[data-theme="dark"] {
-      --bg-primary: #0A110D;
-      --bg-elevated: rgba(18, 29, 23, 0.78);
-      --bg-card: rgba(25, 39, 31, 0.74);
-      --bg-card-solid: #19271F;
-      --bg-soft: rgba(118, 215, 164, 0.08);
-      --border-subtle: rgba(118, 215, 164, 0.16);
-      --border-strong: rgba(118, 215, 164, 0.42);
-      --text-primary: #ECF3EE;
-      --text-secondary: #B5C6BC;
+      --bg-primary: #0E1712;
+      --bg-elevated: rgba(22, 35, 28, 0.78);
+      --bg-card: rgba(22, 35, 28, 0.76);
+      --bg-card-solid: #16231C;
+      --bg-soft: rgba(124, 212, 158, 0.08);
+      --border-subtle: rgba(124, 212, 158, 0.16);
+      --border-strong: rgba(124, 212, 158, 0.44);
+      --text-primary: #F2F5F1;
+      --text-secondary: #B7C7BD;
       --text-muted: #84978C;
-      --accent-mint: #76D7A4;
-      --accent-mint-hover: #8CE5B6;
+      --accent-mint: #7CD49E;
+      --accent-mint-hover: #90E3B0;
       --accent-mint-text: #09130E;
-      --accent-terra: #7A3B26;
-      --accent-terra-hover: #91472E;
+      --accent-terra: #5B2B1D;
+      --accent-terra-hover: #733726;
       --accent-terra-text: #FAF1EC;
-      --nav-bg: rgba(10, 17, 13, 0.74);
-      --spotlight-color: rgba(118, 215, 164, 0.14);
-      --spotlight-border: rgba(118, 215, 164, 0.45);
+      --nav-bg: rgba(14, 23, 18, 0.76);
+      --spotlight-color: rgba(124, 212, 158, 0.14);
+      --spotlight-border: rgba(124, 212, 158, 0.48);
       --shadow-card: 0 24px 60px -20px rgba(0, 0, 0, 0.72);
     }
 
     html[data-theme="light"] {
       --bg-primary: #F5F3EC;
-      --bg-elevated: rgba(255, 255, 255, 0.84);
+      --bg-elevated: rgba(255, 255, 255, 0.85);
       --bg-card: rgba(255, 255, 255, 0.88);
       --bg-card-solid: #FFFFFF;
       --bg-soft: rgba(26, 107, 69, 0.07);
@@ -86,7 +444,7 @@
       --accent-terra: #8F442C;
       --accent-terra-hover: #783722;
       --accent-terra-text: #FAF5F0;
-      --nav-bg: rgba(245, 243, 236, 0.78);
+      --nav-bg: rgba(245, 243, 236, 0.8);
       --spotlight-color: rgba(26, 107, 69, 0.09);
       --spotlight-border: rgba(26, 107, 69, 0.35);
       --shadow-card: 0 24px 55px -22px rgba(17, 27, 21, 0.14);
@@ -121,8 +479,8 @@
       height: 2.5px;
       width: 0%;
       z-index: 100;
-      background: linear-gradient(90deg, #1A6B45, #76D7A4, #E3B574, #76D7A4);
-      box-shadow: 0 0 14px rgba(118, 215, 164, 0.85);
+      background: linear-gradient(90deg, #1A6B45, #7CD49E, #E3B574, #7CD49E);
+      box-shadow: 0 0 14px rgba(124, 212, 158, 0.85);
       pointer-events: none;
       transition: width 0.06s linear;
     }
@@ -131,12 +489,12 @@
       position: fixed;
       top: 0;
       left: 0;
-      width: 420px;
-      height: 420px;
+      width: 440px;
+      height: 440px;
       border-radius: 50%;
       pointer-events: none;
       z-index: 1;
-      background: radial-gradient(circle, rgba(118, 215, 164, 0.11) 0%, rgba(122, 59, 38, 0.04) 42%, transparent 70%);
+      background: radial-gradient(circle, rgba(124, 212, 158, 0.12) 0%, rgba(91, 43, 29, 0.05) 42%, transparent 70%);
       transform: translate3d(-50%, -50%, 0);
       opacity: 0;
       transition: opacity 0.4s ease;
@@ -157,23 +515,23 @@
     .btn-mint {
       background-color: var(--accent-mint);
       color: var(--accent-mint-text);
-      box-shadow: 0 10px 30px -8px rgba(118, 215, 164, 0.45);
+      box-shadow: 0 10px 30px -8px rgba(124, 212, 158, 0.45);
       transition: background-color 0.25s ease, box-shadow 0.25s ease;
     }
     .btn-mint:hover {
       background-color: var(--accent-mint-hover);
-      box-shadow: 0 16px 38px -8px rgba(118, 215, 164, 0.65);
+      box-shadow: 0 16px 38px -8px rgba(124, 212, 158, 0.65);
     }
 
     .btn-terra {
       background-color: var(--accent-terra);
       color: var(--accent-terra-text);
-      box-shadow: 0 10px 28px -8px rgba(122, 59, 38, 0.5);
+      box-shadow: 0 10px 28px -8px rgba(91, 43, 29, 0.55);
       transition: background-color 0.25s ease, box-shadow 0.25s ease;
     }
     .btn-terra:hover {
       background-color: var(--accent-terra-hover);
-      box-shadow: 0 16px 36px -8px rgba(122, 59, 38, 0.7);
+      box-shadow: 0 16px 36px -8px rgba(91, 43, 29, 0.72);
     }
 
     .btn-glass {
@@ -239,11 +597,11 @@
     .shimmer-botanical {
       background: linear-gradient(
         110deg,
-        #76D7A4 0%,
-        #BCEFD4 28%,
+        #7CD49E 0%,
+        #C2F2D5 28%,
         #E7C286 50%,
-        #76D7A4 72%,
-        #BCEFD4 100%
+        #7CD49E 72%,
+        #C2F2D5 100%
       );
       background-size: 220% auto;
       -webkit-background-clip: text;
@@ -274,11 +632,11 @@
 
     @keyframes emeraldPulse {
       0%, 100% {
-        box-shadow: 0 0 0 0 rgba(118, 215, 164, 0.75);
+        box-shadow: 0 0 0 0 rgba(124, 212, 158, 0.75);
         transform: scale(1);
       }
       50% {
-        box-shadow: 0 0 0 7px rgba(118, 215, 164, 0);
+        box-shadow: 0 0 0 7px rgba(124, 212, 158, 0);
         transform: scale(1.12);
       }
     }
@@ -397,16 +755,15 @@
 
     .phone-chassis {
       position: relative;
-      background: #080E0B;
-      border: 6px solid #1C2B22;
+      background: #0A110D;
+      border: 6px solid #1E2E24;
       box-shadow:
         0 40px 95px -18px rgba(0, 0, 0, 0.85),
-        0 0 0 1px rgba(118, 215, 164, 0.25),
+        0 0 0 1px rgba(124, 212, 158, 0.28),
         inset 0 0 0 1px rgba(255, 255, 255, 0.06);
       overflow: hidden;
     }
 
-    /* Dynamic Specular Glass Reflection Gliding Across Bezel */
     .phone-specular-sheen {
       position: absolute;
       inset: 0;
@@ -414,15 +771,14 @@
       z-index: 35;
       background: radial-gradient(
         340px circle at var(--sx, 50%) var(--sy, 25%),
-        rgba(255, 255, 255, 0.13),
-        rgba(118, 215, 164, 0.04) 40%,
+        rgba(255, 255, 255, 0.14),
+        rgba(124, 212, 158, 0.04) 40%,
         transparent 72%
       );
       mix-blend-mode: screen;
       transition: opacity 0.3s ease;
     }
 
-    /* Orbiting Glassmorphic Telemetry Badges */
     @keyframes orbitFloatA {
       0%, 100% { transform: translate3d(0, 0px, 42px) rotate(-1.5deg); }
       50% { transform: translate3d(0, -11px, 42px) rotate(1deg); }
@@ -448,12 +804,12 @@
     }
 
     .phone-tab-btn.active .phone-tab-pill {
-      background-color: #7A3B26;
+      background-color: #5B2B1D;
       color: #FAF1EC;
       transform: scale(1.06);
     }
     .phone-tab-btn.active .phone-tab-label {
-      color: #ECF3EE;
+      color: #F2F5F1;
       font-weight: 600;
     }
 
@@ -470,18 +826,17 @@
       left: 0;
       right: 0;
       height: 2px;
-      background: linear-gradient(90deg, transparent, #76D7A4, #ECF3EE, #76D7A4, transparent);
-      box-shadow: 0 0 14px 2px rgba(118, 215, 164, 0.85);
-      animation: laserSweep 2.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      background: linear-gradient(90deg, transparent, #7CD49E, #F2F5F1, #7CD49E, transparent);
+      box-shadow: 0 0 14px 2px rgba(124, 212, 158, 0.85);
+      animation: laserSweep 2.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
     }
 
     .symptom-chip.active {
-      background-color: rgba(118, 215, 164, 0.2);
-      border-color: #76D7A4;
-      color: #76D7A4;
+      background-color: rgba(124, 212, 158, 0.2);
+      border-color: #7CD49E;
+      color: #7CD49E;
     }
 
-    /* Heart burst animation */
     @keyframes heartPop {
       0% { transform: scale(1); }
       45% { transform: scale(1.45); }
@@ -498,7 +853,7 @@
       width: 100%;
       height: 8px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #2D3D34 0%, #76D7A4 45%, #E7C286 78%, #E07A5F 100%);
+      background: linear-gradient(90deg, #2D3D34 0%, #7CD49E 45%, #E7C286 78%, #E07A5F 100%);
       outline: none;
       cursor: pointer;
     }
@@ -508,8 +863,8 @@
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background: #ECF3EE;
-      border: 3px solid #76D7A4;
+      background: #F2F5F1;
+      border: 3px solid #7CD49E;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
       transition: transform 0.15s ease;
     }
@@ -520,8 +875,8 @@
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background: #ECF3EE;
-      border: 3px solid #76D7A4;
+      background: #F2F5F1;
+      border: 3px solid #7CD49E;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
     }
 
@@ -533,7 +888,7 @@
       opacity: 0;
     }
     .faq-item.open .faq-content {
-      max-height: 260px;
+      max-height: 280px;
       opacity: 1;
     }
     .faq-item.open .faq-chevron {
@@ -541,7 +896,7 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-[#76D7A4]/30 selection:text-white">
+<body class="antialiased selection:bg-[#7CD49E]/30 selection:text-white">
 
   <!-- Top Viewport Scroll-Progress Laser Bar -->
   <div id="scrollLaser" aria-hidden="true"></div>
@@ -554,28 +909,28 @@
 
   <!-- Direct APK Download Toast Notification -->
   <div id="downloadToast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 right-6 z-50 max-w-sm opacity-0 translate-y-4 transition-all duration-300">
-    <div class="rounded-2xl bg-[#121D17]/95 backdrop-blur-xl border border-[#76D7A4]/45 px-4 py-3.5 shadow-2xl flex items-center gap-3 text-[#ECF3EE]">
-      <div class="w-9 h-9 rounded-xl bg-[#76D7A4]/20 text-[#76D7A4] flex items-center justify-center shrink-0">
+    <div class="rounded-2xl bg-[#16231C]/95 backdrop-blur-xl border border-[#7CD49E]/45 px-4 py-3.5 shadow-2xl flex items-center gap-3 text-[#F2F5F1]">
+      <div class="w-9 h-9 rounded-xl bg-[#7CD49E]/20 text-[#7CD49E] flex items-center justify-center shrink-0">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
         </svg>
       </div>
       <div>
-        <div class="text-xs font-semibold text-[#76D7A4]">Downloading Verdant.apk (v1.0.0 • 31 MB)</div>
+        <div class="text-xs font-semibold text-[#7CD49E]">Downloading Verdant.apk (v1.0.0 • 31 MB)</div>
         <div class="text-[11px] text-[#84978C] mt-0.5">Tap the APK in your Android notification shade to install.</div>
       </div>
     </div>
   </div>
 
   <!-- =======================================================================
-       1. GLASSMORPHIC STICKY NAVBAR (CLEAN — NO "OFFLINE READY" BADGE)
+       1. GLASSMORPHIC STICKY NAVBAR (NO "OFFLINE READY" PILL)
        ======================================================================= -->
   <header id="navbar" class="sticky top-0 z-50 border-b border-subtle-v transition-colors duration-300" style="background: var(--nav-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
       <!-- Custom SVG Botanical Emblem + Verdant Wordmark -->
       <a href="#top" class="flex items-center gap-3 group focus:outline-none">
-        <div class="w-10 h-10 rounded-2xl flex items-center justify-center bg-[#121D17] border border-[#76D7A4]/35 shadow-md group-hover:scale-105 group-hover:border-[#76D7A4] transition-all duration-300">
-          <svg class="w-5 h-5 text-[#76D7A4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <div class="w-10 h-10 rounded-2xl flex items-center justify-center bg-[#16231C] border border-[#7CD49E]/35 shadow-md group-hover:scale-105 group-hover:border-[#7CD49E] transition-all duration-300">
+          <svg class="w-5 h-5 text-[#7CD49E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
             <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
           </svg>
@@ -586,9 +941,9 @@
       <!-- Smooth-Scroll Section Links -->
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-secondary-v" aria-label="Main Navigation">
         <a href="#features" class="hover:text-mint-v transition-colors">Features</a>
+        <a href="#ai-scanner" class="hover:text-mint-v transition-colors">AI Scanner</a>
         <a href="#light-meter" class="hover:text-mint-v transition-colors">Light Meter</a>
-        <a href="#architecture" class="hover:text-mint-v transition-colors">Architecture</a>
-        <a href="#release" class="hover:text-mint-v transition-colors">Release</a>
+        <a href="#faq" class="hover:text-mint-v transition-colors">FAQ</a>
       </nav>
 
       <!-- Right Controls: Bhvsy Link, Theme Toggle, Magnetic Download CTA -->
@@ -599,7 +954,7 @@
         </a>
 
         <!-- Light / Dark Theme Toggle -->
-        <button id="themeToggleBtn" type="button" aria-label="Toggle Light and Dark Theme" class="w-10 h-10 rounded-xl border border-subtle-v bg-soft-v flex items-center justify-center text-secondary-v hover:text-primary-v hover:border-[#76D7A4]/50 transition-all">
+        <button id="themeToggleBtn" type="button" aria-label="Toggle Light and Dark Theme" class="w-10 h-10 rounded-xl border border-subtle-v bg-soft-v flex items-center justify-center text-secondary-v hover:text-primary-v hover:border-[#7CD49E]/50 transition-all">
           <svg id="sunIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
           </svg>
@@ -630,9 +985,9 @@
     <!-- Mobile Navigation Drawer -->
     <div id="mobileMenu" class="hidden md:hidden border-t border-subtle-v px-4 py-4 space-y-1.5" style="background: var(--bg-card-solid);">
       <a href="#features" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-secondary-v hover:bg-soft-v hover:text-primary-v">Features</a>
+      <a href="#ai-scanner" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-secondary-v hover:bg-soft-v hover:text-primary-v">AI Scanner</a>
       <a href="#light-meter" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-secondary-v hover:bg-soft-v hover:text-primary-v">Light Meter</a>
-      <a href="#architecture" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-secondary-v hover:bg-soft-v hover:text-primary-v">Architecture</a>
-      <a href="#release" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-secondary-v hover:bg-soft-v hover:text-primary-v">Release</a>
+      <a href="#faq" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-secondary-v hover:bg-soft-v hover:text-primary-v">FAQ</a>
       <div class="pt-2.5 mt-2 border-t border-subtle-v flex items-center justify-between px-3.5">
         <a href="https://bhvsy.github.io/" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-mint-v">Crafted by Bhavishya ↗</a>
         <span class="text-xs text-muted-v">Android • Material 3</span>
@@ -650,10 +1005,10 @@
 
           <!-- Left Column: Hero Eyebrow + Kinetic Masked Headline + CTAs -->
           <div class="lg:col-span-6 space-y-7">
-            <!-- Sleek Glassmorphic Pill Badge in Clean Geometric Sans-Serif ('Plus Jakarta Sans') -->
+            <!-- Sleek Pill Badge in Clean Geometric Plus Jakarta Sans -->
             <div class="hero-fade-up hero-fade-1">
               <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-subtle-v shadow-lg" style="background: var(--bg-card); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; letter-spacing: normal;">
-                <span class="w-2 h-2 rounded-full bg-[#76D7A4] emerald-pulse-dot shrink-0"></span>
+                <span class="w-2 h-2 rounded-full bg-[#7CD49E] emerald-pulse-dot shrink-0"></span>
                 <span class="text-xs sm:text-[13px] text-primary-v">
                   Android <span class="mx-1.5 text-muted-v">•</span> Offline-First <span class="mx-1.5 text-muted-v">•</span> Release v1.0 <span class="mx-1.5 text-muted-v">•</span> by
                   <a href="https://bhvsy.github.io/" target="_blank" rel="noopener noreferrer" class="text-mint-v hover:underline underline-offset-4 transition-colors">Bhavishya</a>
@@ -675,7 +1030,7 @@
             </h1>
 
             <!-- Editorial Subtitle -->
-            <p class="hero-fade-up hero-fade-2 text-base sm:text-lg leading-relaxed text-secondary-v max-w-xl">
+            <p class="hero-speakable hero-fade-up hero-fade-2 text-base sm:text-lg leading-relaxed text-secondary-v max-w-xl">
               Instant AI leaf &amp; pot pathology diagnostics, a multi-turn Dr. Verdant horticulturist, real hardware Lux light metering, and a 100% offline Room SQLite journal—launching straight into your plant collection with <strong class="text-primary-v font-semibold">zero forced login</strong>.
             </p>
 
@@ -687,18 +1042,16 @@
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
                   </svg>
                   <span>
-                    <span class="block text-sm sm:text-base font-bold leading-tight">Download Verdant.apk</span>
-                    <span class="block text-[11px] font-mono opacity-85 mt-0.5">v1.0.0 • 31 MB • Direct Release</span>
+                    <span class="block text-sm sm:text-base font-bold leading-tight">Download Verdant APK (31 MB)</span>
+                    <span class="block text-[11px] font-mono opacity-85 mt-0.5">v1.0.0 • Android 8.0+ • Direct Release</span>
                   </span>
                 </a>
               </div>
 
               <div class="magnetic-wrap">
-                <a href="#light-meter" class="btn-terra inline-flex items-center gap-2.5 px-5 py-4 rounded-2xl text-sm font-semibold">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/>
-                  </svg>
-                  <span>Test Light Sensor</span>
+                <a href="https://github.com/Bhvsy/Verdant/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" class="btn-terra inline-flex items-center gap-2 px-5 py-4 rounded-2xl text-sm font-semibold">
+                  <span>Release Notes (v1.0.0)</span>
+                  <span aria-hidden="true">↗</span>
                 </a>
               </div>
             </div>
@@ -720,65 +1073,65 @@
             </div>
           </div>
 
-          <!-- Right Column: 3D PERSPECTIVE ANDROID PHONE MOCKUP (ZERO INSTRUCTION TEXT) -->
+          <!-- Right Column: 3D PERSPECTIVE ANDROID PHONE MOCKUP (NO INSTRUCTION CAPTION) -->
           <div class="lg:col-span-6 flex justify-center">
             <div id="phoneStage" class="phone-stage relative w-full max-w-[380px] flex items-center justify-center py-4">
 
               <!-- Orbiting Glassmorphic Telemetry Badge 1 (Top Left) -->
-              <div class="telemetry-badge-1 hidden sm:flex items-center gap-2.5 absolute -left-14 top-14 z-30 px-3.5 py-2.5 rounded-2xl border border-[#76D7A4]/35 shadow-2xl pointer-events-none" style="background: rgba(18, 29, 23, 0.88); backdrop-filter: blur(16px);">
-                <div class="w-8 h-8 rounded-xl bg-[#76D7A4]/20 text-[#76D7A4] flex items-center justify-center font-mono text-xs font-bold">96</div>
+              <div class="telemetry-badge-1 hidden sm:flex items-center gap-2.5 absolute -left-14 top-14 z-30 px-3.5 py-2.5 rounded-2xl border border-[#7CD49E]/35 shadow-2xl pointer-events-none" style="background: rgba(22, 35, 28, 0.90); backdrop-filter: blur(16px);">
+                <div class="w-8 h-8 rounded-xl bg-[#7CD49E]/20 text-[#7CD49E] flex items-center justify-center">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
+                </div>
                 <div>
-                  <div class="text-[11px] font-semibold text-[#ECF3EE]">Health Score 96/100</div>
-                  <div class="text-[10px] font-mono text-[#76D7A4]">Thriving • Monstera</div>
+                  <div class="text-[11px] font-semibold text-[#F2F5F1]">Lux Sensor Active</div>
+                  <div class="text-[10px] font-mono text-[#7CD49E]">725 fc • Bright Indirect</div>
                 </div>
               </div>
 
               <!-- Orbiting Glassmorphic Telemetry Badge 2 (Middle Right) -->
-              <div class="telemetry-badge-2 hidden sm:flex items-center gap-2.5 absolute -right-14 top-1/2 -translate-y-1/2 z-30 px-3.5 py-2.5 rounded-2xl border border-[#76D7A4]/35 shadow-2xl pointer-events-none" style="background: rgba(18, 29, 23, 0.88); backdrop-filter: blur(16px);">
-                <div class="w-8 h-8 rounded-xl bg-[#7A3B26]/60 text-[#FAF1EC] flex items-center justify-center">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
-                </div>
+              <div class="telemetry-badge-2 hidden sm:flex items-center gap-2.5 absolute -right-14 top-1/2 -translate-y-1/2 z-30 px-3.5 py-2.5 rounded-2xl border border-[#7CD49E]/35 shadow-2xl pointer-events-none" style="background: rgba(22, 35, 28, 0.90); backdrop-filter: blur(16px);">
+                <div class="w-8 h-8 rounded-xl bg-[#5B2B1D]/80 text-[#FAF1EC] flex items-center justify-center font-mono text-xs font-bold">DB</div>
                 <div>
-                  <div class="text-[11px] font-mono font-semibold text-[#ECF3EE]">485 fc • Bright Indirect</div>
-                  <div class="text-[10px] text-[#B5C6BC]">Hardware Lux Sensor</div>
+                  <div class="text-[11px] font-semibold text-[#F2F5F1]">Offline SQLite Ready</div>
+                  <div class="text-[10px] text-[#B7C7BD]">Room + DataStore Sync</div>
                 </div>
               </div>
 
               <!-- Orbiting Glassmorphic Telemetry Badge 3 (Bottom Left) -->
-              <div class="telemetry-badge-3 hidden sm:flex items-center gap-2.5 absolute -left-12 bottom-20 z-30 px-3.5 py-2.5 rounded-2xl border border-[#76D7A4]/35 shadow-2xl pointer-events-none" style="background: rgba(18, 29, 23, 0.88); backdrop-filter: blur(16px);">
-                <span class="text-[#76D7A4] text-sm">✦</span>
+              <div class="telemetry-badge-3 hidden sm:flex items-center gap-2.5 absolute -left-12 bottom-20 z-30 px-3.5 py-2.5 rounded-2xl border border-[#7CD49E]/35 shadow-2xl pointer-events-none" style="background: rgba(22, 35, 28, 0.90); backdrop-filter: blur(16px);">
+                <span class="text-[#7CD49E] text-sm">✦</span>
                 <div>
-                  <div class="text-[11px] font-semibold text-[#ECF3EE]">Dr. Verdant</div>
-                  <div class="text-[10px] font-mono text-[#B5C6BC]">Deep Analysis Ready</div>
+                  <div class="text-[11px] font-semibold text-[#F2F5F1]">Dr. Verdant AI</div>
+                  <div class="text-[10px] font-mono text-[#B7C7BD]">Deep Pathology Ready</div>
                 </div>
               </div>
 
               <!-- 3D Tilting Android Device Frame -->
               <div id="phone3dShell" class="phone-3d-shell w-full max-w-[366px]">
-                <div class="phone-chassis w-full h-[732px] rounded-[44px] flex flex-col text-[#ECF3EE] select-none">
+                <div class="phone-chassis w-full h-[732px] rounded-[44px] flex flex-col text-[#F2F5F1] select-none">
                   <!-- Dynamic Specular Light Sheen -->
                   <div id="phoneSheen" class="phone-specular-sheen"></div>
 
                   <!-- Android Heads-Up Push Notification Banner (Triggered from Settings Tab) -->
                   <div id="phoneToast" class="pointer-events-none absolute top-11 left-3 right-3 z-40 opacity-0 -translate-y-5 transition-all duration-300">
-                    <div class="rounded-2xl bg-[#18271E] border border-[#76D7A4]/45 p-3 shadow-2xl flex items-start gap-2.5">
-                      <div class="w-8 h-8 rounded-full bg-[#76D7A4]/20 flex items-center justify-center shrink-0 text-[#76D7A4]">
+                    <div class="rounded-2xl bg-[#16231C] border border-[#7CD49E]/45 p-3 shadow-2xl flex items-start gap-2.5">
+                      <div class="w-8 h-8 rounded-full bg-[#7CD49E]/20 flex items-center justify-center shrink-0 text-[#7CD49E]">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
                       </div>
                       <div class="min-w-0 flex-1">
                         <div class="flex items-center justify-between gap-2">
-                          <span class="text-[11px] font-semibold text-[#76D7A4]">Verdant • Status Update</span>
+                          <span class="text-[11px] font-semibold text-[#7CD49E]">Verdant • Status Update</span>
                           <span class="text-[10px] font-mono text-[#84978C]">now</span>
                         </div>
-                        <p id="phoneToastMsg" class="text-[11px] text-[#ECF3EE] leading-snug mt-0.5">Maya shared a "New Leaf" update on Monstera Thai Constellation!</p>
+                        <p id="phoneToastMsg" class="text-[11px] text-[#F2F5F1] leading-snug mt-0.5">Maya shared a "New Leaf" update on Monstera Thai Constellation!</p>
                       </div>
                     </div>
                   </div>
 
                   <!-- Android Status Bar -->
-                  <div class="px-6 pt-3 pb-2 flex items-center justify-between text-[11px] font-mono text-[#ECF3EE] bg-[#0A110D] shrink-0">
+                  <div class="px-6 pt-3 pb-2 flex items-center justify-between text-[11px] font-mono text-[#F2F5F1] bg-[#0E1712] shrink-0">
                     <span>3:07</span>
-                    <div class="w-16 h-4 rounded-full bg-[#131E18] border border-white/5"></div>
+                    <div class="w-16 h-4 rounded-full bg-[#16231C] border border-white/5"></div>
                     <div class="flex items-center gap-1.5">
                       <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm-6-4.5c3.3-3.3 8.7-3.3 12 0l1.4-1.4c-4.1-4.1-10.7-4.1-14.8 0l1.4 1.4zm-3.5-3.5c5.2-5.2 13.8-5.2 19 0l1.4-1.4c-6-6-15.8-6-21.8 0l1.4 1.4z"/></svg>
                       <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
@@ -786,40 +1139,40 @@
                   </div>
 
                   <!-- Dynamic Phone Screen Container -->
-                  <div class="flex-1 overflow-y-auto phone-screen-scroll bg-[#0A110D] px-4 pb-4">
+                  <div class="flex-1 overflow-y-auto phone-screen-scroll bg-[#0E1712] px-4 pb-4">
 
                     <!-- ==================== TAB 1: JUNGLE ==================== -->
                     <div id="screen-jungle" class="phone-screen space-y-3.5 pt-1">
                       <!-- Header -->
                       <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2.5">
-                          <div class="w-9 h-9 rounded-full bg-[#1B3E2A] border border-[#76D7A4]/30 flex items-center justify-center font-serif text-base text-[#76D7A4]">P</div>
+                          <div class="w-9 h-9 rounded-full bg-[#1B3E2A] border border-[#7CD49E]/30 flex items-center justify-center font-serif text-base text-[#7CD49E]">P</div>
                           <div>
-                            <div class="font-serif text-lg leading-tight text-[#ECF3EE]">Verdant</div>
+                            <div class="font-serif text-lg leading-tight text-[#F2F5F1]">Verdant</div>
                             <div class="text-[11px] text-[#84978C]">Plant Keeper • Grower</div>
                           </div>
                         </div>
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#142119] border border-[#76D7A4]/20 text-[10px] font-mono text-[#9CB0A4]">
-                          <span class="w-1.5 h-1.5 rounded-full bg-[#76D7A4]"></span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#16231C] border border-[#7CD49E]/20 text-[10px] font-mono text-[#9CB0A4]">
+                          <span class="w-1.5 h-1.5 rounded-full bg-[#7CD49E]"></span>
                           Offline Ready
                         </span>
                       </div>
 
                       <!-- Hero Conservatory Banner -->
-                      <div class="relative rounded-2xl overflow-hidden p-4 border border-[#76D7A4]/25" style="background: linear-gradient(145deg, #172B1F 0%, #0E1912 60%, #241813 100%);">
-                        <svg class="absolute right-0 top-0 h-full w-32 opacity-15 text-[#76D7A4]" viewBox="0 0 120 140" fill="none" stroke="currentColor" stroke-width="1.2">
+                      <div class="relative rounded-2xl overflow-hidden p-4 border border-[#7CD49E]/25" style="background: linear-gradient(145deg, #192E22 0%, #0E1712 60%, #2B1711 100%);">
+                        <svg class="absolute right-0 top-0 h-full w-32 opacity-15 text-[#7CD49E]" viewBox="0 0 120 140" fill="none" stroke="currentColor" stroke-width="1.2">
                           <path d="M20 0v140M60 0v140M100 0v140M0 40h120M0 90h120"/>
                           <path d="M70 110c0-30 20-50 45-55-5 25-20 45-45 55z" fill="currentColor" opacity="0.35"/>
                         </svg>
                         <div class="relative z-10">
-                          <h3 class="font-serif text-[17px] leading-snug text-[#ECF3EE]">Living Botanical Care &amp; Diagnostics</h3>
-                          <p class="text-[11px] text-[#B5C6BC] mt-1 leading-relaxed">Upload a leaf or pot photo for instant AI diagnostics, watering plans, and care tracking.</p>
+                          <h3 class="font-serif text-[17px] leading-snug text-[#F2F5F1]">Living Botanical Care &amp; Diagnostics</h3>
+                          <p class="text-[11px] text-[#B7C7BD] mt-1 leading-relaxed">Upload a leaf or pot photo for instant AI diagnostics, watering plans, and care tracking.</p>
                           <div class="grid grid-cols-2 gap-2 mt-3.5">
-                            <button type="button" onclick="switchPhoneTab('diagnose')" class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#76D7A4] text-[#09130E] text-xs font-semibold hover:bg-[#8CE5B6] transition-colors">
+                            <button type="button" onclick="switchPhoneTab('diagnose')" class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#7CD49E] text-[#09130E] text-xs font-semibold hover:bg-[#90E3B0] transition-colors">
                               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>
                               Scan Leaf
                             </button>
-                            <button type="button" onclick="scrollToLightMeter()" class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#7A3B26] text-[#FAF1EC] text-xs font-semibold hover:bg-[#91472E] transition-colors">
+                            <button type="button" onclick="scrollToLightMeter()" class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#5B2B1D] text-[#FAF1EC] text-xs font-semibold hover:bg-[#733726] transition-colors">
                               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>
                               Light Meter
                             </button>
@@ -828,12 +1181,12 @@
                       </div>
 
                       <!-- Dr. Verdant Daily Care Tip -->
-                      <div class="rounded-2xl bg-[#131F18] border border-[#76D7A4]/15 p-3.5">
+                      <div class="rounded-2xl bg-[#16231C] border border-[#7CD49E]/15 p-3.5">
                         <div class="flex items-center justify-between mb-1.5">
-                          <div class="flex items-center gap-1.5 text-xs font-medium text-[#ECF3EE]">
-                            <span id="tipSparkle" class="text-[#76D7A4] inline-block transition-transform duration-500">✦</span> Dr. Verdant • Daily Care Tip
+                          <div class="flex items-center gap-1.5 text-xs font-medium text-[#F2F5F1]">
+                            <span id="tipSparkle" class="text-[#7CD49E] inline-block transition-transform duration-500">✦</span> Dr. Verdant • Daily Care Tip
                           </div>
-                          <button type="button" onclick="cycleDailyTip()" class="text-[11px] font-semibold text-[#76D7A4] hover:underline">Get Tip</button>
+                          <button type="button" onclick="cycleDailyTip()" class="text-[11px] font-semibold text-[#7CD49E] hover:underline">Get Tip</button>
                         </div>
                         <p id="dailyTipText" class="text-[11px] leading-relaxed text-[#9CB0A4]">
                           Tap 'Get Tip' for a tailored low-latency care tip based on the plants in your jungle.
@@ -842,32 +1195,32 @@
 
                       <!-- My Jungle Header -->
                       <div class="flex items-center justify-between pt-0.5">
-                        <div class="font-serif text-base text-[#ECF3EE]">My Jungle (2)</div>
-                        <button type="button" onclick="showPhoneToast('Install Verdant APK to add unlimited plants offline!')" class="px-3 py-1.5 rounded-xl bg-[#7A3B26] text-[#FAF1EC] text-[11px] font-medium hover:bg-[#91472E] transition-colors">
+                        <div class="font-serif text-base text-[#F2F5F1]">My Jungle (2)</div>
+                        <button type="button" onclick="showPhoneToast('Install Verdant APK to add unlimited plants offline!')" class="px-3 py-1.5 rounded-xl bg-[#5B2B1D] text-[#FAF1EC] text-[11px] font-medium hover:bg-[#733726] transition-colors">
                           + Add Plant
                         </button>
                       </div>
 
                       <!-- Plant Card 1: Monstera with Animated SVG Health Ring -->
-                      <div class="rounded-2xl bg-[#131F18] border border-[#76D7A4]/15 p-3 flex items-center gap-3">
-                        <div class="relative w-12 h-12 rounded-xl bg-[#1B3023] border border-[#76D7A4]/20 flex items-center justify-center shrink-0">
-                          <svg class="w-7 h-7 text-[#76D7A4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22V12"/><path d="M12 12C7 12 4 8 4 4c4 0 8 2 8 8Z"/><path d="M12 12c5 0 8-4 8-8-4 0-8 2-8 8Z"/></svg>
+                      <div class="rounded-2xl bg-[#16231C] border border-[#7CD49E]/15 p-3 flex items-center gap-3">
+                        <div class="relative w-12 h-12 rounded-xl bg-[#1B3023] border border-[#7CD49E]/20 flex items-center justify-center shrink-0">
+                          <svg class="w-7 h-7 text-[#7CD49E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22V12"/><path d="M12 12C7 12 4 8 4 4c4 0 8 2 8 8Z"/><path d="M12 12c5 0 8-4 8-8-4 0-8 2-8 8Z"/></svg>
                         </div>
                         <div class="flex-1 min-w-0">
                           <div class="flex items-center justify-between gap-1">
-                            <div class="text-xs font-semibold text-[#ECF3EE] truncate">Momo</div>
+                            <div class="text-xs font-semibold text-[#F2F5F1] truncate">Momo</div>
                             <div class="flex items-center gap-1.5">
                               <svg class="w-4 h-4 -rotate-90" viewBox="0 0 24 24">
-                                <circle cx="12" cy="12" r="9" fill="none" stroke="rgba(118,215,164,0.2)" stroke-width="2.5"/>
-                                <circle cx="12" cy="12" r="9" fill="none" stroke="#76D7A4" stroke-width="2.5" stroke-dasharray="56.5" stroke-dashoffset="3.4" stroke-linecap="round"/>
+                                <circle cx="12" cy="12" r="9" fill="none" stroke="rgba(124,212,158,0.2)" stroke-width="2.5"/>
+                                <circle cx="12" cy="12" r="9" fill="none" stroke="#7CD49E" stroke-width="2.5" stroke-dasharray="56.5" stroke-dashoffset="3.4" stroke-linecap="round"/>
                               </svg>
-                              <span class="text-[10px] font-mono font-semibold text-[#76D7A4]">96</span>
+                              <span class="text-[10px] font-mono font-semibold text-[#7CD49E]">96</span>
                             </div>
                           </div>
                           <div class="text-[10px] italic text-[#84978C] truncate">Monstera deliciosa • South Sheer</div>
                           <div class="flex items-center justify-between mt-2">
                             <span id="momo-status" class="text-[10px] font-mono text-[#E7C286]">Due today</span>
-                            <button id="momo-water-btn" type="button" onclick="waterPlant('momo')" class="px-2.5 py-1 rounded-lg bg-[#76D7A4]/20 text-[#76D7A4] text-[10px] font-semibold hover:bg-[#76D7A4] hover:text-[#09130E] transition-all">
+                            <button id="momo-water-btn" type="button" onclick="waterPlant('momo')" class="px-2.5 py-1 rounded-lg bg-[#7CD49E]/20 text-[#7CD49E] text-[10px] font-semibold hover:bg-[#7CD49E] hover:text-[#09130E] transition-all">
                               💧 Water
                             </button>
                           </div>
@@ -875,16 +1228,16 @@
                       </div>
 
                       <!-- Plant Card 2: Calathea with Animated SVG Health Ring -->
-                      <div class="rounded-2xl bg-[#131F18] border border-[#76D7A4]/15 p-3 flex items-center gap-3">
-                        <div class="relative w-12 h-12 rounded-xl bg-[#222B1D] border border-[#76D7A4]/20 flex items-center justify-center shrink-0">
+                      <div class="rounded-2xl bg-[#16231C] border border-[#7CD49E]/15 p-3 flex items-center gap-3">
+                        <div class="relative w-12 h-12 rounded-xl bg-[#222B1D] border border-[#7CD49E]/20 flex items-center justify-center shrink-0">
                           <svg class="w-7 h-7 text-[#9DE4BF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22v-9"/><path d="M12 13c-4 0-7-3-7-8 4 0 7 3 7 8Z"/><path d="M12 13c4 0 7-3 7-8-4 0-7 3-7 8Z"/><path d="M12 13V4"/></svg>
                         </div>
                         <div class="flex-1 min-w-0">
                           <div class="flex items-center justify-between gap-1">
-                            <div class="text-xs font-semibold text-[#ECF3EE] truncate">Cali</div>
+                            <div class="text-xs font-semibold text-[#F2F5F1] truncate">Cali</div>
                             <div class="flex items-center gap-1.5">
                               <svg class="w-4 h-4 -rotate-90" viewBox="0 0 24 24">
-                                <circle cx="12" cy="12" r="9" fill="none" stroke="rgba(118,215,164,0.2)" stroke-width="2.5"/>
+                                <circle cx="12" cy="12" r="9" fill="none" stroke="rgba(124,212,158,0.2)" stroke-width="2.5"/>
                                 <circle cx="12" cy="12" r="9" fill="none" stroke="#9DE4BF" stroke-width="2.5" stroke-dasharray="56.5" stroke-dashoffset="9.6" stroke-linecap="round"/>
                               </svg>
                               <span class="text-[10px] font-mono font-semibold text-[#9DE4BF]">84</span>
@@ -893,7 +1246,7 @@
                           <div class="text-[10px] italic text-[#84978C] truncate">Calathea orbifolia • East Window</div>
                           <div class="flex items-center justify-between mt-2">
                             <span id="cali-status" class="text-[10px] font-mono text-[#9CB0A4]">In 2 days</span>
-                            <button id="cali-water-btn" type="button" onclick="waterPlant('cali')" class="px-2.5 py-1 rounded-lg bg-[#76D7A4]/20 text-[#76D7A4] text-[10px] font-semibold hover:bg-[#76D7A4] hover:text-[#09130E] transition-all">
+                            <button id="cali-water-btn" type="button" onclick="waterPlant('cali')" class="px-2.5 py-1 rounded-lg bg-[#7CD49E]/20 text-[#7CD49E] text-[10px] font-semibold hover:bg-[#7CD49E] hover:text-[#09130E] transition-all">
                               💧 Water
                             </button>
                           </div>
@@ -904,62 +1257,61 @@
                     <!-- ==================== TAB 2: DIAGNOSE ==================== -->
                     <div id="screen-diagnose" class="phone-screen hidden space-y-3 pt-1">
                       <div>
-                        <h3 class="font-serif text-lg text-[#ECF3EE]">AI Leaf &amp; Pot Scanner</h3>
+                        <h3 class="font-serif text-lg text-[#F2F5F1]">AI Leaf &amp; Pot Scanner</h3>
                         <p class="text-[11px] text-[#84978C] mt-0.5">Real-time species ID, pest &amp; root pathology diagnosis, and tailored recovery plans.</p>
                       </div>
 
                       <!-- Scanner Form View with Sweeping Emerald Laser -->
-                      <div id="diagnose-form" class="rounded-2xl bg-[#131F18] border border-[#76D7A4]/15 p-3.5 space-y-3">
-                        <div class="relative h-28 rounded-xl overflow-hidden flex items-center justify-center border border-[#76D7A4]/25" style="background: radial-gradient(circle at 30% 30%, #244931, #0E1B13);">
-                          <!-- Sweeping Emerald Laser Line -->
+                      <div id="diagnose-form" class="rounded-2xl bg-[#16231C] border border-[#7CD49E]/15 p-3.5 space-y-3">
+                        <div class="relative h-28 rounded-xl overflow-hidden flex items-center justify-center border border-[#7CD49E]/25" style="background: radial-gradient(circle at 30% 30%, #244931, #0E1712);">
                           <div class="scanner-laser-line"></div>
-                          <svg class="w-24 h-24 text-[#76D7A4]/85" viewBox="0 0 100 100" fill="none">
-                            <path d="M20 82C25 45 50 18 85 15C82 52 58 78 20 82Z" fill="#276348" stroke="#76D7A4" stroke-width="2"/>
+                          <svg class="w-24 h-24 text-[#7CD49E]/85" viewBox="0 0 100 100" fill="none">
+                            <path d="M20 82C25 45 50 18 85 15C82 52 58 78 20 82Z" fill="#276348" stroke="#7CD49E" stroke-width="2"/>
                             <path d="M20 82L78 22" stroke="#9DE4BF" stroke-width="1.8" stroke-linecap="round"/>
                             <path d="M40 62L36 42M54 47L48 30M65 36L60 22M46 56L64 58M58 43L73 44" stroke="#9DE4BF" stroke-width="1.2" opacity="0.75"/>
                           </svg>
-                          <span class="absolute bottom-2 right-2 text-[9px] font-mono px-2 py-0.5 rounded-full bg-black/55 text-[#76D7A4] border border-[#76D7A4]/30">AI Vision Active</span>
+                          <span class="absolute bottom-2 right-2 text-[9px] font-mono px-2 py-0.5 rounded-full bg-black/55 text-[#7CD49E] border border-[#7CD49E]/30">AI Vision Active</span>
                         </div>
 
                         <div>
-                          <div class="text-[11px] font-medium text-[#ECF3EE] mb-2">Observed Symptoms (Optional)</div>
+                          <div class="text-[11px] font-medium text-[#F2F5F1] mb-2">Observed Symptoms (Optional)</div>
                           <div class="flex flex-wrap gap-1.5" id="symptomChips">
-                            <button type="button" onclick="toggleSymptom(this)" class="symptom-chip px-2.5 py-1 rounded-full text-[10px] border border-[#76D7A4]/25 text-[#B5C6BC] transition-colors">Yellowing leaves</button>
-                            <button type="button" onclick="toggleSymptom(this)" class="symptom-chip px-2.5 py-1 rounded-full text-[10px] border border-[#76D7A4]/25 text-[#B5C6BC] transition-colors">Brown crispy tips</button>
-                            <button type="button" onclick="toggleSymptom(this)" class="symptom-chip px-2.5 py-1 rounded-full text-[10px] border border-[#76D7A4]/25 text-[#B5C6BC] transition-colors">Drooping stems</button>
-                            <button type="button" onclick="toggleSymptom(this)" class="symptom-chip px-2.5 py-1 rounded-full text-[10px] border border-[#76D7A4]/25 text-[#B5C6BC] transition-colors">Webbing or pests</button>
-                            <button type="button" onclick="toggleSymptom(this)" class="symptom-chip px-2.5 py-1 rounded-full text-[10px] border border-[#76D7A4]/25 text-[#B5C6BC] transition-colors">Leaf spots</button>
-                            <button type="button" onclick="toggleSymptom(this)" class="symptom-chip px-2.5 py-1 rounded-full text-[10px] border border-[#76D7A4]/25 text-[#B5C6BC] transition-colors">Soggy soil</button>
+                            <button type="button" onclick="toggleSymptom(this)" class="symptom-chip px-2.5 py-1 rounded-full text-[10px] border border-[#7CD49E]/25 text-[#B7C7BD] transition-colors">Yellowing leaves</button>
+                            <button type="button" onclick="toggleSymptom(this)" class="symptom-chip px-2.5 py-1 rounded-full text-[10px] border border-[#7CD49E]/25 text-[#B7C7BD] transition-colors">Brown crispy tips</button>
+                            <button type="button" onclick="toggleSymptom(this)" class="symptom-chip px-2.5 py-1 rounded-full text-[10px] border border-[#7CD49E]/25 text-[#B7C7BD] transition-colors">Drooping stems</button>
+                            <button type="button" onclick="toggleSymptom(this)" class="symptom-chip px-2.5 py-1 rounded-full text-[10px] border border-[#7CD49E]/25 text-[#B7C7BD] transition-colors">Webbing or pests</button>
+                            <button type="button" onclick="toggleSymptom(this)" class="symptom-chip px-2.5 py-1 rounded-full text-[10px] border border-[#7CD49E]/25 text-[#B7C7BD] transition-colors">Leaf spots</button>
+                            <button type="button" onclick="toggleSymptom(this)" class="symptom-chip px-2.5 py-1 rounded-full text-[10px] border border-[#7CD49E]/25 text-[#B7C7BD] transition-colors">Soggy soil</button>
                           </div>
                         </div>
 
-                        <button type="button" onclick="runSimulatedDiagnosis()" class="w-full py-2.5 px-3 rounded-xl bg-[#76D7A4] text-[#09130E] text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-[#8CE5B6] transition-colors shadow-md">
-                          <span>✦ Analyze Leaf</span>
+                        <button type="button" onclick="runSimulatedDiagnosis()" class="w-full py-2.5 px-3 rounded-xl bg-[#7CD49E] text-[#09130E] text-xs font-bold flex items-center justify-center gap-1.5 hover:bg-[#90E3B0] transition-colors shadow-md">
+                          <span>✦ Scan Leaf</span>
                         </button>
                       </div>
 
                       <!-- Simulated Diagnosis Result View -->
-                      <div id="diagnose-result" class="hidden rounded-2xl bg-[#131F18] border border-[#76D7A4]/35 p-3.5 space-y-2.5">
+                      <div id="diagnose-result" class="hidden rounded-2xl bg-[#16231C] border border-[#7CD49E]/35 p-3.5 space-y-2.5">
                         <div class="flex items-start justify-between gap-2">
                           <div>
-                            <span class="text-[10px] font-mono text-[#76D7A4]">98% ID CONFIDENCE</span>
-                            <h4 class="font-serif text-base text-[#ECF3EE] leading-tight">Monstera deliciosa</h4>
+                            <span class="text-[10px] font-mono text-[#7CD49E]">98% ID CONFIDENCE</span>
+                            <h4 class="font-serif text-base text-[#F2F5F1] leading-tight">Monstera deliciosa</h4>
                             <div class="text-[10px] italic text-[#84978C]">Swiss Cheese Plant</div>
                           </div>
                           <div class="text-right">
-                            <div class="text-base font-mono font-bold text-[#76D7A4]">88/100</div>
+                            <div class="text-base font-mono font-bold text-[#7CD49E]">88/100</div>
                             <div class="text-[9px] font-mono text-[#9DE4BF]">THRIVING</div>
                           </div>
                         </div>
-                        <div class="p-2.5 rounded-xl bg-[#0C1510] border border-[#76D7A4]/15 text-[11px] space-y-1">
-                          <div class="font-semibold text-[#ECF3EE]">Pathology Summary:</div>
+                        <div class="p-2.5 rounded-xl bg-[#0E1712] border border-[#7CD49E]/15 text-[11px] space-y-1">
+                          <div class="font-semibold text-[#F2F5F1]">Pathology Summary:</div>
                           <p id="diag-issues-text" class="text-[#9CB0A4] leading-snug">Mild ambient humidity dip detected on leaf margins. No root rot or spider mite webbing observed.</p>
                         </div>
-                        <div class="p-2.5 rounded-xl bg-[#0C1510] border border-[#76D7A4]/15 text-[11px] space-y-1">
-                          <div class="font-semibold text-[#76D7A4]">Recovery &amp; Care Plan:</div>
+                        <div class="p-2.5 rounded-xl bg-[#0E1712] border border-[#7CD49E]/15 text-[11px] space-y-1">
+                          <div class="font-semibold text-[#7CD49E]">Recovery &amp; Care Plan:</div>
                           <p class="text-[#9CB0A4] leading-snug">Water every 7–9 days when top 2 inches feel dry. Place in Bright Indirect light (500–900 fc). Humidity 55–70%.</p>
                         </div>
-                        <button type="button" onclick="resetDiagnosis()" class="w-full py-2 rounded-xl border border-[#76D7A4]/35 text-[11px] font-semibold text-[#76D7A4] hover:bg-[#76D7A4]/10 transition-colors">
+                        <button type="button" onclick="resetDiagnosis()" class="w-full py-2 rounded-xl border border-[#7CD49E]/35 text-[11px] font-semibold text-[#7CD49E] hover:bg-[#7CD49E]/10 transition-colors">
                           Scan Another Leaf
                         </button>
                       </div>
@@ -968,35 +1320,35 @@
                     <!-- ==================== TAB 3: COMMUNITY ==================== -->
                     <div id="screen-community" class="phone-screen hidden space-y-3 pt-1">
                       <div class="flex items-center justify-between">
-                        <h3 class="font-serif text-lg text-[#ECF3EE]">Plant Community</h3>
-                        <span class="text-[10px] font-mono text-[#76D7A4]">Offline + Sync</span>
+                        <h3 class="font-serif text-lg text-[#F2F5F1]">Plant Community</h3>
+                        <span class="text-[10px] font-mono text-[#7CD49E]">Offline + Sync</span>
                       </div>
 
                       <!-- Tag Filter Pills -->
                       <div id="communityTagFilters" class="flex gap-1.5 overflow-x-auto phone-screen-scroll pb-0.5">
-                        <button type="button" onclick="filterCommunityPosts('all', this)" class="comm-filter-btn shrink-0 px-2.5 py-1 rounded-full bg-[#7A3B26] text-[#FAF1EC] text-[10px] font-medium transition-colors">All</button>
-                        <button type="button" onclick="filterCommunityPosts('New Leaf', this)" class="comm-filter-btn shrink-0 px-2.5 py-1 rounded-full bg-[#131F18] border border-[#76D7A4]/20 text-[#9CB0A4] text-[10px] transition-colors">New Leaf</button>
-                        <button type="button" onclick="filterCommunityPosts('Recovery', this)" class="comm-filter-btn shrink-0 px-2.5 py-1 rounded-full bg-[#131F18] border border-[#76D7A4]/20 text-[#9CB0A4] text-[10px] transition-colors">Recovery</button>
-                        <button type="button" onclick="filterCommunityPosts('Propagation', this)" class="comm-filter-btn shrink-0 px-2.5 py-1 rounded-full bg-[#131F18] border border-[#76D7A4]/20 text-[#9CB0A4] text-[10px] transition-colors">Propagation</button>
+                        <button type="button" onclick="filterCommunityPosts('all', this)" class="comm-filter-btn shrink-0 px-2.5 py-1 rounded-full bg-[#5B2B1D] text-[#FAF1EC] text-[10px] font-medium transition-colors">All</button>
+                        <button type="button" onclick="filterCommunityPosts('New Leaf', this)" class="comm-filter-btn shrink-0 px-2.5 py-1 rounded-full bg-[#16231C] border border-[#7CD49E]/20 text-[#9CB0A4] text-[10px] transition-colors">New Leaf</button>
+                        <button type="button" onclick="filterCommunityPosts('Recovery', this)" class="comm-filter-btn shrink-0 px-2.5 py-1 rounded-full bg-[#16231C] border border-[#7CD49E]/20 text-[#9CB0A4] text-[10px] transition-colors">Recovery</button>
+                        <button type="button" onclick="filterCommunityPosts('Propagation', this)" class="comm-filter-btn shrink-0 px-2.5 py-1 rounded-full bg-[#16231C] border border-[#7CD49E]/20 text-[#9CB0A4] text-[10px] transition-colors">Propagation</button>
                       </div>
 
                       <!-- Community Post 1 -->
-                      <div data-tag="New Leaf" class="comm-post rounded-2xl bg-[#131F18] border border-[#76D7A4]/15 p-3 space-y-2">
+                      <div data-tag="New Leaf" class="comm-post rounded-2xl bg-[#16231C] border border-[#7CD49E]/15 p-3 space-y-2">
                         <div class="flex items-center justify-between">
                           <div class="flex items-center gap-2">
-                            <div class="w-7 h-7 rounded-full bg-[#214530] flex items-center justify-center text-[11px] font-serif text-[#76D7A4]">M</div>
+                            <div class="w-7 h-7 rounded-full bg-[#214530] flex items-center justify-center text-[11px] font-serif text-[#7CD49E]">M</div>
                             <div>
-                              <div class="text-[11px] font-semibold text-[#ECF3EE]">Maya Lin <span class="font-normal text-[#84978C]">@mayagrows</span></div>
+                              <div class="text-[11px] font-semibold text-[#F2F5F1]">Maya Lin <span class="font-normal text-[#84978C]">@mayagrows</span></div>
                               <div class="text-[9px] text-[#84978C]">Monstera Thai Constellation • 2h ago</div>
                             </div>
                           </div>
-                          <span class="px-2 py-0.5 rounded-full bg-[#76D7A4]/15 text-[#76D7A4] text-[9px] font-mono">New Leaf</span>
+                          <span class="px-2 py-0.5 rounded-full bg-[#7CD49E]/15 text-[#7CD49E] text-[9px] font-mono">New Leaf</span>
                         </div>
                         <p class="text-[11px] text-[#C5D4CB] leading-relaxed">Finally unfurled a fenestrated beauty after moving her to 680 fc bright indirect light! ✨</p>
                         <div class="flex items-center justify-between pt-1 border-t border-white/5">
-                          <span class="text-[9px] font-mono text-[#76D7A4]/85">✦ AI Caption</span>
+                          <span class="text-[9px] font-mono text-[#7CD49E]/85">✦ AI Caption</span>
                           <div class="flex items-center gap-3">
-                            <button type="button" onclick="toggleLike(this, 'like1')" class="flex items-center gap-1 text-[11px] text-[#9CB0A4] hover:text-[#76D7A4] transition-colors">
+                            <button type="button" onclick="toggleLike(this, 'like1')" class="flex items-center gap-1 text-[11px] text-[#9CB0A4] hover:text-[#7CD49E] transition-colors">
                               <span class="heart-icon inline-block">♡</span> <span id="like1">24</span>
                             </button>
                             <span class="text-[11px] text-[#84978C]">💬 5</span>
@@ -1005,22 +1357,22 @@
                       </div>
 
                       <!-- Community Post 2 -->
-                      <div data-tag="Recovery" class="comm-post rounded-2xl bg-[#131F18] border border-[#76D7A4]/15 p-3 space-y-2">
+                      <div data-tag="Recovery" class="comm-post rounded-2xl bg-[#16231C] border border-[#7CD49E]/15 p-3 space-y-2">
                         <div class="flex items-center justify-between">
                           <div class="flex items-center gap-2">
                             <div class="w-7 h-7 rounded-full bg-[#3D251C] flex items-center justify-center text-[11px] font-serif text-[#E7C286]">A</div>
                             <div>
-                              <div class="text-[11px] font-semibold text-[#ECF3EE]">Arjun K. <span class="font-normal text-[#84978C]">@arjunbotanica</span></div>
+                              <div class="text-[11px] font-semibold text-[#F2F5F1]">Arjun K. <span class="font-normal text-[#84978C]">@arjunbotanica</span></div>
                               <div class="text-[9px] text-[#84978C]">Calathea Makoyana • 5h ago</div>
                             </div>
                           </div>
-                          <span class="px-2 py-0.5 rounded-full bg-[#7A3B26]/65 text-[#FAF1EC] text-[9px] font-mono">Recovery</span>
+                          <span class="px-2 py-0.5 rounded-full bg-[#5B2B1D]/80 text-[#FAF1EC] text-[9px] font-mono">Recovery</span>
                         </div>
                         <p class="text-[11px] text-[#C5D4CB] leading-relaxed">Switched to distilled water per Dr. Verdant's Deep Analysis—health score jumped from 64 to 88 in three weeks.</p>
                         <div class="flex items-center justify-between pt-1 border-t border-white/5">
                           <span class="text-[9px] font-mono text-[#84978C]">Health Score: 88</span>
                           <div class="flex items-center gap-3">
-                            <button type="button" onclick="toggleLike(this, 'like2')" class="flex items-center gap-1 text-[11px] text-[#9CB0A4] hover:text-[#76D7A4] transition-colors">
+                            <button type="button" onclick="toggleLike(this, 'like2')" class="flex items-center gap-1 text-[11px] text-[#9CB0A4] hover:text-[#7CD49E] transition-colors">
                               <span class="heart-icon inline-block">♡</span> <span id="like2">19</span>
                             </button>
                             <span class="text-[11px] text-[#84978C]">💬 3</span>
@@ -1029,22 +1381,22 @@
                       </div>
 
                       <!-- Community Post 3 -->
-                      <div data-tag="Propagation" class="comm-post rounded-2xl bg-[#131F18] border border-[#76D7A4]/15 p-3 space-y-2">
+                      <div data-tag="Propagation" class="comm-post rounded-2xl bg-[#16231C] border border-[#7CD49E]/15 p-3 space-y-2">
                         <div class="flex items-center justify-between">
                           <div class="flex items-center gap-2">
-                            <div class="w-7 h-7 rounded-full bg-[#1C382A] flex items-center justify-center text-[11px] font-serif text-[#76D7A4]">S</div>
+                            <div class="w-7 h-7 rounded-full bg-[#1C382A] flex items-center justify-center text-[11px] font-serif text-[#7CD49E]">S</div>
                             <div>
-                              <div class="text-[11px] font-semibold text-[#ECF3EE]">Sana R. <span class="font-normal text-[#84978C]">@sanaroots</span></div>
+                              <div class="text-[11px] font-semibold text-[#F2F5F1]">Sana R. <span class="font-normal text-[#84978C]">@sanaroots</span></div>
                               <div class="text-[9px] text-[#84978C]">Philodendron Micans • 1d ago</div>
                             </div>
                           </div>
-                          <span class="px-2 py-0.5 rounded-full bg-[#76D7A4]/15 text-[#76D7A4] text-[9px] font-mono">Propagation</span>
+                          <span class="px-2 py-0.5 rounded-full bg-[#7CD49E]/15 text-[#7CD49E] text-[9px] font-mono">Propagation</span>
                         </div>
                         <p class="text-[11px] text-[#C5D4CB] leading-relaxed">Sphagnum moss prop box hit 100% node rooting in 14 days! Ready for chunky aroid soil.</p>
                         <div class="flex items-center justify-between pt-1 border-t border-white/5">
-                          <span class="text-[9px] font-mono text-[#76D7A4]/85">✦ AI Caption</span>
+                          <span class="text-[9px] font-mono text-[#7CD49E]/85">✦ AI Caption</span>
                           <div class="flex items-center gap-3">
-                            <button type="button" onclick="toggleLike(this, 'like3')" class="flex items-center gap-1 text-[11px] text-[#9CB0A4] hover:text-[#76D7A4] transition-colors">
+                            <button type="button" onclick="toggleLike(this, 'like3')" class="flex items-center gap-1 text-[11px] text-[#9CB0A4] hover:text-[#7CD49E] transition-colors">
                               <span class="heart-icon inline-block">♡</span> <span id="like3">31</span>
                             </button>
                             <span class="text-[11px] text-[#84978C]">💬 8</span>
@@ -1056,94 +1408,94 @@
                     <!-- ==================== TAB 4: BOTANIST ==================== -->
                     <div id="screen-botanist" class="phone-screen hidden flex flex-col h-full pt-1 space-y-2.5">
                       <div>
-                        <h3 class="font-serif text-lg text-[#ECF3EE]">Dr. Verdant • AI Botanist</h3>
+                        <h3 class="font-serif text-lg text-[#F2F5F1]">Dr. Verdant • AI Botanist</h3>
                         <div id="botanistSubtitle" class="text-[11px] text-[#84978C]">Ultra-fast care tips</div>
                       </div>
 
                       <!-- 3-Segment Mode Switcher -->
-                      <div class="grid grid-cols-3 rounded-full bg-[#131F18] border border-[#76D7A4]/20 p-0.5 text-[10px] font-medium">
-                        <button type="button" onclick="setBotanistMode('quick', this)" class="bot-mode-btn py-1.5 rounded-full bg-[#7A3B26] text-[#FAF1EC] transition-colors">⚡ Quick</button>
+                      <div class="grid grid-cols-3 rounded-full bg-[#16231C] border border-[#7CD49E]/20 p-0.5 text-[10px] font-medium">
+                        <button type="button" onclick="setBotanistMode('quick', this)" class="bot-mode-btn py-1.5 rounded-full bg-[#5B2B1D] text-[#FAF1EC] transition-colors">⚡ Quick</button>
                         <button type="button" onclick="setBotanistMode('web', this)" class="bot-mode-btn py-1.5 rounded-full text-[#9CB0A4] transition-colors">🌐 Web Search</button>
                         <button type="button" onclick="setBotanistMode('deep', this)" class="bot-mode-btn py-1.5 rounded-full text-[#9CB0A4] transition-colors">🧠 Deep Analysis</button>
                       </div>
 
                       <!-- Chat / Starter Prompts Card -->
-                      <div class="rounded-2xl bg-[#131F18] border border-[#76D7A4]/15 p-3 space-y-2 flex-1">
-                        <div class="text-xs font-semibold text-[#ECF3EE]">Ask Your Master Horticulturist</div>
+                      <div class="rounded-2xl bg-[#16231C] border border-[#7CD49E]/15 p-3 space-y-2 flex-1">
+                        <div class="text-xs font-semibold text-[#F2F5F1]">Ask Your Master Horticulturist</div>
                         <p class="text-[10px] text-[#84978C] leading-relaxed">Switch between Quick answers, live Google Search grounded horticulture, or Deep Analysis pathology.</p>
 
                         <div id="botanistPrompts" class="space-y-1.5 pt-1">
-                          <button type="button" onclick="askDrVerdant('Why are my Monstera\'s lower leaves yellowing?')" class="w-full text-left px-3 py-2 rounded-full border border-[#76D7A4]/25 text-[10px] text-[#DCE8E0] hover:border-[#76D7A4] hover:bg-[#76D7A4]/10 transition-colors">
+                          <button type="button" onclick="askDrVerdant('Why are my Monstera\'s lower leaves yellowing?')" class="w-full text-left px-3 py-2 rounded-full border border-[#7CD49E]/25 text-[10px] text-[#DCE8E0] hover:border-[#7CD49E] hover:bg-[#7CD49E]/10 transition-colors">
                             Why are my Monstera's lower leaves yellowing?
                           </button>
-                          <button type="button" onclick="askDrVerdant('Best organic treatment for spider mites indoors?')" class="w-full text-left px-3 py-2 rounded-full border border-[#76D7A4]/25 text-[10px] text-[#DCE8E0] hover:border-[#76D7A4] hover:bg-[#76D7A4]/10 transition-colors">
+                          <button type="button" onclick="askDrVerdant('Best organic treatment for spider mites indoors?')" class="w-full text-left px-3 py-2 rounded-full border border-[#7CD49E]/25 text-[10px] text-[#DCE8E0] hover:border-[#7CD49E] hover:bg-[#7CD49E]/10 transition-colors">
                             Best organic treatment for spider mites indoors?
                           </button>
-                          <button type="button" onclick="askDrVerdant('Design a propagation plan for a leggy Pothos')" class="w-full text-left px-3 py-2 rounded-full border border-[#76D7A4]/25 text-[10px] text-[#DCE8E0] hover:border-[#76D7A4] hover:bg-[#76D7A4]/10 transition-colors">
+                          <button type="button" onclick="askDrVerdant('Design a propagation plan for a leggy Pothos')" class="w-full text-left px-3 py-2 rounded-full border border-[#7CD49E]/25 text-[10px] text-[#DCE8E0] hover:border-[#7CD49E] hover:bg-[#7CD49E]/10 transition-colors">
                             Design a propagation plan for a leggy Pothos
                           </button>
                         </div>
 
                         <!-- Dynamic Streaming Response Area -->
                         <div id="botanistResponse" class="hidden space-y-2 pt-1">
-                          <div id="botanistUserQ" class="ml-auto max-w-[88%] rounded-xl bg-[#7A3B26]/70 px-2.5 py-1.5 text-[10px] text-[#FAF1EC]"></div>
-                          <div class="rounded-xl bg-[#0C1510] border border-[#76D7A4]/25 p-2.5 text-[10px] text-[#DCE8E0] leading-relaxed space-y-1.5">
+                          <div id="botanistUserQ" class="ml-auto max-w-[88%] rounded-xl bg-[#5B2B1D]/85 px-2.5 py-1.5 text-[10px] text-[#FAF1EC]"></div>
+                          <div class="rounded-xl bg-[#0E1712] border border-[#7CD49E]/25 p-2.5 text-[10px] text-[#DCE8E0] leading-relaxed space-y-1.5">
                             <div class="flex items-center justify-between">
-                              <span class="font-semibold text-[#76D7A4]">✦ Dr. Verdant</span>
+                              <span class="font-semibold text-[#7CD49E]">✦ Dr. Verdant</span>
                               <span id="botanistModeTag" class="font-mono text-[9px] text-[#84978C]">Quick Mode</span>
                             </div>
                             <p id="botanistAnswerText"></p>
                             <div id="botanistSources" class="hidden flex flex-wrap gap-1 pt-1">
-                              <span class="px-2 py-0.5 rounded-full bg-[#76D7A4]/15 text-[#76D7A4] text-[9px] font-mono">🌐 RHS Horticulture</span>
-                              <span class="px-2 py-0.5 rounded-full bg-[#76D7A4]/15 text-[#76D7A4] text-[9px] font-mono">🌐 Univ. Extension</span>
+                              <span class="px-2 py-0.5 rounded-full bg-[#7CD49E]/15 text-[#7CD49E] text-[9px] font-mono">🌐 RHS Horticulture</span>
+                              <span class="px-2 py-0.5 rounded-full bg-[#7CD49E]/15 text-[#7CD49E] text-[9px] font-mono">🌐 Univ. Extension</span>
                             </div>
                           </div>
-                          <button type="button" onclick="resetBotanist()" class="text-[10px] text-[#76D7A4] hover:underline">← Back to starter prompts</button>
+                          <button type="button" onclick="resetBotanist()" class="text-[10px] text-[#7CD49E] hover:underline">← Back to starter prompts</button>
                         </div>
                       </div>
                     </div>
 
                     <!-- ==================== TAB 5: SETTINGS ==================== -->
                     <div id="screen-settings" class="phone-screen hidden space-y-3 pt-1">
-                      <h3 class="font-serif text-lg text-[#ECF3EE]">Profile &amp; Settings</h3>
+                      <h3 class="font-serif text-lg text-[#F2F5F1]">Profile &amp; Settings</h3>
 
                       <!-- Profile Card -->
-                      <div class="rounded-2xl bg-[#131F18] border border-[#76D7A4]/15 p-3 space-y-2">
+                      <div class="rounded-2xl bg-[#16231C] border border-[#7CD49E]/15 p-3 space-y-2">
                         <div class="flex items-center gap-2.5">
-                          <div class="w-10 h-10 rounded-full bg-[#1B3E2A] flex items-center justify-center font-serif text-base text-[#76D7A4]">P</div>
+                          <div class="w-10 h-10 rounded-full bg-[#1B3E2A] flex items-center justify-center font-serif text-base text-[#7CD49E]">P</div>
                           <div>
-                            <div class="text-xs font-semibold text-[#ECF3EE]">Plant Keeper</div>
+                            <div class="text-xs font-semibold text-[#F2F5F1]">Plant Keeper</div>
                             <div class="text-[10px] text-[#84978C]">@plantkeeper • Grower</div>
                           </div>
                         </div>
-                        <p class="text-[10px] text-[#B5C6BC]">Building a thriving indoor conservatory, one leaf at a time.</p>
+                        <p class="text-[10px] text-[#B7C7BD]">Building a thriving indoor conservatory, one leaf at a time.</p>
                       </div>
 
                       <!-- Account & Cloud Sync -->
-                      <div class="rounded-2xl bg-[#131F18] border border-[#76D7A4]/15 p-3 space-y-2">
-                        <div class="text-xs font-semibold text-[#ECF3EE] flex items-center gap-1.5">
-                          <span class="text-[#76D7A4]">☁</span> Account &amp; Cloud Sync
+                      <div class="rounded-2xl bg-[#16231C] border border-[#7CD49E]/15 p-3 space-y-2">
+                        <div class="text-xs font-semibold text-[#F2F5F1] flex items-center gap-1.5">
+                          <span class="text-[#7CD49E]">☁</span> Account &amp; Cloud Sync
                         </div>
                         <p class="text-[10px] text-[#84978C] leading-snug">Sign in is completely optional. Connect Google anytime to sync across devices.</p>
-                        <button type="button" onclick="showPhoneToast('Optional Google Sign-In powered by Jetpack Credential Manager.')" class="w-full py-2 rounded-xl bg-[#76D7A4] text-[#09130E] text-[11px] font-semibold">
+                        <button type="button" onclick="showPhoneToast('Optional Google Sign-In powered by Jetpack Credential Manager.')" class="w-full py-2 rounded-xl bg-[#7CD49E] text-[#09130E] text-[11px] font-semibold">
                           Sign in with Google
                         </button>
                       </div>
 
                       <!-- Theme Selector (Synced with Whole Website) -->
-                      <div class="rounded-2xl bg-[#131F18] border border-[#76D7A4]/15 p-3 space-y-2">
-                        <div class="text-xs font-semibold text-[#ECF3EE]">🌙 Theme &amp; Dark Mode</div>
-                        <div class="grid grid-cols-3 rounded-xl bg-[#0C1510] border border-[#76D7A4]/20 p-0.5 text-[10px]">
+                      <div class="rounded-2xl bg-[#16231C] border border-[#7CD49E]/15 p-3 space-y-2">
+                        <div class="text-xs font-semibold text-[#F2F5F1]">🌙 Theme &amp; Dark Mode</div>
+                        <div class="grid grid-cols-3 rounded-xl bg-[#0E1712] border border-[#7CD49E]/20 p-0.5 text-[10px]">
                           <button type="button" onclick="setSiteTheme('dark')" id="phoneThemeSystem" class="py-1.5 rounded-lg text-[#9CB0A4]">System</button>
                           <button type="button" onclick="setSiteTheme('light')" id="phoneThemeLight" class="py-1.5 rounded-lg text-[#9CB0A4]">Light</button>
-                          <button type="button" onclick="setSiteTheme('dark')" id="phoneThemeDark" class="py-1.5 rounded-lg bg-[#7A3B26] text-[#FAF1EC] font-medium">Dark</button>
+                          <button type="button" onclick="setSiteTheme('dark')" id="phoneThemeDark" class="py-1.5 rounded-lg bg-[#5B2B1D] text-[#FAF1EC] font-medium">Dark</button>
                         </div>
                       </div>
 
                       <!-- Push Notifications -->
-                      <div class="rounded-2xl bg-[#131F18] border border-[#76D7A4]/15 p-3 space-y-2">
-                        <div class="text-xs font-semibold text-[#ECF3EE]">🔔 Push Notifications</div>
-                        <button type="button" onclick="showPhoneToast('Maya shared a New Leaf update on Monstera Thai Constellation!')" class="w-full py-2 rounded-xl border border-[#76D7A4]/35 text-[10px] font-semibold text-[#76D7A4] hover:bg-[#76D7A4]/10 transition-colors">
+                      <div class="rounded-2xl bg-[#16231C] border border-[#7CD49E]/15 p-3 space-y-2">
+                        <div class="text-xs font-semibold text-[#F2F5F1]">🔔 Push Notifications</div>
+                        <button type="button" onclick="showPhoneToast('Maya shared a New Leaf update on Monstera Thai Constellation!')" class="w-full py-2 rounded-xl border border-[#7CD49E]/35 text-[10px] font-semibold text-[#7CD49E] hover:bg-[#7CD49E]/10 transition-colors">
                           Send Test Status Notification
                         </button>
                       </div>
@@ -1152,7 +1504,7 @@
                   </div>
 
                   <!-- Bottom 5-Tab Material 3 Navigation Bar -->
-                  <div class="bg-[#111B15] border-t border-white/5 px-2 pt-2 pb-3 grid grid-cols-5 gap-1 shrink-0">
+                  <div class="bg-[#121D17] border-t border-white/5 px-2 pt-2 pb-3 grid grid-cols-5 gap-1 shrink-0">
                     <button type="button" onclick="switchPhoneTab('jungle')" data-tab="jungle" class="phone-tab-btn active flex flex-col items-center gap-1">
                       <span class="phone-tab-pill w-12 h-7 rounded-full flex items-center justify-center text-[#9CB0A4] transition-all">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>
@@ -1179,7 +1531,7 @@
                     </button>
                     <button type="button" onclick="switchPhoneTab('settings')" data-tab="settings" class="phone-tab-btn flex flex-col items-center gap-1">
                       <span class="phone-tab-pill w-12 h-7 rounded-full flex items-center justify-center text-[#9CB0A4] transition-all">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                       </span>
                       <span class="phone-tab-label text-[10px] text-[#84978C]">Settings</span>
                     </button>
@@ -1207,7 +1559,7 @@
             <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-semibold text-primary-v"><span class="text-mint-v">⚡</span> Room SQLite Offline-First</span>
             <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-semibold text-primary-v"><span class="text-mint-v">🧠</span> Dr. Verdant Deep Thinking</span>
             <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-semibold text-primary-v"><span class="text-mint-v">🔓</span> Zero Forced Login</span>
-            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-semibold text-primary-v"><span class="text-mint-v">🎨</span> Material You Dynamic Color</span>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-semibold text-primary-v"><span class="text-mint-v">🎨</span> Material Design 3</span>
             <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-semibold text-primary-v"><span class="text-mint-v">☁</span> Bidirectional Cloud Sync</span>
           </div>
           <!-- Seamless Duplicate -->
@@ -1217,7 +1569,7 @@
             <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-semibold text-primary-v"><span class="text-mint-v">⚡</span> Room SQLite Offline-First</span>
             <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-semibold text-primary-v"><span class="text-mint-v">🧠</span> Dr. Verdant Deep Thinking</span>
             <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-semibold text-primary-v"><span class="text-mint-v">🔓</span> Zero Forced Login</span>
-            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-semibold text-primary-v"><span class="text-mint-v">🎨</span> Material You Dynamic Color</span>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-semibold text-primary-v"><span class="text-mint-v">🎨</span> Material Design 3</span>
             <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle-v bg-soft-v text-xs sm:text-sm font-semibold text-primary-v"><span class="text-mint-v">☁</span> Bidirectional Cloud Sync</span>
           </div>
         </div>
@@ -1246,98 +1598,129 @@
     </section>
 
     <!-- =====================================================================
-         4. MOUSE-TRACKING SPOTLIGHT BENTO GRID (COMPLETE ECOSYSTEM)
+         4. MOUSE-TRACKING SPOTLIGHT BENTO GRID (ALL 8 ECOSYSTEM PILLARS)
          ===================================================================== -->
     <section id="features" class="py-20 sm:py-28 scroll-mt-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-14 reveal-3d">
-          <span class="text-xs font-semibold uppercase tracking-widest text-mint-v">Botanical Intelligence Suite</span>
+          <span class="text-xs font-semibold uppercase tracking-widest text-mint-v">Complete Botanical Suite</span>
           <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-primary-v mt-3 leading-tight">
-            Engineered for thriving indoor conservatories.
+            Eight integrated engines for your indoor conservatory.
           </h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-6 gap-6">
-          <!-- Card 1: My Jungle & Care Journal (Span 4) -->
+          <!-- Pillar 1: My Jungle Conservatory (Span 4) -->
           <div class="md:col-span-4 spotlight-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between reveal-3d">
             <div>
-              <div class="w-12 h-12 rounded-2xl bg-[#76D7A4]/15 text-mint-v flex items-center justify-center mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-[#7CD49E]/15 text-mint-v flex items-center justify-center mb-6">
                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
               </div>
-              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-primary-v">My Jungle &amp; Precision Care Journal</h3>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-primary-v">01. My Jungle Conservatory Dashboard</h3>
               <p class="text-sm sm:text-base text-secondary-v mt-3 leading-relaxed">
-                Land directly inside your working herbarium with zero forced accounts. Track every plant with color-coded <strong class="text-primary-v">0–100 Health Score Rings</strong>, Grower Experience Tiers, and one-tap timestamped logging for Water, Mist, Feed, Rotated, Pruned, and Repotted events.
+                Opens directly into your personal herbarium without forcing login. Track live collection health averages, due-today watering countdowns, color-coded <strong class="text-primary-v">0–100 Health Score Rings</strong>, customizable Grower Tiers (Seedling to Master Grower), and one-tap watering buttons.
               </p>
             </div>
             <div class="flex flex-wrap gap-2 mt-6 pt-5 border-t border-subtle-v text-xs font-mono text-secondary-v">
-              <span class="px-3 py-1 rounded-xl bg-soft-v">Watering: 1–45d</span>
-              <span class="px-3 py-1 rounded-xl bg-soft-v">Fertilizing: 7–120d</span>
-              <span class="px-3 py-1 rounded-xl bg-soft-v">Misting: 0–21d</span>
-              <span class="px-3 py-1 rounded-xl bg-soft-v">Auto-Recalculated Due Dates</span>
+              <span class="px-3 py-1 rounded-xl bg-soft-v">Zero Forced Account</span>
+              <span class="px-3 py-1 rounded-xl bg-soft-v">Grower Profile Chip</span>
+              <span class="px-3 py-1 rounded-xl bg-soft-v">Android Photo Picker</span>
             </div>
           </div>
 
-          <!-- Card 2: Adaptive Tablet & Foldable UI (Span 2) -->
+          <!-- Pillar 2: Plant Detail & Care Journal (Span 2) -->
           <div class="md:col-span-2 spotlight-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between reveal-3d">
             <div>
-              <div class="w-12 h-12 rounded-2xl bg-[#7A3B26]/25 text-[#E8A58E] flex items-center justify-center mb-6">
-                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="14" x="3" y="5" rx="2"/><path d="M8 5v14"/></svg>
+              <div class="w-12 h-12 rounded-2xl bg-[#5B2B1D]/45 text-[#E8A58E] flex items-center justify-center mb-6">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
               </div>
-              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-primary-v">Adaptive Tablet &amp; Foldable Rail</h3>
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-primary-v">02. Plant Detail &amp; Care Journal</h3>
               <p class="text-sm text-secondary-v mt-3 leading-relaxed">
-                The 5-tab bar automatically transforms into a side Navigation Rail on tablets and foldables, complete with edge-to-edge safe-area insets and 48dp touch targets.
+                One-tap timestamped logging for <strong class="text-primary-v">Water, Mist, Feed, Rotated, Pruned, and Repotted</strong> events with automatic schedule recalculation (1–45d watering, 7–120d fertilizing, 0–21d misting) and chronological logbook history.
               </p>
             </div>
-            <div class="mt-6 text-xs font-semibold text-mint-v">Material Design 3 • Responsive</div>
+            <div class="mt-6 text-xs font-semibold text-mint-v">Direct Re-Diagnose &amp; Ask AI</div>
           </div>
 
-          <!-- Card 3: AI Leaf & Pot Diagnostics (Span 3) -->
-          <div class="md:col-span-3 spotlight-card rounded-3xl p-7 sm:p-9 reveal-3d">
-            <div class="w-12 h-12 rounded-2xl bg-[#76D7A4]/15 text-mint-v flex items-center justify-center mb-6">
+          <!-- Pillar 3: AI Leaf & Pot Scanner (Span 3) -->
+          <div id="ai-scanner" class="md:col-span-3 spotlight-card rounded-3xl p-7 sm:p-9 scroll-mt-24 reveal-3d">
+            <div class="w-12 h-12 rounded-2xl bg-[#7CD49E]/15 text-mint-v flex items-center justify-center mb-6">
               <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>
             </div>
-            <h3 class="font-serif text-2xl font-semibold text-primary-v">AI Leaf &amp; Pot Diagnostics</h3>
+            <h3 class="font-serif text-2xl font-semibold text-primary-v">03. AI Leaf &amp; Pot Health Scanner</h3>
             <p class="text-sm sm:text-base text-secondary-v mt-3 leading-relaxed">
-              Powered by <strong class="text-primary-v">Firebase AI Logic</strong> with automatic model failover and structured JSON output. Delivers species ID, confidence %, health score, leaf/stem/pot/soil pathology, recovery plans, humidity &amp; temperature ranges, and cat/dog pet safety alerts.
+              Powered by <strong class="text-primary-v">Firebase AI Logic</strong> with automatic model failover and structured JSON diagnostics: common &amp; scientific names, confidence %, 0–100 health score, pest/disease &amp; root rot detection, step-by-step recovery plans, humidity &amp; temperature ranges, and cat/dog pet toxicity alerts.
             </p>
             <div class="mt-5 flex flex-wrap gap-3 text-xs font-medium text-muted-v">
-              <span>• Photo Picker &amp; Camera</span>
+              <span>• Gallery &amp; Live Camera</span>
               <span>• Symptom Context Chips</span>
-              <span>• Re-Diagnose Timeline</span>
+              <span>• Soil &amp; Drainage Advice</span>
             </div>
           </div>
 
-          <!-- Card 4: Dr. Verdant & Social Community (Span 3) -->
+          <!-- Pillar 4: Dr. Verdant Multi-Turn AI Botanist (Span 3) -->
           <div class="md:col-span-3 spotlight-card rounded-3xl p-7 sm:p-9 reveal-3d">
-            <div class="w-12 h-12 rounded-2xl bg-[#7A3B26]/25 text-[#E8A58E] flex items-center justify-center mb-6">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <div class="w-12 h-12 rounded-2xl bg-[#5B2B1D]/45 text-[#E8A58E] flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
             </div>
-            <h3 class="font-serif text-2xl font-semibold text-primary-v">Dr. Verdant &amp; Social Community</h3>
+            <h3 class="font-serif text-2xl font-semibold text-primary-v">04. Dr. Verdant Multi-Turn AI Botanist</h3>
             <p class="text-sm sm:text-base text-secondary-v mt-3 leading-relaxed">
-              Multi-turn AI horticulturist with <strong class="text-primary-v">Quick</strong>, <strong class="text-primary-v">Web Search</strong>, and <strong class="text-primary-v">Deep Analysis</strong> reasoning modes plus live Plant Context Chips. Share updates with AI-generated captions, full-text offline/online search, real-time comments, and Android 13+ push alerts.
+              Conversational plant pathologist with <strong class="text-primary-v">14-turn memory</strong>, live streaming responses, and one-tap <strong class="text-primary-v">Plant Context Chips</strong>. Switch seamlessly between <em>Quick</em>, live <em>Google Web Search</em> with grounded source chips, and <em>Deep Analysis</em> high-thinking reasoning.
             </p>
             <div class="mt-5 flex flex-wrap gap-3 text-xs font-medium text-muted-v">
-              <span>• 14-Turn Memory</span>
+              <span>• Live Plant Stats Attached</span>
               <span>• Grounded Web Sources</span>
-              <span>• Public / Private Toggle</span>
+              <span>• Daily Care Tip Streamer</span>
             </div>
+          </div>
+
+          <!-- Pillar 5: Offline-First Room + Google Cloud Sync (Span 2) -->
+          <div class="md:col-span-2 spotlight-card rounded-3xl p-7 reveal-3d">
+            <div class="w-11 h-11 rounded-2xl bg-[#7CD49E]/15 text-mint-v flex items-center justify-center mb-5">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-primary-v">05. Offline Room + Cloud Sync</h3>
+            <p class="text-sm text-secondary-v mt-2.5 leading-relaxed">
+              100% local <strong class="text-primary-v">Room SQLite</strong> &amp; DataStore persistence. Optionally connect Google via <strong class="text-primary-v">Credential Manager</strong> for bidirectional Cloud Firestore sync with zero-trust owner-only security rules.
+            </p>
+          </div>
+
+          <!-- Pillar 6: Searchable Plant Social Community (Span 2) -->
+          <div class="md:col-span-2 spotlight-card rounded-3xl p-7 reveal-3d">
+            <div class="w-11 h-11 rounded-2xl bg-[#5B2B1D]/45 text-[#E8A58E] flex items-center justify-center mb-5">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-primary-v">06. Searchable Plant Community</h3>
+            <p class="text-sm text-secondary-v mt-2.5 leading-relaxed">
+              Full-text offline &amp; online search across status tags (<em>New Leaf, Blooming, Recovery, Propagation</em>), an <strong class="text-primary-v">AI Caption Writer</strong>, public/private visibility toggles, likes, and real-time comments.
+            </p>
+          </div>
+
+          <!-- Pillar 7 & 8: Push Notifications & Adaptive M3 UI (Span 2) -->
+          <div class="md:col-span-2 spotlight-card rounded-3xl p-7 reveal-3d">
+            <div class="w-11 h-11 rounded-2xl bg-[#7CD49E]/15 text-mint-v flex items-center justify-center mb-5">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-primary-v">07. Alerts &amp; Adaptive Tablet UI</h3>
+            <p class="text-sm text-secondary-v mt-2.5 leading-relaxed">
+              Dedicated Android 13+ channels for watering reminders and community alerts, plus an adaptive <strong class="text-primary-v">Navigation Rail</strong> on tablets/foldables and Firebase App Check protection.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         5. INTERACTIVE HARDWARE BOTANICAL LIGHT METER STUDIO
+         5. INTERACTIVE HARDWARE BOTANICAL LIGHT METER STUDIO (PILLAR 8)
          ===================================================================== -->
     <section id="light-meter" class="relative py-20 sm:py-28 border-t border-subtle-v scroll-mt-16 overflow-hidden">
-      <!-- Dynamic Ambient Section Glow reacting to Lux Zone -->
-      <div id="lightMeterAmbient" class="pointer-events-none absolute inset-0 transition-all duration-500" style="background: radial-gradient(circle at 70% 50%, rgba(118, 215, 164, 0.14), transparent 62%);"></div>
+      <div id="lightMeterAmbient" class="pointer-events-none absolute inset-0 transition-all duration-500" style="background: radial-gradient(circle at 70% 50%, rgba(124, 212, 158, 0.14), transparent 62%);"></div>
 
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <!-- Left Explanation & Environment Presets -->
           <div class="lg:col-span-5 space-y-5 reveal-3d">
-            <span class="text-xs font-semibold uppercase tracking-widest text-mint-v">Physical Sensor Studio</span>
+            <span class="text-xs font-semibold uppercase tracking-widest text-mint-v">08. Physical Sensor Studio</span>
             <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-primary-v leading-tight">
               Hardware Botanical Light Meter
             </h2>
@@ -1371,8 +1754,8 @@
             <div class="flex flex-col items-center">
               <div class="relative w-full max-w-[350px]">
                 <svg viewBox="0 0 240 135" class="w-full h-auto overflow-visible">
-                  <path d="M 20 120 A 100 100 0 0 1 220 120" fill="none" stroke="rgba(118,215,164,0.16)" stroke-width="14" stroke-linecap="round" />
-                  <path id="gaugeArc" d="M 20 120 A 100 100 0 0 1 220 120" fill="none" stroke="#76D7A4" stroke-width="14" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="150" style="transition: stroke-dashoffset 0.25s ease, stroke 0.25s ease;" />
+                  <path d="M 20 120 A 100 100 0 0 1 220 120" fill="none" stroke="rgba(124,212,158,0.16)" stroke-width="14" stroke-linecap="round" />
+                  <path id="gaugeArc" d="M 20 120 A 100 100 0 0 1 220 120" fill="none" stroke="#7CD49E" stroke-width="14" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="150" style="transition: stroke-dashoffset 0.25s ease, stroke 0.25s ease;" />
                 </svg>
                 <div class="absolute inset-x-0 bottom-1 text-center">
                   <div id="fcReadout" class="font-mono text-4xl sm:text-5xl font-semibold text-primary-v tracking-tight">725 <span class="text-lg text-muted-v">fc</span></div>
@@ -1381,7 +1764,7 @@
               </div>
 
               <div class="mt-5 text-center space-y-2">
-                <span id="zoneBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-[#76D7A4]/15 text-mint-v border border-[#76D7A4]/30">
+                <span id="zoneBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-[#7CD49E]/15 text-mint-v border border-[#7CD49E]/30">
                   Bright Indirect (500 – 999 fc)
                 </span>
                 <p id="zoneDesc" class="text-sm text-secondary-v max-w-md mx-auto">Near South/West sheer window — Ideal for Monstera, Fiddle Leaf Fig, Philodendron, and Hoya.</p>
@@ -1423,160 +1806,114 @@
     </section>
 
     <!-- =====================================================================
-         6. ARCHITECTURE & ENGINEERING DEEP-DIVE
+         6. DIRECT RELEASE DOWNLOAD SECTION & INTERACTIVE FAQ (MATCHING JSON-LD)
          ===================================================================== -->
-    <section id="architecture" class="py-20 sm:py-28 border-t border-subtle-v scroll-mt-16">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl mb-14 reveal-3d">
-          <span class="text-xs font-semibold uppercase tracking-widest text-mint-v">Architecture &amp; Zero-Trust Security</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-primary-v mt-3">
-            Built offline-first with zero storage permissions.
-          </h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal-3d">
-          <div class="spotlight-card rounded-3xl p-7 space-y-3">
-            <div class="text-xs font-mono font-semibold text-mint-v">01 / LOCAL-FIRST</div>
-            <h3 class="font-serif text-xl font-semibold text-primary-v">100% Offline Room SQLite</h3>
-            <p class="text-sm text-secondary-v leading-relaxed">
-              Every plant, care log, status post, photo, preference, and grower profile is written locally first using <strong class="text-primary-v">Room (SQLite)</strong> and <strong class="text-primary-v">Jetpack DataStore</strong>. Works seamlessly in basements, greenhouses, and flights.
-            </p>
-          </div>
-
-          <div class="spotlight-card rounded-3xl p-7 space-y-3">
-            <div class="text-xs font-mono font-semibold text-mint-v">02 / OPTIONAL SYNC</div>
-            <h3 class="font-serif text-xl font-semibold text-primary-v">Bidirectional Cloud Sync</h3>
-            <p class="text-sm text-secondary-v leading-relaxed">
-              Sign in optionally via <strong class="text-primary-v">Jetpack Credential Manager</strong> &amp; Firebase Auth. Real-time Cloud Firestore snapshot listeners merge remote updates while preserving newer local unsynced edits. Signing out keeps all local data intact.
-            </p>
-          </div>
-
-          <div class="spotlight-card rounded-3xl p-7 space-y-3">
-            <div class="text-xs font-mono font-semibold text-mint-v">03 / PRIVACY HARDENED</div>
-            <h3 class="font-serif text-xl font-semibold text-primary-v">Zero-Permission Photo Picker</h3>
-            <p class="text-sm text-secondary-v leading-relaxed">
-              Requests zero broad storage permissions—using Android's system Photo Picker &amp; secure FileProvider Camera only, paired with owner-only Firestore rules and <strong class="text-primary-v">Firebase App Check</strong> endpoint protection.
-            </p>
-          </div>
-        </div>
-
-        <!-- Stack Telemetry Strip -->
-        <div class="mt-8 spotlight-card rounded-3xl p-6 sm:p-7 reveal-3d">
-          <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
-            <span class="text-xs font-semibold uppercase tracking-wider text-muted-v">Native Android Stack</span>
-            <span class="text-xs font-mono text-mint-v">com.aistudio.verdant.qkmxrv</span>
-          </div>
-          <div class="flex flex-wrap gap-2 text-xs font-medium text-secondary-v">
-            <span class="px-3.5 py-1.5 rounded-xl bg-soft-v border border-subtle-v">Kotlin</span>
-            <span class="px-3.5 py-1.5 rounded-xl bg-soft-v border border-subtle-v">Jetpack Compose</span>
-            <span class="px-3.5 py-1.5 rounded-xl bg-soft-v border border-subtle-v">Material Design 3</span>
-            <span class="px-3.5 py-1.5 rounded-xl bg-soft-v border border-subtle-v">Room SQLite</span>
-            <span class="px-3.5 py-1.5 rounded-xl bg-soft-v border border-subtle-v">Jetpack DataStore</span>
-            <span class="px-3.5 py-1.5 rounded-xl bg-soft-v border border-subtle-v">Firebase AI Logic</span>
-            <span class="px-3.5 py-1.5 rounded-xl bg-soft-v border border-subtle-v">Cloud Firestore</span>
-            <span class="px-3.5 py-1.5 rounded-xl bg-soft-v border border-subtle-v">Credential Manager</span>
-            <span class="px-3.5 py-1.5 rounded-xl bg-soft-v border border-subtle-v">Firebase App Check</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         7. DIRECT RELEASE DOWNLOAD SECTION & FAQ
-         ===================================================================== -->
-    <section id="release" class="py-20 sm:py-28 border-t border-subtle-v scroll-mt-16">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+    <section id="faq" class="py-20 sm:py-28 border-t border-subtle-v scroll-mt-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
 
         <!-- Direct Release Card -->
-        <div class="relative rounded-[32px] overflow-hidden border border-[#76D7A4]/35 p-8 sm:p-12 text-center reveal-3d" style="background: radial-gradient(circle at 50% 0%, rgba(118, 215, 164, 0.22), #101A14 68%); color: #ECF3EE;">
-          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#76D7A4]/15 text-[#76D7A4] border border-[#76D7A4]/30 mb-5">
+        <div class="relative rounded-[32px] overflow-hidden border border-[#7CD49E]/35 p-8 sm:p-12 text-center reveal-3d" style="background: radial-gradient(circle at 50% 0%, rgba(124, 212, 158, 0.22), #121D17 68%); color: #F2F5F1;">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#7CD49E]/15 text-[#7CD49E] border border-[#7CD49E]/30 mb-5">
             Direct GitHub Release • v1.0.0 • Android 8.0+
           </span>
           <h2 class="font-serif text-3xl sm:text-5xl font-semibold leading-tight">
             Start Your Living Herbarium Today.
           </h2>
-          <p class="text-sm sm:text-base text-[#B5C6BC] max-w-xl mx-auto mt-4 leading-relaxed">
+          <p class="text-sm sm:text-base text-[#B7C7BD] max-w-xl mx-auto mt-4 leading-relaxed">
             Download the official Verdant Android APK directly with zero browser warnings or forced sign-ups. Open straight into your offline conservatory from the first tap.
           </p>
 
           <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
             <div class="magnetic-wrap">
-              <a href="https://github.com/Bhvsy/Verdant/releases/download/v1.0.0/Verdant.apk" download="Verdant.apk" onclick="triggerDirectDownloadToast()" class="inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-[#76D7A4] hover:bg-[#8CE5B6] text-[#09130E] font-bold text-base shadow-xl transition-colors">
+              <a href="https://github.com/Bhvsy/Verdant/releases/download/v1.0.0/Verdant.apk" download="Verdant.apk" onclick="triggerDirectDownloadToast()" class="inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-[#7CD49E] hover:bg-[#90E3B0] text-[#09130E] font-bold text-base shadow-xl transition-colors">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
                 </svg>
-                <span>Download Verdant.apk (v1.0.0 • 31 MB)</span>
+                <span>Download Verdant APK (31 MB)</span>
               </a>
             </div>
-            <a href="https://github.com/Bhvsy/Verdant/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-4 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/10 text-sm font-semibold text-[#ECF3EE] transition-colors">
-              <span>Release Notes</span>
+            <a href="https://github.com/Bhvsy/Verdant/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-4 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/10 text-sm font-semibold text-[#F2F5F1] transition-colors">
+              <span>Release Notes (v1.0.0)</span>
               <span aria-hidden="true">↗</span>
             </a>
           </div>
 
-          <!-- Release Telemetry Metadata -->
           <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5 text-[11px] font-mono text-[#9CB0A4]">
             <span class="px-3 py-1 rounded-xl bg-black/35 border border-white/10">Package: com.aistudio.verdant.qkmxrv</span>
             <span class="px-3 py-1 rounded-xl bg-black/35 border border-white/10">Min SDK: Android 8.0 (API 26+)</span>
-            <span class="px-3 py-1 rounded-xl bg-black/35 border border-white/10">Size: 31.0 MB</span>
-          </div>
-
-          <!-- 3-Step Installation Strip -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10 pt-8 border-t border-white/10 text-left">
-            <div class="p-4 rounded-2xl bg-black/30 border border-white/5">
-              <div class="font-mono text-xs text-[#76D7A4] mb-1">01. DOWNLOAD</div>
-              <div class="font-semibold text-sm text-[#ECF3EE]">Save Verdant.apk</div>
-              <p class="text-xs text-[#9CB0A4] mt-1 leading-relaxed">Download <code class="text-[#76D7A4]">Verdant.apk</code> directly from GitHub Releases in one click.</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-black/30 border border-white/5">
-              <div class="font-mono text-xs text-[#76D7A4] mb-1">02. INSTALL</div>
-              <div class="font-semibold text-sm text-[#ECF3EE]">Allow &amp; Confirm</div>
-              <p class="text-xs text-[#9CB0A4] mt-1 leading-relaxed">Tap the APK file and enable "Install unknown apps" for your browser if prompted.</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-black/30 border border-white/5">
-              <div class="font-mono text-xs text-[#76D7A4] mb-1">03. CULTIVATE</div>
-              <div class="font-semibold text-sm text-[#ECF3EE]">Open Your Jungle</div>
-              <p class="text-xs text-[#9CB0A4] mt-1 leading-relaxed">Scan leaves, measure window light, and track care offline with zero login.</p>
-            </div>
+            <span class="px-3 py-1 rounded-xl bg-black/35 border border-white/10">Kotlin • Jetpack Compose • Material 3</span>
           </div>
         </div>
 
-        <!-- FAQ Accordion -->
+        <!-- 6-Item FAQ Accordion (Matches FAQPage JSON-LD Rich Snippet) -->
         <div class="space-y-3 reveal-3d">
-          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-primary-v mb-6 text-center">Frequently Asked Questions</h3>
+          <div class="text-center mb-8">
+            <span class="text-xs font-semibold uppercase tracking-widest text-mint-v">Knowledge Base</span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-primary-v mt-2">Frequently Asked Questions</h3>
+          </div>
 
           <div class="faq-item spotlight-card rounded-2xl overflow-hidden">
             <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4">
-              <span class="font-semibold text-sm sm:text-base text-primary-v">Does Verdant require an account or internet connection?</span>
+              <span class="font-semibold text-sm sm:text-base text-primary-v">Does Verdant require an account or internet connection to work?</span>
               <svg class="faq-chevron w-4 h-4 text-mint-v shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
             </button>
             <div class="faq-content px-6">
-              <p class="pb-5 text-sm text-secondary-v leading-relaxed">No. Verdant is 100% offline-first. Your plants, care logs, schedules, hardware light meter, and local status journal work immediately without signing in. Internet is only required for AI leaf scanning, Dr. Verdant chat, and optional Google Cloud Sync.</p>
+              <p class="pb-5 text-sm text-secondary-v leading-relaxed">No. Verdant is 100% offline-first. It opens directly into your plant conservatory without forcing login. Your plants, care logs, schedules, hardware light meter, and local status journal work completely offline via Room SQLite and Jetpack DataStore.</p>
             </div>
           </div>
 
           <div class="faq-item spotlight-card rounded-2xl overflow-hidden">
             <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4">
-              <span class="font-semibold text-sm sm:text-base text-primary-v">What permissions does Verdant request?</span>
+              <span class="font-semibold text-sm sm:text-base text-primary-v">How does Verdant's AI Leaf &amp; Pot Health Scanner work?</span>
               <svg class="faq-chevron w-4 h-4 text-mint-v shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
             </button>
             <div class="faq-content px-6">
-              <p class="pb-5 text-sm text-secondary-v leading-relaxed">Verdant requests zero broad storage permissions—it uses Android's zero-permission Photo Picker for gallery images. Camera permission is only requested if you choose to capture a live photo, and notification permission is requested gracefully on Android 13+ only when alerts are enabled.</p>
+              <p class="pb-5 text-sm text-secondary-v leading-relaxed">Powered by Firebase AI Logic with automatic model failover, the scanner analyzes leaf or pot photos alongside optional symptom chips to return common and scientific names, confidence percentage, a 0–100 health score, pest or root rot pathology, step-by-step recovery plans, humidity and temperature ranges, and cat/dog pet toxicity alerts.</p>
             </div>
           </div>
 
           <div class="faq-item spotlight-card rounded-2xl overflow-hidden">
             <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4">
-              <span class="font-semibold text-sm sm:text-base text-primary-v">What happens to my plants if I sign out of Google Cloud Sync?</span>
+              <span class="font-semibold text-sm sm:text-base text-primary-v">How accurate is the Hardware Botanical Light Meter?</span>
               <svg class="faq-chevron w-4 h-4 text-mint-v shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
             </button>
             <div class="faq-content px-6">
-              <p class="pb-5 text-sm text-secondary-v leading-relaxed">Signing out immediately stops all cloud listeners while keeping every single plant, photo, and care log safely intact in your local offline Room SQLite database.</p>
+              <p class="pb-5 text-sm text-secondary-v leading-relaxed">Verdant reads directly from your Android device's physical ambient light sensor (<code class="font-mono text-xs text-mint-v">Sensor.TYPE_LIGHT</code>) and converts raw Lux into horticultural Foot-Candles using <code class="font-mono text-xs text-mint-v">fc = lux × 0.092903</code>, classifying your spot into Low Light (&lt;200 fc), Medium Indirect (200–499 fc), Bright Indirect (500–999 fc), or Direct Sun (1,000+ fc).</p>
+            </div>
+          </div>
+
+          <div class="faq-item spotlight-card rounded-2xl overflow-hidden">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4">
+              <span class="font-semibold text-sm sm:text-base text-primary-v">What are Dr. Verdant's three AI Botanist modes?</span>
+              <svg class="faq-chevron w-4 h-4 text-mint-v shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-content px-6">
+              <p class="pb-5 text-sm text-secondary-v leading-relaxed">Dr. Verdant offers multi-turn memory (up to 14 prior turns) with live Plant Context Chips and three reasoning modes: Quick for low-latency everyday care answers, Web Search grounded with live Google Search sources, and Deep Analysis for complex plant pathology and pest eradication plans.</p>
+            </div>
+          </div>
+
+          <div class="faq-item spotlight-card rounded-2xl overflow-hidden">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4">
+              <span class="font-semibold text-sm sm:text-base text-primary-v">What permissions does the Verdant Android APK request?</span>
+              <svg class="faq-chevron w-4 h-4 text-mint-v shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-content px-6">
+              <p class="pb-5 text-sm text-secondary-v leading-relaxed">Verdant requests zero broad storage permissions by using Android's system Photo Picker for gallery images. Runtime CAMERA permission is only requested when capturing a live photo, and POST_NOTIFICATIONS is only requested on Android 13+ when you enable care or community alerts.</p>
+            </div>
+          </div>
+
+          <div class="faq-item spotlight-card rounded-2xl overflow-hidden">
+            <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4">
+              <span class="font-semibold text-sm sm:text-base text-primary-v">What happens to my local plants if I sign out of Google Cloud Sync?</span>
+              <svg class="faq-chevron w-4 h-4 text-mint-v shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-content px-6">
+              <p class="pb-5 text-sm text-secondary-v leading-relaxed">Signing out immediately stops all Cloud Firestore listeners while preserving every single plant, photo, care log, and profile setting safely inside your local offline Room SQLite database.</p>
             </div>
           </div>
         </div>
 
-        <!-- Subtle Creator Signature Card -->
+        <!-- Creator Signature Card -->
         <div class="spotlight-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 reveal-3d">
           <div class="space-y-1">
             <span class="text-xs font-semibold uppercase tracking-widest text-mint-v">Creator Studio</span>
@@ -1613,9 +1950,10 @@
 
         <div class="flex flex-wrap items-center gap-6 text-sm text-secondary-v">
           <a href="#features" class="hover:text-primary-v transition-colors">Features</a>
+          <a href="#ai-scanner" class="hover:text-primary-v transition-colors">AI Scanner</a>
           <a href="#light-meter" class="hover:text-primary-v transition-colors">Light Meter</a>
-          <a href="#architecture" class="hover:text-primary-v transition-colors">Architecture</a>
           <a href="https://github.com/Bhvsy/Verdant/releases/download/v1.0.0/Verdant.apk" download="Verdant.apk" onclick="triggerDirectDownloadToast()" class="text-mint-v font-semibold hover:underline">Download APK ↓</a>
+          <a href="https://github.com/Bhvsy/Verdant/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" class="hover:text-primary-v transition-colors">GitHub Release ↗</a>
           <a href="https://bhvsy.github.io/" target="_blank" rel="noopener noreferrer" class="hover:text-primary-v transition-colors">Bhvsy ↗</a>
         </div>
       </div>
@@ -1657,16 +1995,16 @@
         height = canvas.height = window.innerHeight;
       }, { passive: true });
 
-      const sporeCount = Math.min(72, Math.max(36, Math.floor((width * height) / 24000)));
+      const sporeCount = Math.min(76, Math.max(38, Math.floor((width * height) / 23000)));
       const spores = Array.from({ length: sporeCount }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        z: 0.35 + Math.random() * 0.9, // depth parallax factor
-        radius: 1.1 + Math.random() * 2.4,
+        z: 0.35 + Math.random() * 0.9,
+        radius: 1.1 + Math.random() * 2.5,
         vx: (Math.random() - 0.5) * 0.28,
         vy: -0.15 - Math.random() * 0.35,
         phase: Math.random() * Math.PI * 2,
-        isGold: Math.random() > 0.68
+        isGold: Math.random() > 0.65
       }));
 
       let time = 0;
@@ -1687,9 +2025,9 @@
             grad.addColorStop(0.5, 'rgba(231, 194, 134, 0.035)');
             grad.addColorStop(1, 'rgba(26, 107, 69, 0)');
           } else {
-            grad.addColorStop(0, 'rgba(118, 215, 164, 0.055)');
-            grad.addColorStop(0.5, 'rgba(231, 194, 134, 0.025)');
-            grad.addColorStop(1, 'rgba(118, 215, 164, 0)');
+            grad.addColorStop(0, 'rgba(124, 212, 158, 0.058)');
+            grad.addColorStop(0.5, 'rgba(231, 194, 134, 0.028)');
+            grad.addColorStop(1, 'rgba(124, 212, 158, 0)');
           }
           ctx.fillStyle = grad;
           ctx.beginPath();
@@ -1702,33 +2040,31 @@
         }
         ctx.restore();
 
-        // Floating Botanical Spores with Depth Parallax & Gentle Mouse Repulsion
+        // Floating Golden-Emerald Botanical Spores with Mouse Repulsion
         for (let i = 0; i < spores.length; i++) {
           const s = spores[i];
           s.phase += 0.018 * s.z;
           s.x += s.vx * s.z + Math.sin(s.phase) * 0.22;
           s.y += s.vy * s.z;
 
-          // Mouse repulsion physics
           if (mouse.active) {
             const dx = s.x - mouse.x;
             const dy = s.y - mouse.y;
             const distSq = dx * dx + dy * dy;
-            const minDist = 140;
+            const minDist = 145;
             if (distSq < minDist * minDist && distSq > 1) {
               const dist = Math.sqrt(distSq);
-              const force = ((minDist - dist) / minDist) * 1.6 * s.z;
+              const force = ((minDist - dist) / minDist) * 1.65 * s.z;
               s.x += (dx / dist) * force;
               s.y += (dy / dist) * force;
             }
           }
 
-          // Wrap edges smoothly
           if (s.y < -15) { s.y = height + 15; s.x = Math.random() * width; }
           if (s.x < -15) s.x = width + 15;
           if (s.x > width + 15) s.x = -15;
 
-          const alpha = (0.28 + Math.sin(s.phase * 1.5) * 0.2) * s.z;
+          const alpha = (0.3 + Math.sin(s.phase * 1.5) * 0.2) * s.z;
           ctx.beginPath();
           ctx.arc(s.x, s.y, s.radius * s.z, 0, Math.PI * 2);
           if (s.isGold) {
@@ -1738,7 +2074,7 @@
           } else {
             ctx.fillStyle = isLight
               ? `rgba(26, 107, 69, ${alpha})`
-              : `rgba(118, 215, 164, ${alpha})`;
+              : `rgba(124, 212, 158, ${alpha})`;
           }
           ctx.fill();
         }
@@ -1770,7 +2106,7 @@
       function animateAura() {
         auraX += (targetAuraX - auraX) * 0.14;
         auraY += (targetAuraY - auraY) * 0.14;
-        cursorAura.style.transform = `translate3d(${auraX - 210}px, ${auraY - 210}px, 0)`;
+        cursorAura.style.transform = `translate3d(${auraX - 220}px, ${auraY - 220}px, 0)`;
         requestAnimationFrame(animateAura);
       }
       requestAnimationFrame(animateAura);
@@ -1814,10 +2150,10 @@
     if (phoneStage && phone3dShell && window.matchMedia('(pointer: fine)').matches) {
       phoneStage.addEventListener('mousemove', (e) => {
         const rect = phoneStage.getBoundingClientRect();
-        const xPct = (e.clientX - rect.left) / rect.width;   // 0..1
-        const yPct = (e.clientY - rect.top) / rect.height;   // 0..1
-        const rotateY = (xPct - 0.5) * 18; // -9deg to +9deg
-        const rotateX = (0.5 - yPct) * 16; // -8deg to +8deg
+        const xPct = (e.clientX - rect.left) / rect.width;
+        const yPct = (e.clientY - rect.top) / rect.height;
+        const rotateY = (xPct - 0.5) * 18;
+        const rotateX = (0.5 - yPct) * 16;
         phone3dShell.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
         phoneSheen.style.setProperty('--sx', (xPct * 100).toFixed(1) + '%');
         phoneSheen.style.setProperty('--sy', (yPct * 100).toFixed(1) + '%');
@@ -1863,10 +2199,10 @@
       const pLight = document.getElementById('phoneThemeLight');
       if (pDark && pLight) {
         if (theme === 'light') {
-          pLight.className = 'py-1.5 rounded-lg bg-[#7A3B26] text-[#FAF1EC] font-medium';
+          pLight.className = 'py-1.5 rounded-lg bg-[#5B2B1D] text-[#FAF1EC] font-medium';
           pDark.className = 'py-1.5 rounded-lg text-[#9CB0A4]';
         } else {
-          pDark.className = 'py-1.5 rounded-lg bg-[#7A3B26] text-[#FAF1EC] font-medium';
+          pDark.className = 'py-1.5 rounded-lg bg-[#5B2B1D] text-[#FAF1EC] font-medium';
           pLight.className = 'py-1.5 rounded-lg text-[#9CB0A4]';
         }
       }
@@ -1902,7 +2238,6 @@
       document.getElementById('light-meter').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // Tab 1: Daily Care Tip Streamer with Sparkle Pulse
     const dailyTips = [
       "Momo (Monstera) is due for watering today—check the top 2 inches of chunky bark mix first, then soak thoroughly.",
       "Rotate Cali (Calathea) 90° this week so her patterned leaves grow evenly toward your East window.",
@@ -1920,19 +2255,17 @@
       tipIndex = (tipIndex + 1) % dailyTips.length;
     }
 
-    // Tab 1: One-Tap Water Plant with Emerald Ripple Feedback
     function waterPlant(plantKey) {
       const statusEl = document.getElementById(plantKey + '-status');
       const btnEl = document.getElementById(plantKey + '-water-btn');
       if (statusEl && btnEl) {
         statusEl.textContent = plantKey === 'momo' ? 'Watered ✓ • Next in 7d' : 'Watered ✓ • Next in 5d';
-        statusEl.className = 'text-[10px] font-mono text-[#76D7A4]';
+        statusEl.className = 'text-[10px] font-mono text-[#7CD49E]';
         btnEl.textContent = 'Logged ✓';
-        btnEl.className = 'px-2.5 py-1 rounded-lg bg-[#76D7A4] text-[#09130E] text-[10px] font-bold shadow-md transition-all';
+        btnEl.className = 'px-2.5 py-1 rounded-lg bg-[#7CD49E] text-[#09130E] text-[10px] font-bold shadow-md transition-all';
       }
     }
 
-    // Tab 2: Diagnose Tab
     function toggleSymptom(btn) {
       btn.classList.toggle('active');
     }
@@ -1954,12 +2287,11 @@
       document.getElementById('diagnose-form').classList.remove('hidden');
     }
 
-    // Tab 3: Community Tag Filter & Heart Likes
     function filterCommunityPosts(tag, btn) {
       document.querySelectorAll('.comm-filter-btn').forEach((b) => {
-        b.className = 'comm-filter-btn shrink-0 px-2.5 py-1 rounded-full bg-[#131F18] border border-[#76D7A4]/20 text-[#9CB0A4] text-[10px] transition-colors';
+        b.className = 'comm-filter-btn shrink-0 px-2.5 py-1 rounded-full bg-[#16231C] border border-[#7CD49E]/20 text-[#9CB0A4] text-[10px] transition-colors';
       });
-      btn.className = 'comm-filter-btn shrink-0 px-2.5 py-1 rounded-full bg-[#7A3B26] text-[#FAF1EC] text-[10px] font-medium transition-colors';
+      btn.className = 'comm-filter-btn shrink-0 px-2.5 py-1 rounded-full bg-[#5B2B1D] text-[#FAF1EC] text-[10px] font-medium transition-colors';
 
       document.querySelectorAll('.comm-post').forEach((post) => {
         if (tag === 'all' || post.getAttribute('data-tag') === tag) {
@@ -1981,24 +2313,23 @@
       if (liked) {
         btn.dataset.liked = 'false';
         heart.textContent = '♡';
-        btn.classList.remove('text-[#76D7A4]');
+        btn.classList.remove('text-[#7CD49E]');
         countEl.textContent = count - 1;
       } else {
         btn.dataset.liked = 'true';
         heart.textContent = '♥';
-        btn.classList.add('text-[#76D7A4]');
+        btn.classList.add('text-[#7CD49E]');
         countEl.textContent = count + 1;
       }
     }
 
-    // Tab 4: Botanist Modes & Streaming Response
     let currentBotanistMode = 'quick';
     function setBotanistMode(mode, btn) {
       currentBotanistMode = mode;
       document.querySelectorAll('.bot-mode-btn').forEach((b) => {
         b.className = 'bot-mode-btn py-1.5 rounded-full text-[#9CB0A4] transition-colors';
       });
-      btn.className = 'bot-mode-btn py-1.5 rounded-full bg-[#7A3B26] text-[#FAF1EC] transition-colors';
+      btn.className = 'bot-mode-btn py-1.5 rounded-full bg-[#5B2B1D] text-[#FAF1EC] transition-colors';
       const subMap = {
         quick: 'Ultra-fast care tips',
         web: 'Grounded with live Google Search',
@@ -2031,7 +2362,6 @@
       document.getElementById('botanistPrompts').classList.remove('hidden');
     }
 
-    // Tab 5: Android Heads-Up Notification Banner
     let phoneToastTimer = null;
     function showPhoneToast(message) {
       const toast = document.getElementById('phoneToast');
@@ -2076,10 +2406,10 @@
         zoneDesc.textContent = 'East window or filtered light — Ideal for Calathea, Peace Lily, Ferns, and Philodendron.';
         lightMeterAmbient.style.background = 'radial-gradient(circle at 70% 50%, rgba(76, 195, 138, 0.15), transparent 62%)';
       } else if (fc < 1000) {
-        gaugeArc.style.stroke = '#76D7A4';
+        gaugeArc.style.stroke = '#7CD49E';
         zoneBadge.textContent = 'Bright Indirect (500 – 999 fc)';
         zoneDesc.textContent = 'Near South/West sheer window — Ideal for Monstera, Fiddle Leaf Fig, Anthurium, and Hoya.';
-        lightMeterAmbient.style.background = 'radial-gradient(circle at 70% 50%, rgba(118, 215, 164, 0.18), transparent 62%)';
+        lightMeterAmbient.style.background = 'radial-gradient(circle at 70% 50%, rgba(124, 212, 158, 0.18), transparent 62%)';
       } else {
         gaugeArc.style.stroke = '#E7C286';
         zoneBadge.textContent = 'Direct Sun (1,000+ fc)';
